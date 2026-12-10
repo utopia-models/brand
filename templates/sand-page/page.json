@@ -1,4 +1,4 @@
 { "title": "Page title | Utopia Models",
-  "nav": [{ "label": "Labs", "href": "https://utopiamodels.ai/labs" }, { "label": "Learn", "href": "https://docs.utopiamodels.ai" }, { "label": "Services", "href": "https://services.utopiamodels.ai" }, { "label": "Company", "href": "https://utopiamodels.ai/company" }],
+  "nav": [{ "label": "Labs", "href": "https://labs.utopiamodels.ai" }, { "label": "Learn", "href": "https://docs.utopiamodels.ai" }, { "label": "Services", "href": "https://services.utopiamodels.ai" }, { "label": "Company", "href": "https://utopiamodels.ai/company" }],
   "hero": { "title": "A page made of *sand* and light", "lead": "Replace this with what the page is for, in one or two plain sentences.", "actions": [{ "label": "Primary action", "href": "#", "variant": "solid" }, { "label": "Secondary", "href": "#", "variant": "outline" }] },
   "sections": [{ "title": "Section", "lead": "One line that says what these cards are.", "cards": [{ "meta": "Label", "title": "Card title", "body": "What it is, in a sentence.", "href": "#" }] }] }
