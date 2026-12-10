@@ -47,3 +47,7 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 .uto-footer{position:relative;z-index:1;padding:28px var(--uto-space-gutter,20px);border-top:1px solid var(--uto-color-line,rgba(212,169,78,.28));color:var(--uto-color-ink-3,#9a8f7b);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}}
 @media (prefers-reduced-motion:reduce){.uto-button,.uto-card{transition:none}}
+
+.uto-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.uto-dsc{position:fixed;transform:translateX(-50%);text-align:center;color:#e9e1cf;font:600 15px/1.45 Archivo,system-ui,sans-serif;opacity:0;pointer-events:none;text-shadow:0 0 12px #0a0907;margin:0;z-index:1}
+@media(max-width:640px){.uto-dsc{font-size:13px}}

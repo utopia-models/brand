@@ -49,6 +49,22 @@ export function sandNav({ words, host = document.body, intensity = 1, label = 'U
   return { el: nav, canvas, world, destroy() { world.destroy(); canvas.remove(); nav.remove(); } };
 }
 
+/** SandLabsWorld: the Labs page as one sand world: the title and every product written in sand (each a real link, its one-line
+    description fading in under it) and the site nav words. words: { title, products: [{id, label?, href, d}], nav: [{id, href, current?}] }. */
+export function sandLabsWorld({ title = 'Labs', products, nav, host = document.body, intensity = 1, label = 'Utopia Models' }) {
+  injectStyles();
+  const canvas = h('canvas', { class: 'uto-world', role: 'img', tabindex: '-1', 'aria-label': `${title}, written in sand: ${products.map((p) => p.label || p.id).join(', ')}. A light follows your finger and writes the way.` });
+  const pNav = h('nav', { class: 'uto-nav', 'aria-label': `${title} products` }, products.map((p) => h('a', { id: `uto-p-${p.id}`, href: p.href, 'aria-label': p.label || p.id }, p.label || p.id)));
+  const descs = products.map((p) => h('p', { class: 'uto-dsc', id: `uto-d-${p.id}` }, p.d));
+  const sNav = h('nav', { class: 'uto-nav', 'aria-label': label }, nav.map((w) => h('a', { id: `uto-w-${w.id}`, href: w.href, 'aria-label': w.label || w.id, 'aria-current': w.current ? 'page' : null }, w.label || w.id)));
+  host.append(canvas, h('h1', { class: 'uto-sr' }, title), pNav, ...descs, sNav);
+  const words = [{ id: title, label: title, kind: 'title' },
+    ...products.map((p) => ({ id: p.label || p.id, label: p.label || p.id, kind: 'prod', el: pNav.querySelector(`#uto-p-${p.id}`), d: host.querySelector(`#uto-d-${p.id}`) })),
+    ...nav.map((w) => ({ id: w.id, label: w.label || w.id, kind: 'nav', el: sNav.querySelector(`#uto-w-${w.id}`) }))];
+  const world = mountSandWorld({ canvas, words, intensity, layout: 'labs' });
+  return { canvas, world, destroy() { world.destroy(); [canvas, pNav, sNav, ...descs].forEach((e) => e.remove()); } };
+}
+
 /** SandBackdrop: the sand world behind a content page at the content intensity (token sand.intensity.content, 0.4). No words. */
 export function sandBackdrop({ host = document.body, intensity = 0.4 } = {}) {
   injectStyles();

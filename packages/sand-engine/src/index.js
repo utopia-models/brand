@@ -9,9 +9,11 @@ import * as OGL from 'ogl';
 import { gsap } from 'gsap';
 import { SHAPES, AK, AKHET } from '@utopia-models/scenes';
 
-/* opts: { canvas, words: [{id, el}] (el = the <a> that carries the link), intensity = 1 } */
+/* opts: { canvas, words: [{id, el}] (el = the <a> that carries the link), intensity = 1 }.
+   opts.layout = 'labs': words carry {id, label, kind: 'title'|'prod'|'nav', el?, d?}; the title and the four products are written big,
+   each product's description (d) fades in under it, and the glyph cycle is not drawn (the Labs page; look unchanged from the original labs.html). */
 export function mountSandWorld(opts){
-  var listeners = [], tickFn, dead = false;
+  var listeners = [], tickFn, dead = false, LABS = opts.layout === 'labs';
   function on(type, fn, o){ addEventListener(type, fn, o); listeners.push([type, fn, o]); }
   if(opts.intensity != null) opts.canvas.style.opacity = String(opts.intensity);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -129,7 +131,8 @@ export function mountSandWorld(opts){
 
   // ---------- 4. THE WORDS: 'live' and 'docs', written by the guide in sand. They ARE the links.
   var WN = innerWidth/innerHeight < 0.8 ? 1100 : 1700;
-  var WORDS = opts.words.map(function(w){ return {id:w.id, el:w.el}; });
+  var WORDS = opts.words.map(function(w){ return {id:w.id, label:w.label || w.id, kind:w.kind, el:w.el, d:w.d}; });
+  var NAV = LABS ? WORDS.filter(function(w){ return w.kind === 'nav'; }) : WORDS, LINKS = WORDS.filter(function(w){ return w.el; });
   WORDS.forEach(function(w){
     w.t = new Float32Array(WN*2); w.r = new Float32Array(WN); w.s = seeds(WN); w.path = [];
     w.geo = new OGL.Geometry(gl, {position:{size:2, data:new Float32Array(WN*2)}, aT:{size:2, data:w.t}, aR:{size:1, data:w.r}, aS:{size:4, data:w.s}});
@@ -160,36 +163,44 @@ export function mountSandWorld(opts){
     lGeo.attributes.aT.needsUpdate = true; lGeo.attributes.aSun.needsUpdate = true;
   }
   var fontReady = false;
+  // ONE constant places the nav words: the sand text and the click targets (placeAnchor reads w.box, built from wy) both derive from it.
+  var NAV_Y = LABS ? {wide:-0.80, phone:-0.90} : {wide:-0.80, phone:-0.71};
   function layoutWords(){
-    var phone = asp < 0.8, H = phone ? 0.15 : 0.17, gap = phone ? 0.215 : 0.36, wy = phone ? -0.56 : -0.66;
-    var c = document.createElement('canvas'), W = 760, Hc = 220; c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
+    var phone = asp < 0.8, H = phone ? 0.15 : 0.17, gap = phone ? 0.215 : 0.36, wy = phone ? NAV_Y.phone : NAV_Y.wide;
+    var c = document.createElement('canvas'), W = LABS ? 1100 : 760, Hc = 220; c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
     x.font = '600 150px ' + (fontReady ? 'Archivo' : 'system-ui, sans-serif');
-    var wd = WORDS.map(function(w){ return x.measureText(w.id).width; }), gw = (phone ? 0.11 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(WORDS.length - 1);
+    var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(NAV.length - 1);
     var fit = Math.min(1, asp*1.7*180/H/tot); H *= fit; var cur = -tot/2;
-    WORDS.forEach(function(w, wi){
+    var PY = phone ? [0.26,-0.02,-0.30,-0.58] : [0.14,0.14,-0.34,-0.34], PX = phone ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = phone ? 0.115 : 0.15;
+    var pi = 0, ni = 0, navH = H;
+    WORDS.forEach(function(w){
+      var cxw, wq = wy, Hq = navH;
+      if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.5; Hq = phone ? 0.22 : 0.3; }
+      else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
+      else { cxw = (cur + wd[ni]/2)*navH/180; cur += wd[ni] + gw; ni++; }
       x.clearRect(0,0,W,Hc); x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
       x.font = '600 150px ' + (fontReady ? 'Archivo' : 'system-ui, sans-serif');
-      x.fillText(w.id, W/2, 160);
+      x.fillText(w.label, W/2, 160);
       var d = x.getImageData(0,0,W,Hc).data, pts = [], minx=W, maxx=0, miny=Hc, maxy=0;
       for(var yy=0;yy<Hc;yy+=1) for(var xx=0;xx<W;xx+=1) if(d[(yy*W+xx)*4+3] > 120){ pts.push(xx,yy); if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(yy<miny)miny=yy; if(yy>maxy)maxy=yy; }
-      var sc = H/180, cxw = (cur + wd[wi]/2)*sc, m = pts.length/2, arr = [];
+      var sc = Hq/180, m = pts.length/2, arr = [];
       for(var i=0;i<WN;i++){ var j = (rnd()*m)|0; var px = pts[j*2] + rnd() - 0.5, py = pts[j*2+1] + rnd() - 0.5;
-        arr.push([ (px - W/2)*sc + cxw, -(py - 110)*sc + wy ]); }
+        arr.push([ (px - W/2)*sc + cxw, -(py - 110)*sc + wq ]); }
       // writing order: left to right with a little vertical wander, like a hand
       arr.sort(function(a,b){ return (a[0] + 0.12*a[1]) - (b[0] + 0.12*b[1]); });
       for(var i2=0;i2<WN;i2++){ w.t[i2*2] = arr[i2][0]; w.t[i2*2+1] = arr[i2][1]; w.r[i2] = i2/WN*0.93; }
       w.path = []; for(var k=0;k<=40;k++){ var lo = Math.floor(k/40*(WN-1)), sx2=0, sy2=0, cnt=0;
         for(var q=Math.max(0,lo-30); q<=Math.min(WN-1, lo+30); q++){ sx2 += arr[q][0]; sy2 += arr[q][1]; cnt++; } w.path.push([sx2/cnt, sy2/cnt]); }
-      cur += wd[wi] + gw;
-      w.box = {x0:(minx - W/2)*sc + cxw, x1:(maxx - W/2)*sc + cxw, y0:-(maxy-110)*sc + wy, y1:-(miny-110)*sc + wy};
+      w.box = {x0:(minx - W/2)*sc + cxw, x1:(maxx - W/2)*sc + cxw, y0:-(maxy-110)*sc + wq, y1:-(miny-110)*sc + wq};
       w.c = [(w.box.x0+w.box.x1)/2, (w.box.y0+w.box.y1)/2];
       w.geo.attributes.aT.needsUpdate = true; w.geo.attributes.aR.needsUpdate = true;
-      placeAnchor(w);
+      if(w.el) placeAnchor(w);
     });
   }
   function toPx(x, y){ return [ (x/asp + 1)/2*innerWidth, (1 - y)/2*innerHeight ]; }
   function placeAnchor(w){
     var a = toPx(w.box.x0, w.box.y1), b = toPx(w.box.x1, w.box.y0), padX = 18, padY = Math.max(0, (64 - (b[1]-a[1]))/2) + 8;
+    if(w.d){ var cp = toPx((w.box.x0+w.box.x1)/2, w.box.y0); w.d.style.left = cp[0]+'px'; w.d.style.top = (cp[1]+10)+'px'; w.d.style.width = Math.min(innerWidth*(asp<0.8?0.86:0.34), 400)+'px'; }
     var s = w.el.style; s.left = (a[0]-padX)+'px'; s.top = (a[1]-padY)+'px'; s.width = (b[0]-a[0]+padX*2)+'px'; s.height = (b[1]-a[1]+padY*2)+'px';
   }
   function resize(){
@@ -199,7 +210,7 @@ export function mountSandWorld(opts){
     LOGO = {x:0, y: phone ? 0.76 : 0.77, r: phone ? 0.05 : 0.055};
     [gProg, lProg, guide.prog, orbiter.prog, hProg].concat(WORDS.map(function(x){return x.prog;})).forEach(function(p){ p.uniforms.uAsp.value = asp; });
     lProg.uniforms.uLogo.value = guide.prog.uniforms.uLogo.value = orbiter.prog.uniforms.uLogo.value = [LOGO.x, LOGO.y, LOGO.r];
-    layoutGlyph(shape, gT0); layoutGlyph(nextShape, gT1); gGeo.attributes.aT0.needsUpdate = gGeo.attributes.aT1.needsUpdate = true;
+    if(!LABS){ layoutGlyph(shape, gT0); layoutGlyph(nextShape, gT1); gGeo.attributes.aT0.needsUpdate = gGeo.attributes.aT1.needsUpdate = true; }
     layoutLogo(); layoutWords();
   }
   on('resize', resize);
@@ -221,29 +232,29 @@ export function mountSandWorld(opts){
     [gProg, lProg].concat(WORDS.map(function(x){return x.prog;})).forEach(function(pg){ pg.uniforms.uPulse.value = [p.x, p.y, 0]; });
     st.pulse = 0; gsap.to(st, {pulse:1, duration:1.4, ease:'power2.out', overwrite:'auto'});
     if(!wordsShown) write(); }, {passive:true});
-  function hover(p){ WORDS.forEach(function(w){ var b = w.box, inside = p.x > b.x0-0.03 && p.x < b.x1+0.03 && p.y > b.y0-0.05 && p.y < b.y1+0.05;
+  function hover(p){ LINKS.forEach(function(w){ var b = w.box, inside = p.x > b.x0-0.03 && p.x < b.x1+0.03 && p.y > b.y0-0.05 && p.y < b.y1+0.05;
     if(inside !== w.isHot){ w.isHot = inside; gsap.to(w.st, {hot: inside ? 1 : 0, duration:0.35, ease:'power2.out'}); } }); }
 
   function write(){
     if(writing || leaving) return;
     st.mode = 'write'; wordsShown = true;
-    WORDS.forEach(function(w){ w.el.removeAttribute('aria-hidden'); w.el.tabIndex = 0; });
+    LINKS.forEach(function(w){ w.el.removeAttribute('aria-hidden'); w.el.tabIndex = 0; });
     var tl = gsap.timeline({onComplete:function(){ writing = null; st.mode = (performance.now() - lastTouch < 2500) ? 'follow' : 'idle'; lastTouch = Math.max(lastTouch, performance.now() - 2000); }});
     writing = tl;
     WORDS.forEach(function(w, i){
       var pr = {p:0}, start = w.path[0];
       tl.to(st, {hx:start[0], hy:start[1], duration: reduce ? 0.2 : (i===0 ? 0.35 : 0.25), ease:'power2.inOut'}, i===0 ? 0 : '>-0.05');
       tl.set(w.st, {reveal:0, absorb:0});
-      tl.to(pr, {p:1, duration: reduce ? 0.3 : 0.7, ease:'none', onUpdate:function(){
+      tl.to(pr, {p:1, duration: reduce ? 0.3 : (LABS ? (w.kind==='nav' ? 0.6 : 0.8) : 0.7), ease:'none', onUpdate:function(){
         var f = pr.p*(w.path.length-1), k = Math.floor(f), t = f-k, a = w.path[k], b = w.path[Math.min(k+1, w.path.length-1)];
         st.hx = a[0] + (b[0]-a[0])*t; st.hy = a[1] + (b[1]-a[1])*t + 0.012*Math.sin(pr.p*40.0); w.st.reveal = pr.p; }});
-      tl.set(w.st, {reveal:1.1});
+      tl.set(w.st, {reveal:1.1}); if(w.d) tl.to(w.d, {opacity:1, duration:0.5}, '>-0.2');
     });
   }
   // the guide keeps the words alive: it runs back over one, and a band of light follows its head through the sand
   var traceIdx = 0, tracing = null;
   function trace(){
-    if(writing || tracing || leaving || !wordsShown) return; var w = WORDS[traceIdx++ % WORDS.length], pr = {p:0}; st.mode = 'write';
+    if(writing || tracing || leaving || !wordsShown) return; var w = LINKS[traceIdx++ % LINKS.length], pr = {p:0}; st.mode = 'write';
     tracing = gsap.timeline({onComplete:function(){ tracing = null; w.st.ink = -1; st.mode = 'idle'; }});
     tracing.to(st, {hx:w.path[0][0], hy:w.path[0][1], duration: reduce ? 0.2 : 0.7, ease:'power2.inOut'})
       .to(pr, {p:1, duration: reduce ? 0.4 : 1.1, ease:'none', onUpdate:function(){
@@ -251,7 +262,7 @@ export function mountSandWorld(opts){
         st.hx = a[0] + (b[0]-a[0])*t; st.hy = a[1] + (b[1]-a[1])*t + 0.012*Math.sin(pr.p*40.0); w.st.ink = pr.p*0.95; }});
   }
   // a tap on a sand word: the word's sand pours into the light, the light leaves through it
-  WORDS.forEach(function(w){
+  LINKS.forEach(function(w){
     w.el.addEventListener('click', function(ev){
       if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
       ev.preventDefault(); if(leaving) return; leaving = true; if(writing){ writing.progress(1); } if(tracing){ tracing.kill(); tracing = null; }
@@ -286,7 +297,7 @@ export function mountSandWorld(opts){
   gsap.to(st, {intro:1, duration: reduce ? 0.6 : 1.8, ease:'power2.out'});
   st.headA = 0.6; gsap.to(st, {headA:1, duration:0.8, ease:'power1.out'});
   gsap.delayedCall(reduce ? 0.2 : 0.5, write);
-  gsap.delayedCall(reduce ? 4 : 3.2, morph);
+  if(!LABS) gsap.delayedCall(reduce ? 4 : 3.2, morph);
   gsap.ticker.fps(-1); gsap.ticker.lagSmoothing(0);
   gsap.ticker.add(tickFn = function(){
     var now = performance.now(), t = (now - t0)/1000, idleFor = now - lastTouch;
@@ -308,7 +319,7 @@ export function mountSandWorld(opts){
     guide.prog.uniforms.uT.value = t; guide.prog.uniforms.uA.value = st.headA; orbiter.prog.uniforms.uT.value = t; orbiter.prog.uniforms.uA.value = st.intro*0.95;
     hProg.uniforms.uP.value = head; hProg.uniforms.uT.value = t; hProg.uniforms.uA.value = st.headA; hProg.uniforms.uS.value = (st.mode === 'write' ? 70 : 96) + 10*Math.sin(t*3.1);
     WORDS.forEach(function(w){ var u = w.prog.uniforms; u.uT.value = t; u.uReveal.value = w.st.reveal; u.uInk.value = w.st.ink; u.uHot.value = w.st.hot; u.uAbsorb.value = w.st.absorb; u.uHead.value = head; u.uPulse.value[2] = st.pulse; });
-    renderer.render({scene:gMesh});
+    if(LABS) gl.clear(gl.COLOR_BUFFER_BIT); else renderer.render({scene:gMesh});
     renderer.render({scene:lMesh, clear:false});
     WORDS.forEach(function(w){ renderer.render({scene:w.mesh, clear:false}); });
     renderer.render({scene:orbiter.mesh, clear:false});
