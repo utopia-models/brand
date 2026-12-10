@@ -1,0 +1,23 @@
+{
+  "name": "utopia-brand",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:tokens": "npm run build -w @utopia-models/tokens",
+    "build:cdn": "vite build",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build -o dist/site",
+    "build": "npm run build:tokens && npm run build:storybook && npm run build:cdn && node scripts/assemble.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "storybook": "^11.0.4",
+    "@storybook/html-vite": "^11.0.4",
+    "vite": "^8.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

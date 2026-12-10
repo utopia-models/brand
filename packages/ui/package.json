@@ -1,0 +1,15 @@
+{
+  "name": "@utopia-models/ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "description": "Utopia sand UI: nav, button, card and the page shell.",
+  "dependencies": {
+    "@utopia-models/sand-engine": "*",
+    "@utopia-models/tokens": "*"
+  }
+}

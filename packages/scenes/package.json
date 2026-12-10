@@ -1,0 +1,11 @@
+{
+  "name": "@utopia-models/scenes",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "description": "Utopia sand scenes: pyramid, sun and rays, the Akhet mark, the builder's cord (canvas draw functions the engine samples into grains)."
+}

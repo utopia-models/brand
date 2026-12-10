@@ -1,0 +1,4 @@
+{ "name": "@utopia-models/tokens", "version": "1.0.0", "type": "module", "license": "Apache-2.0",
+  "description": "Utopia brand tokens: CSS variables plus JSON. ink #0a0907, gold #d4a94e, Archivo 600.",
+  "files": ["dist", "src"], "exports": { "./tokens.css": "./dist/tokens.css", "./tokens.json": "./dist/tokens.json", "./source": "./src/tokens.json" },
+  "scripts": { "build": "node build.mjs" } }

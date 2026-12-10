@@ -1,0 +1,6 @@
+{ "title": "Services | Utopia Models",
+  "nav": [{ "label": "Labs", "href": "https://utopiamodels.ai/labs" }, { "label": "Learn", "href": "https://docs.utopiamodels.ai" }, { "label": "Services", "href": "https://services.utopiamodels.ai", "current": true }, { "label": "Company", "href": "https://utopiamodels.ai/company" }],
+  "hero": { "title": "Your fleet, running on *autopilot*", "lead": "Fleet Sprint: we build the agents that run your operation, then keep them running.", "actions": [{ "label": "Book a call", "href": "#", "variant": "solid" }] },
+  "plansTitle": "Pricing", "plansLead": "One setup, one monthly.",
+  "plans": [{ "meta": "Setup", "title": "Fleet Sprint", "price": "$1,000", "body": "The build.", "items": ["Agents wired to your tools", "Live in days"], "cta": "Start", "href": "#" },
+            { "meta": "Monthly", "title": "Run", "price": "$100", "per": "/ mo", "body": "We keep it running.", "items": ["Monitoring", "Fixes and upgrades"], "cta": "Start", "href": "#" }] }

@@ -1,0 +1,16 @@
+{
+  "name": "@utopia-models/sand-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "description": "The Utopia particle engine (WebGL, OGL + GSAP), extracted from the original utopiamodels.ai home.",
+  "dependencies": {
+    "@utopia-models/scenes": "*",
+    "ogl": "^1.0.11",
+    "gsap": "^3.15.1"
+  }
+}

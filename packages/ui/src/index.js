@@ -1,0 +1,67 @@
+/* @utopia-models/ui: sand nav, button, card and the page shell. Vanilla DOM so a plain HTML page and a framework app use the same parts.
+   Words keep real text nodes (screen readers and search read them); the sand is the accent. */
+import css from './ui.css?inline';
+import { mountSandWorld } from '@utopia-models/sand-engine';
+
+let injected = false;
+/** Inject the UI stylesheet once (tokens.css supplies the variables and the Archivo font). */
+export function injectStyles() {
+  if (injected || typeof document === 'undefined') return;
+  injected = true;
+  const s = document.createElement('style'); s.setAttribute('data-utopia-ui', ''); s.textContent = css; document.head.appendChild(s);
+}
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') el.className = v; else el.setAttribute(k, v === true ? '' : v); }
+  for (const k of kids.flat()) if (k != null) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return el;
+};
+export { h };
+
+/** SandButton: variant solid | outline | linen. Renders <a> when href is given, else <button>. */
+export function sandButton({ label, href, variant = 'solid' }) {
+  injectStyles();
+  return href ? h('a', { class: `uto-button ${variant}`, href }, label) : h('button', { class: `uto-button ${variant}`, type: 'button' }, label);
+}
+
+/** SandCard: a glass card with a gold hairline edge. Pass href to make the whole card a link.
+    props: meta (small label), title, body, price + per (pricing), items (bullet list), wide. */
+export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta }) {
+  injectStyles();
+  const el = h(href ? 'a' : 'div', { class: `uto-card${wide ? ' wide' : ''}`, href },
+    meta && h('div', { class: 'meta' }, meta),
+    title && h('h3', {}, title),
+    price && h('div', { class: 'price' }, price, per && h('small', {}, ` ${per}`)),
+    body && h('p', {}, body),
+    items && h('ul', {}, items.map((i) => h('li', {}, i))),
+    cta && h('div', { class: 'grow' }), cta && sandButton({ label: cta, href: href || '#', variant: 'outline' }));
+  return el;
+}
+
+/** SandNav: the nav as words written in sand that ARE real links. words: [{id, label?, href}] (id is the drawn word).
+    Mounts the full sand world (canvas + particle words) into `host`. Returns {el, canvas, world, destroy}. */
+export function sandNav({ words, host = document.body, intensity = 1, label = 'Utopia Models' }) {
+  injectStyles();
+  const canvas = h('canvas', { class: 'uto-world', role: 'img', tabindex: '-1', 'aria-label': 'Sand shifts between a builder\'s cord, pyramids, the sun and the Utopia Models mark. A light follows your finger and writes the way in.' });
+  const nav = h('nav', { class: 'uto-nav', 'aria-label': label }, words.map((w) => h('a', { id: `uto-w-${w.id}`, href: w.href, 'aria-label': w.label || w.id }, w.label || w.id)));
+  host.append(canvas, nav);
+  const world = mountSandWorld({ canvas, words: words.map((w) => ({ id: w.id, el: nav.querySelector(`#uto-w-${w.id}`) })), intensity });
+  return { el: nav, canvas, world, destroy() { world.destroy(); canvas.remove(); nav.remove(); } };
+}
+
+/** SandBackdrop: the sand world behind a content page at the content intensity (token sand.intensity.content, 0.4). No words. */
+export function sandBackdrop({ host = document.body, intensity = 0.4 } = {}) {
+  injectStyles();
+  const canvas = h('canvas', { class: 'uto-world behind', 'aria-hidden': 'true' });
+  host.prepend(canvas);
+  const world = mountSandWorld({ canvas, words: [], intensity });
+  return { canvas, world, destroy() { world.destroy(); canvas.remove(); } };
+}
+
+/** The Akhet mark as inline SVG (two pyramids and the sun), for headers. */
+export function sandMark() {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '0 160 400 150'); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<g fill="none" stroke="#d4a94e" stroke-width="10" stroke-linejoin="round"><path d="M22 300 L111 174 L200 300 Z"/><path d="M200 300 L289 174 L378 300 Z"/></g><circle cx="200" cy="236" r="44" fill="#d4a94e"/>';
+  return s;
+}

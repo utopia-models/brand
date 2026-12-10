@@ -1,0 +1,11 @@
+// brand.utopiamodels.ai: the Utopia brand kit's Storybook and static bundle, a Workers static-assets site like services and docs (never Vercel).
+// Deploy: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (Infisical fleet-infra/CF_API_TOKEN_UTOPIA), `npm run deploy`.
+{
+  "name": "brand-utopiamodels",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "dist/site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": true },
+  "routes": [{ "pattern": "brand.utopiamodels.ai", "custom_domain": true }]
+}

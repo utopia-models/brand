@@ -1,0 +1,11 @@
+import { renderPage } from '../templates/index.js';
+import home from '../templates/sand-home/page.json';
+import page from '../templates/sand-page/page.json';
+import pricing from '../templates/sand-pricing/page.json';
+import labs from '../templates/sand-labs/page.json';
+export default { title: 'Templates', parameters: { docs: { description: { component: 'A page is `renderPage(template, page.json)`. Content is data; the design is not in the page repo. Scaffold one from Backstage: New Utopia page.' } } } };
+const t = (name, json) => ({ render: () => { const root = document.createElement('div'); queueMicrotask(() => renderPage(name, json, root)); return root; } });
+export const SandHome = t('sand-home', home);
+export const SandPage = t('sand-page', page);
+export const SandPricing = t('sand-pricing', pricing);
+export const SandLabs = t('sand-labs', labs);

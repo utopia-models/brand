@@ -1,0 +1,49 @@
+/* @utopia-models/ui: sand nav, button, card, page shell. Every value is a token from @utopia-models/tokens (tokens.css). */
+.uto-root{margin:0;background:var(--uto-color-bg,#0a0907);color:var(--uto-color-ink,#f6f1e7);font-family:Archivo,system-ui,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.uto-root *{box-sizing:border-box}
+.uto-world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;z-index:0}
+.uto-world.behind{pointer-events:none}
+/* nav words: the sand draws the glyphs; these anchors carry the hit area, focus ring and accessible name */
+.uto-nav a{position:fixed;display:block;color:transparent;font-size:1px;text-decoration:none;border-radius:40px;touch-action:manipulation;outline:none;z-index:2}
+.uto-nav a[aria-hidden="true"]{pointer-events:none}
+.uto-nav a:focus-visible{box-shadow:0 0 0 2px rgb(240 210 138/.85),0 0 28px rgb(212 169 78/.45)}
+/* button */
+.uto-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--uto-radius-pill,999px);cursor:pointer;user-select:none;font:inherit;font-size:17px;line-height:1;white-space:nowrap;text-decoration:none;border:0;touch-action:manipulation;transition:transform var(--uto-motion-press,90ms) ease,box-shadow .2s ease}
+.uto-button:active{transform:translateY(1px)}
+.uto-button.solid{background:linear-gradient(180deg,#e3bd62,var(--uto-color-accent,#d4a94e));color:var(--uto-color-bg,#0a0907);box-shadow:0 0 0 1px rgb(240 210 138/.5),0 10px 34px -10px rgb(212 169 78/.55)}
+.uto-button.outline{color:var(--uto-color-accent-hi,#f0d28a);background:rgb(10 9 7/.35);box-shadow:inset 0 0 0 2px rgb(212 169 78/.5)}
+.uto-button.linen{background:var(--uto-color-ink,#f6f1e7);color:var(--uto-color-bg,#0a0907)}
+.uto-button:hover{box-shadow:0 0 0 1px rgb(240 210 138/.8),0 14px 40px -8px rgb(212 169 78/.7)}
+.uto-button:focus-visible{outline:none;box-shadow:0 0 0 2px rgb(240 210 138/.85),0 0 28px rgb(212 169 78/.45)}
+/* card (SandFrame edge: gold hairline, glass fill; 20px radius, 2px border, 36/28 padding = the Smith Dev Labs pricing card) */
+.uto-card{position:relative;display:flex;flex-direction:column;gap:14px;width:100%;max-width:270px;min-height:220px;padding:36px 28px;border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-glass,rgba(20,17,12,.62));backdrop-filter:blur(var(--uto-blur-glass,18px));-webkit-backdrop-filter:blur(var(--uto-blur-glass,18px));color:inherit;text-decoration:none;box-shadow:var(--uto-shadow-card,0 24px 48px -24px rgba(0,0,0,.55));transition:border-color .25s,background .25s,box-shadow .25s}
+a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(--uto-color-glass-hover,rgba(34,28,18,.78));box-shadow:var(--uto-shadow-accent,0 12px 40px -8px rgba(212,169,78,.38))}
+.uto-card.wide{max-width:none}
+.uto-card h3{margin:0;font-size:22px;line-height:1.15;color:var(--uto-color-ink,#f6f1e7)}
+.uto-card p{margin:0;font-weight:450;font-size:16px;line-height:1.45;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-card .meta{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--uto-color-ink-3,#9a8f7b)}
+.uto-card .price{font-size:44px;line-height:1;color:var(--uto-color-accent-text,#e9cf8f)}
+.uto-card .price small{font-size:16px;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-weight:450;font-size:15px;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-card li:before{content:"";display:inline-block;width:6px;height:6px;margin-right:10px;border-radius:50%;background:var(--uto-color-accent,#d4a94e);vertical-align:middle}
+.uto-card .grow{flex:1}
+/* page shell */
+.uto-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.uto-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--uto-space-gutter,20px);border-bottom:1px solid var(--uto-color-line,rgba(212,169,78,.28));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgb(10 9 7/.55)}
+.uto-brand{display:flex;align-items:center;gap:12px;color:var(--uto-color-ink,#f6f1e7);text-decoration:none;font-size:18px;letter-spacing:.02em}
+.uto-brand svg{width:44px;height:26px}
+.uto-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.uto-links a{color:var(--uto-color-ink-2,#cfc6b4);text-decoration:none;font-size:16px;padding:6px 2px;border-bottom:1px solid transparent}
+.uto-links a:hover,.uto-links a[aria-current]{color:var(--uto-color-accent-hi,#f0d28a);border-bottom-color:var(--uto-color-line,rgba(212,169,78,.28))}
+.uto-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:72px var(--uto-space-gutter,20px) 96px}
+.uto-hero h1{margin:0 0 18px;font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:var(--uto-color-ink,#f6f1e7)}
+.uto-hero h1 em{font-style:normal;color:var(--uto-color-accent,#d4a94e)}
+.uto-hero p{margin:0 0 30px;max-width:640px;font-weight:450;font-size:var(--uto-font-size-lead,22px);line-height:1.45;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-actions{display:flex;flex-wrap:wrap;gap:14px}
+.uto-section{margin-top:var(--uto-space-section,128px)}
+.uto-section>h2{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-.01em}
+.uto-section>p{margin:0 0 32px;max-width:620px;font-weight:450;font-size:18px;line-height:1.45;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-grid{display:flex;flex-wrap:wrap;gap:20px}
+.uto-footer{position:relative;z-index:1;padding:28px var(--uto-space-gutter,20px);border-top:1px solid var(--uto-color-line,rgba(212,169,78,.28));color:var(--uto-color-ink-3,#9a8f7b);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}}
+@media (prefers-reduced-motion:reduce){.uto-button,.uto-card{transition:none}}

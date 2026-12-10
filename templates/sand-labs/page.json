@@ -1,0 +1,7 @@
+{ "title": "Labs | Utopia Models",
+  "nav": [{ "label": "Labs", "href": "https://utopiamodels.ai/labs", "current": true }, { "label": "Learn", "href": "https://docs.utopiamodels.ai" }, { "label": "Services", "href": "https://services.utopiamodels.ai" }, { "label": "Company", "href": "https://utopiamodels.ai/company" }],
+  "hero": { "title": "Things we build in the *open*", "lead": "Each product is its own site and its own repo." },
+  "productsTitle": "Products", "productsLead": "Open source first.",
+  "products": [{ "meta": "Product", "title": "Eagle Eye", "body": "Outbound and inbound, in one place.", "href": "https://eagleeye.sh" },
+               { "meta": "Product", "title": "Vizier", "body": "Record videos with the script always on top.", "href": "https://vizier.utopiamodels.ai" },
+               { "meta": "Product", "title": "Resource Kit", "body": "The proven systems we copy from.", "href": "https://kit.utopiamodels.ai" }] }
