@@ -26,16 +26,26 @@ export function sandButton({ label, href, variant = 'solid' }) {
 
 /** SandCard: a glass card with a gold hairline edge. Pass href to make the whole card a link.
     props: meta (small label), title, body, price + per (pricing), items (bullet list), wide. */
-export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta }) {
+export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta, featured = false, badge, id, lead, label }) {
   injectStyles();
-  const el = h(href ? 'a' : 'div', { class: `uto-card${wide ? ' wide' : ''}`, href },
+  const el = h(href && !cta ? 'a' : 'div', { class: `uto-card${wide ? ' wide' : ''}${featured ? ' featured' : ''}`, href: cta ? null : href, 'data-offer': id, 'aria-label': label },
+    badge && h('span', { class: 'badge' }, badge),
     meta && h('div', { class: 'meta' }, meta),
     title && h('h3', {}, title),
     price && h('div', { class: 'price' }, price, per && h('small', {}, ` ${per}`)),
     body && h('p', {}, body),
+    lead && h('p', { class: 'lead' }, lead),
     items && h('ul', {}, items.map((i) => h('li', {}, i))),
-    cta && h('div', { class: 'grow' }), cta && sandButton({ label: cta, href: href || '#', variant: 'outline' }));
+    cta && h('div', { class: 'grow' }), cta && sandButton({ label: cta, href: href || '#', variant: featured ? 'solid' : 'outline' }));
   return el;
+}
+
+/** SandTable: a compare table. head: [string], rows: [[row label, ...cells]]. A cell of an em dash is dimmed. */
+export function sandTable({ head, rows }) {
+  injectStyles();
+  return h('div', { class: 'uto-tablewrap' }, h('table', { class: 'uto-table' },
+    h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { scope: 'col', class: i ? null : 'dim' }, t)))),
+    h('tbody', {}, rows.map(([row, ...cells]) => h('tr', {}, h('th', { scope: 'row' }, row), cells.map((c) => h('td', { class: c === '—' ? 'dim' : null }, c)))))));
 }
 
 /** SandNav: the nav as words written in sand that ARE real links. words: [{id, label?, href}] (id is the drawn word).
