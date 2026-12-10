@@ -23,7 +23,7 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 .uto-card p{margin:0;font-weight:450;font-size:16px;line-height:1.45;color:var(--uto-color-ink-2,#cfc6b4)}
 .uto-card .meta{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--uto-color-ink-3,#9a8f7b)}
 .uto-card .price{font-size:44px;line-height:1;color:var(--uto-color-accent-text,#e9cf8f)}
-.uto-card .price small{font-size:16px;color:var(--uto-color-ink-2,#cfc6b4)}
+.uto-card .price small{display:block;margin-top:8px;font-size:16px;color:var(--uto-color-ink-2,#cfc6b4)}
 .uto-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-weight:450;font-size:15px;color:var(--uto-color-ink-2,#cfc6b4)}
 .uto-card li:before{content:"";display:inline-block;width:6px;height:6px;margin-right:10px;border-radius:50%;background:var(--uto-color-accent,#d4a94e);vertical-align:middle}
 .uto-card .grow{flex:1}
