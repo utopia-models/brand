@@ -254,7 +254,7 @@ export function mountSandWorld(opts){
   // the guide keeps the words alive: it runs back over one, and a band of light follows its head through the sand
   var traceIdx = 0, tracing = null;
   function trace(){
-    if(writing || tracing || leaving || !wordsShown) return; var w = LINKS[traceIdx++ % LINKS.length], pr = {p:0}; st.mode = 'write';
+    if(writing || tracing || leaving || !wordsShown || !LINKS.length) return; var w = LINKS[traceIdx++ % LINKS.length], pr = {p:0}; st.mode = 'write';
     tracing = gsap.timeline({onComplete:function(){ tracing = null; w.st.ink = -1; st.mode = 'idle'; }});
     tracing.to(st, {hx:w.path[0][0], hy:w.path[0][1], duration: reduce ? 0.2 : 0.7, ease:'power2.inOut'})
       .to(pr, {p:1, duration: reduce ? 0.4 : 1.1, ease:'none', onUpdate:function(){
