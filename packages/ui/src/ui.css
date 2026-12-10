@@ -64,3 +64,6 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 .uto-cta h2{margin:0 0 10px;font-size:32px;font-weight:800}
 .uto-cta p{margin:0 auto 28px;max-width:560px;font-weight:450;font-size:18px;color:var(--uto-color-ink-2,#cfc6b4)}
 .uto-legal{margin-top:40px;text-align:center;font-size:13px;font-weight:450;color:var(--uto-color-ink-3,#9a8f7b)}
+.uto-shot{margin:0;padding:8px;border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-glass,rgba(20,17,12,.62))}
+.uto-shot img{display:block;width:100%;height:auto;border-radius:14px}
+.uto-cmd{margin:0;padding:22px 26px;overflow-x:auto;border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-glass,rgba(20,17,12,.62));color:var(--uto-color-ink,#f6f1e7);font:450 15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
