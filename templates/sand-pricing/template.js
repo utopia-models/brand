@@ -1,4 +1,5 @@
-/* sand-pricing: the services pricing layout (270px cards, 36/28 padding, 20px radius, 2px border) in gold sand.
+/* sand-pricing: the services offer page in gold sand. Centred hero, the plans as equal columns across the page (the featured
+   one raised), a numbered steps row, tables, two-column questions, final CTA. UTO-12936 (ask 9002: redesign of the services page).
    page.json: sand-page fields plus plans[{id?,meta,title,price,per,body,lead?,items[],badge?,featured?,cta,href}] (plansTitle, plansLead). */
 import { shell, contentSections } from '../shell.js';
-export function render(root, page) { return shell(root, page, contentSections(page)); }
+export function render(root, page) { return shell(root, page, contentSections(page), { center: true, cls: 'pricing' }); }

@@ -26,16 +26,18 @@ export function sandButton({ label, href, variant = 'solid' }) {
 
 /** SandCard: a glass card with a gold hairline edge. Pass href to make the whole card a link.
     props: meta (small label), title, body, price + per (pricing), items (bullet list), wide. */
-export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta, featured = false, badge, id, lead, label }) {
+export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta, featured = false, badge, id, lead, label, step, host }) {
   injectStyles();
   const el = h(href && !cta ? 'a' : 'div', { class: `uto-card${wide ? ' wide' : ''}${featured ? ' featured' : ''}`, href: cta ? null : href, 'data-offer': id, 'aria-label': label },
     badge && h('span', { class: 'badge' }, badge),
+    step && h('span', { class: 'step', 'aria-hidden': 'true' }, step),
     meta && h('div', { class: 'meta' }, meta),
     title && h('h3', {}, title),
     price && h('div', { class: 'price' }, price, per && h('small', {}, ` ${per}`)),
     body && h('p', {}, body),
     lead && h('p', { class: 'lead' }, lead),
     items && h('ul', {}, items.map((i) => h('li', {}, i))),
+    host && h('div', { class: 'host' }, host),
     cta && h('div', { class: 'grow' }), cta && sandButton({ label: cta, href: href || '#', variant: featured ? 'solid' : 'outline' }));
   return el;
 }

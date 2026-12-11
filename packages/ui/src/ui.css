@@ -68,3 +68,52 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 .uto-shot img{display:block;width:100%;height:auto;border-radius:14px}
 .uto-cmd{margin:0;padding:22px 26px;overflow-x:auto;border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-glass,rgba(20,17,12,.62));color:var(--uto-color-ink,#f6f1e7);font:600 15px/1.6 Archivo,system-ui,sans-serif;white-space:pre-wrap;word-break:break-all}
 .uto-cmd code{font:inherit}
+/* UTO-12936 (ask 9002): services and Labs redesign. Grids fill the page width (no 270px cards stranded on the left), the plans are
+   equal columns with the featured one raised, steps are numbered, questions sit two across without empty card height, and the
+   Labs products are numbered cards that read at once. Appended so earlier rules stay as they are; every value is a token. */
+.uto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:stretch}
+.uto-grid .uto-card{max-width:none;min-height:0}
+.uto-grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.uto-grid.plans.n3,.uto-grid.steps.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uto-grid.labs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uto-grid.labs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uto-eyebrow{margin:0 0 18px;font-size:var(--uto-font-size-label,14px);letter-spacing:var(--uto-font-tracking-label,.16em);text-transform:uppercase;color:var(--uto-color-accent-text,#e9cf8f)}
+.uto-hero.center{text-align:center;padding-top:24px}
+.uto-hero.center p{margin-left:auto;margin-right:auto}
+.uto-hero.center .uto-actions{justify-content:center}
+.uto-section>h2:before{content:"";display:block;width:36px;height:2px;margin-bottom:18px;border-radius:2px;background:var(--uto-color-accent,#d4a94e)}
+.pricing .uto-section{margin-top:112px}
+.pricing .uto-section.plans{margin-top:72px}
+.pricing .uto-section.plans>h2,.pricing .uto-section.plans>p{text-align:center;margin-left:auto;margin-right:auto}
+.pricing .uto-section.plans>h2:before{margin-left:auto;margin-right:auto}
+.uto-grid.plans{align-items:center}
+.uto-grid.plans .uto-card{padding:40px 32px;min-height:100%}
+.uto-grid.plans .uto-card.featured{padding:52px 32px;background:linear-gradient(180deg,rgb(212 169 78/.14),var(--uto-color-glass,rgba(20,17,12,.62)) 46%);min-height:calc(100% + 32px);margin:-16px 0}
+.uto-grid.plans .uto-card .price{font-size:52px;letter-spacing:-.02em}
+.uto-grid.plans .uto-card ul{gap:10px;padding-top:18px;border-top:1px solid var(--uto-color-line,rgba(212,169,78,.28))}
+.uto-grid.plans .uto-card .uto-button{width:100%;margin-top:10px}
+.uto-card .step{font-size:var(--uto-font-size-label,14px);letter-spacing:var(--uto-font-tracking-label,.16em);color:var(--uto-color-accent,#d4a94e)}
+.uto-grid.steps{position:relative;counter-reset:s}
+.uto-grid.steps .uto-card{padding:28px 26px}
+.uto-grid.steps .uto-card .step{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-bg,#0a0907);letter-spacing:0;font-size:16px;color:var(--uto-color-accent-hi,#f0d28a)}
+.uto-grid.two .uto-card{padding:26px 28px;gap:10px}
+.uto-grid.two .uto-card h3{font-size:19px}
+.uto-tablewrap{border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:var(--uto-color-glass,rgba(20,17,12,.62));backdrop-filter:blur(var(--uto-blur-glass,18px));-webkit-backdrop-filter:blur(var(--uto-blur-glass,18px))}
+.uto-table th,.uto-table td{padding:16px 22px}
+.uto-table tbody tr:last-child th,.uto-table tbody tr:last-child td{border-bottom:0}
+.uto-table thead th{background:rgb(212 169 78/.08);color:var(--uto-color-accent-text,#e9cf8f)}
+.uto-cta{padding:64px 24px;border-radius:var(--uto-radius-card,20px);border:2px solid var(--uto-color-line,rgba(212,169,78,.28));background:radial-gradient(120% 140% at 50% 0%,rgb(212 169 78/.16),var(--uto-color-glass,rgba(20,17,12,.62)) 60%)}
+.uto-cta h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+.labs .uto-hero.center h1{font-size:clamp(44px,8vw,96px)}
+.labs .uto-section.labs{margin-top:80px}
+.uto-grid.labs .uto-card{padding:36px 34px 30px;gap:12px;min-height:240px}
+.uto-grid.labs .uto-card h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.01em}
+.uto-grid.labs .uto-card p{font-size:17px;max-width:44ch}
+.uto-grid.labs .uto-card .host{margin-top:auto;padding-top:18px;border-top:1px solid var(--uto-color-line,rgba(212,169,78,.28));display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--uto-color-ink-3,#9a8f7b);overflow-wrap:anywhere}
+.uto-grid.labs .uto-card .host:after{content:"Open \2192";flex:none;color:var(--uto-color-accent-hi,#f0d28a)}
+.uto-grid.labs a.uto-card:hover{transform:translateY(-3px)}
+.uto-grid.labs a.uto-card{transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.uto-header .uto-links a,.uto-brand{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:900px){.uto-grid.plans.n3,.uto-grid.steps.n3,.uto-grid.labs,.uto-grid.labs.n3{grid-template-columns:minmax(0,1fr)}.uto-grid.plans .uto-card.featured{margin:0;min-height:0}.uto-grid.plans{align-items:stretch}}
+@media (max-width:520px){.uto-header{padding:8px 16px;gap:12px}.uto-brand{white-space:nowrap;font-size:16px;gap:8px}.uto-brand svg{width:36px;height:22px}.uto-links{flex-wrap:nowrap;gap:0 16px}.uto-links a{font-size:15px}.pricing .uto-section{margin-top:72px}.uto-cta{padding:44px 20px}.uto-grid.labs .uto-card{padding:28px 24px 24px;min-height:0}.uto-table th,.uto-table td{padding:12px 14px}}
+@media (prefers-reduced-motion:reduce){.uto-grid.labs a.uto-card{transition:none}.uto-grid.labs a.uto-card:hover{transform:none}}
