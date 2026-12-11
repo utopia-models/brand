@@ -30,11 +30,11 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 /* page shell */
 .uto-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
 .uto-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--uto-space-gutter,20px);border-bottom:1px solid var(--uto-color-line,rgba(212,169,78,.28));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgb(10 9 7/.55)}
-.uto-brand{display:flex;align-items:center;gap:12px;color:var(--uto-color-ink,#f6f1e7);text-decoration:none;font-size:18px;letter-spacing:.02em}
+.uto-brand{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:44px;white-space:nowrap;color:var(--uto-color-ink,#f6f1e7);text-decoration:none;font-size:18px;letter-spacing:.02em}
 .uto-brand svg{width:44px;height:26px}
-.uto-links{display:flex;flex-wrap:wrap;gap:6px 22px}
-.uto-links a{color:var(--uto-color-ink-2,#cfc6b4);text-decoration:none;font-size:16px;padding:6px 2px;border-bottom:1px solid transparent}
-.uto-links a:hover,.uto-links a[aria-current]{color:var(--uto-color-accent-hi,#f0d28a);border-bottom-color:var(--uto-color-line,rgba(212,169,78,.28))}
+.uto-links{display:flex;flex-wrap:nowrap;gap:4px}
+.uto-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;white-space:nowrap;color:var(--uto-color-ink-2,#cfc6b4);text-decoration:none;font-size:16px}
+.uto-links a:hover,.uto-links a[aria-current]{color:var(--uto-color-accent-hi,#f0d28a);text-decoration:underline;text-decoration-color:var(--uto-color-line,rgba(212,169,78,.28));text-decoration-thickness:1px;text-underline-offset:7px}
 .uto-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:72px var(--uto-space-gutter,20px) 96px}
 .uto-hero h1{margin:0 0 18px;font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:var(--uto-color-ink,#f6f1e7)}
 .uto-hero h1 em{font-style:normal;color:var(--uto-color-accent,#d4a94e)}
@@ -43,9 +43,12 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 .uto-section{margin-top:var(--uto-space-section,128px)}
 .uto-section>h2{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-.01em}
 .uto-section>p{margin:0 0 32px;max-width:620px;font-weight:450;font-size:18px;line-height:1.45;color:var(--uto-color-ink-2,#cfc6b4)}
-.uto-grid{display:flex;flex-wrap:wrap;gap:20px}
+/* cards fill the content column in equal tracks (three at 1120); a wide card spans the row and sizes to its text */
+.uto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.uto-grid>.uto-card{max-width:none}
+.uto-grid>.uto-card.wide{grid-column:1/-1;min-height:0;padding:26px 28px;gap:10px}
 .uto-footer{position:relative;z-index:1;padding:28px var(--uto-space-gutter,20px);border-top:1px solid var(--uto-color-line,rgba(212,169,78,.28));color:var(--uto-color-ink-3,#9a8f7b);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}}
+@media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}.uto-header{gap:12px}.uto-brand{font-size:16px;gap:8px}.uto-brand svg{width:34px;height:20px}.uto-links a{padding:0 7px}}
 @media (prefers-reduced-motion:reduce){.uto-button,.uto-card{transition:none}}
 
 .uto-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
