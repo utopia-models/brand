@@ -1,6 +1,6 @@
 # Utopia brand kit
 
-The one source of how every Utopia surface looks: **gold sand and magic particles**. A site imports the kit; it never copies code in.
+The one source of how every Utopia surface looks: **Vercel Geist** (palette, type, components) over a **subtle gold sand** particle background (Tyler 12-11: "Vercel Geist for now ... what we want for Utopia is that gold sand, the sand animations, subtle. The rest we can just copy"). A site imports the kit; it never copies code in.
 
 - Storybook (every part, live): https://brand.utopiamodels.ai
 - Static bundle for plain HTML pages: `https://brand.utopiamodels.ai/v1/{tokens.css,sand.js}`
@@ -9,7 +9,7 @@ The one source of how every Utopia surface looks: **gold sand and magic particle
 
 ```
 packages/
-  tokens/       CSS variables + JSON (ink #0a0907, gold #d4a94e, Archivo 600)
+  tokens/       CSS variables + JSON: Vercel Geist dark palette (also as --ds-*), Geist Sans and Mono; gold only in color.sand
   sand-engine/  the particle engine, extracted from the original utopiamodels.ai home
   scenes/       pyramid, sun and rays, the Akhet mark, the builder's cord
   ui/           sand nav, button, card, page shell (vanilla DOM)
