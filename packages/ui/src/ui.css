@@ -52,8 +52,8 @@ a.uto-card:hover,.uto-card.hot{border-color:rgb(240 210 138/.7);background:var(-
 @media (prefers-reduced-motion:reduce){.uto-button,.uto-card{transition:none}}
 
 .uto-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.uto-dsc{position:fixed;transform:translateX(-50%);text-align:center;color:#e9e1cf;font:600 15px/1.45 Archivo,system-ui,sans-serif;opacity:0;pointer-events:none;text-shadow:0 0 12px #0a0907;margin:0;z-index:1}
-@media(max-width:640px){.uto-dsc{font-size:13px}}
+.uto-dsc{position:fixed;transform:translateX(-50%);text-align:center;color:#e9e1cf;font:600 16px/1.45 Archivo,system-ui,sans-serif;text-wrap:balance;opacity:0;pointer-events:none;text-shadow:0 0 12px #0a0907;margin:0;z-index:1}
+@media(max-width:640px){.uto-dsc{font-size:14px}}
 .uto-card.featured{border-color:rgb(240 210 138/.7);box-shadow:var(--uto-shadow-accent,0 12px 40px -8px rgba(212,169,78,.38))}
 .uto-card .badge{position:absolute;top:-13px;left:28px;padding:4px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--uto-color-accent,#d4a94e);color:var(--uto-color-bg,#0a0907)}
 .uto-card p.lead{color:var(--uto-color-ink,#f6f1e7)}

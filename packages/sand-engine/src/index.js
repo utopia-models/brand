@@ -11,7 +11,9 @@ import { SHAPES, AK, AKHET } from '@utopia-models/scenes';
 
 /* opts: { canvas, words: [{id, el}] (el = the <a> that carries the link), intensity = 1 }.
    opts.layout = 'labs': words carry {id, label, kind: 'title'|'prod'|'nav', el?, d?}; the title and the four products are written big,
-   each product's description (d) fades in under it, and the glyph cycle is not drawn (the Labs page; look unchanged from the original labs.html). */
+   each product's description (d) fades in beside or under it, and the glyph cycle is not drawn (the Labs page).
+   Labs on a wide screen (aspect >= 1.15) is the phone's ordered list laid out as rows: each product right-aligned against a centre
+   gutter, its description left-aligned beside it (Tyler 12-10: "I really like the mobile view, but I don't really like the desktop view"). */
 export function mountSandWorld(opts){
   var listeners = [], tickFn, dead = false, LABS = opts.layout === 'labs';
   function on(type, fn, o){ addEventListener(type, fn, o); listeners.push([type, fn, o]); }
@@ -165,17 +167,21 @@ export function mountSandWorld(opts){
   var fontReady = false;
   // ONE constant places the nav words: the sand text and the click targets (placeAnchor reads w.box, built from wy) both derive from it.
   var NAV_Y = LABS ? {wide:-0.80, phone:-0.90} : {wide:-0.80, phone:-0.71};
+  // Labs rows (wide screens): the gutter's x and the row heights; narrower than ROWS_ASP falls back to the phone's centred column.
+  var ROWS_ASP = 1.15, GUT = {x:-0.12, gap:0.05}, ROWS = false;
   function layoutWords(){
-    var phone = asp < 0.8, H = phone ? 0.15 : 0.17, gap = phone ? 0.215 : 0.36, wy = phone ? NAV_Y.phone : NAV_Y.wide;
+    var phone = asp < 0.8, H = phone ? 0.15 : (LABS ? 0.1 : 0.17), gap = phone ? 0.215 : 0.36, wy = phone ? NAV_Y.phone : NAV_Y.wide;
+    ROWS = LABS && asp >= ROWS_ASP; var col = LABS && !ROWS && !phone; if(col) wy = -0.88;
     var c = document.createElement('canvas'), W = LABS ? 1100 : 760, Hc = 220; c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
     x.font = '600 150px ' + (fontReady ? 'Archivo' : 'system-ui, sans-serif');
-    var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(NAV.length - 1);
-    var fit = Math.min(1, asp*1.7*180/H/tot); H *= fit; var cur = -tot/2;
-    var PY = phone ? [0.26,-0.02,-0.30,-0.58] : [0.14,0.14,-0.34,-0.34], PX = phone ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = phone ? 0.115 : 0.15;
+    var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : LABS ? 0.13 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(NAV.length - 1);
+    var fit = Math.min(1, asp*(LABS && phone ? 1.5 : 1.7)*180/H/tot); H *= fit; var cur = -tot/2;
+    var PY = ROWS ? [0.25,0.01,-0.23,-0.47] : phone ? [0.26,-0.02,-0.30,-0.58] : col ? [0.30,0.04,-0.22,-0.48] : [0.14,0.14,-0.34,-0.34],
+      PX = (phone || col || ROWS) ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = ROWS ? 0.13 : (phone || col) ? 0.115 : 0.15;
     var pi = 0, ni = 0, navH = H;
     WORDS.forEach(function(w){
       var cxw, wq = wy, Hq = navH;
-      if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.5; Hq = phone ? 0.22 : 0.3; }
+      if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.53; Hq = phone ? 0.22 : 0.22; }
       else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
       else { cxw = (cur + wd[ni]/2)*navH/180; cur += wd[ni] + gw; ni++; }
       x.clearRect(0,0,W,Hc); x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
@@ -184,6 +190,7 @@ export function mountSandWorld(opts){
       var d = x.getImageData(0,0,W,Hc).data, pts = [], minx=W, maxx=0, miny=Hc, maxy=0;
       for(var yy=0;yy<Hc;yy+=1) for(var xx=0;xx<W;xx+=1) if(d[(yy*W+xx)*4+3] > 120){ pts.push(xx,yy); if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(yy<miny)miny=yy; if(yy>maxy)maxy=yy; }
       var sc = Hq/180, m = pts.length/2, arr = [];
+      if(ROWS && w.kind === 'prod') cxw = GUT.x - GUT.gap - (maxx - W/2)*sc; // right edge of the word on the gutter
       for(var i=0;i<WN;i++){ var j = (rnd()*m)|0; var px = pts[j*2] + rnd() - 0.5, py = pts[j*2+1] + rnd() - 0.5;
         arr.push([ (px - W/2)*sc + cxw, -(py - 110)*sc + wq ]); }
       // writing order: left to right with a little vertical wander, like a hand
@@ -200,7 +207,9 @@ export function mountSandWorld(opts){
   function toPx(x, y){ return [ (x/asp + 1)/2*innerWidth, (1 - y)/2*innerHeight ]; }
   function placeAnchor(w){
     var a = toPx(w.box.x0, w.box.y1), b = toPx(w.box.x1, w.box.y0), padX = 18, padY = Math.max(0, (64 - (b[1]-a[1]))/2) + 8;
-    if(w.d){ var cp = toPx((w.box.x0+w.box.x1)/2, w.box.y0); w.d.style.left = cp[0]+'px'; w.d.style.top = (cp[1]+10)+'px'; w.d.style.width = Math.min(innerWidth*(asp<0.8?0.86:0.34), 400)+'px'; }
+    if(w.d){ var ds = w.d.style;
+      if(ROWS){ var rp = toPx(GUT.x + GUT.gap, (w.box.y0+w.box.y1)/2); ds.left = rp[0]+'px'; ds.top = rp[1]+'px'; ds.width = Math.min(innerWidth*0.3, 420)+'px'; ds.transform = 'translateY(-50%)'; ds.textAlign = 'left'; }
+      else { var cp = toPx((w.box.x0+w.box.x1)/2, w.box.y0); ds.left = cp[0]+'px'; ds.top = (cp[1]+10)+'px'; ds.width = Math.min(innerWidth*0.86, 420)+'px'; ds.transform = ''; ds.textAlign = ''; } }
     var s = w.el.style; s.left = (a[0]-padX)+'px'; s.top = (a[1]-padY)+'px'; s.width = (b[0]-a[0]+padX*2)+'px'; s.height = (b[1]-a[1]+padY*2)+'px';
   }
   function resize(){
