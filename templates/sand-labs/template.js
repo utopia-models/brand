@@ -8,7 +8,7 @@ export function render(root, page) {
   if (page.world) {
     injectStyles(); root.classList.add('uto-root'); document.title = page.title || 'Labs | Utopia Models';
     root.style.cssText = 'height:100vh;overflow:hidden;overscroll-behavior:none;user-select:none';
-    const w = sandLabsWorld({ title: page.worldTitle || 'Labs', host: root, intensity: 1,
+    const w = sandLabsWorld({ title: page.worldTitle || 'Labs', host: root, intensity: 0.7,
       products: page.products.map((p) => ({ id: p.id, label: p.title, href: p.href, d: p.d })),
       nav: (page.nav || []).map((l) => ({ id: l.label.toLowerCase(), href: l.href, current: l.current })) });
     return { destroy() { w.destroy(); } };

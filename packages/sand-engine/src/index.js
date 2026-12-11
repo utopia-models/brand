@@ -22,8 +22,9 @@ export function mountSandWorld(opts){
   var canvas = opts.canvas;
   var Q = new URLSearchParams(location.search), DPR = Q.has('dpr') ? +Q.get('dpr') : Math.min(window.devicePixelRatio||1, 2), lastScale = 0;
   var renderer = new OGL.Renderer({canvas:canvas, alpha:false, antialias:false, dpr:DPR, powerPreference:'high-performance'});
-  var gl = renderer.gl; gl.clearColor(0.039,0.035,0.027,1);
-  var GOLD1=[212/255,169/255,78/255], GOLD2=[240/255,210/255,138/255], GOLD3=[255/255,244/255,214/255];
+  var gl = renderer.gl; gl.clearColor(10/255,10/255,10/255,1); // Geist background-100 #0a0a0a
+  // the grains: tokens color.sand (gold = metallic gold #d4af37, Tyler 12-11 'I like the actual gold'; lit #f0d28a; spark #fff4d6). Gold lives only here.
+  var GOLD1=[212/255,175/255,55/255], GOLD2=[240/255,210/255,138/255], GOLD3=[255/255,244/255,214/255];
   var rnd = Math.random;
   function gauss(){ var u=0; for(var i=0;i<4;i++) u+=rnd(); return (u-2)*1.7; }
 
@@ -173,7 +174,7 @@ export function mountSandWorld(opts){
     var phone = asp < 0.8, H = phone ? 0.15 : (LABS ? 0.1 : 0.17), gap = phone ? 0.215 : 0.36, wy = phone ? NAV_Y.phone : NAV_Y.wide;
     ROWS = LABS && asp >= ROWS_ASP; var col = LABS && !ROWS && !phone; if(col) wy = -0.88;
     var c = document.createElement('canvas'), W = LABS ? 1100 : 760, Hc = 220; c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
-    x.font = '600 150px ' + (fontReady ? 'Archivo' : 'system-ui, sans-serif');
+    x.font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif');
     var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : LABS ? 0.13 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(NAV.length - 1);
     var fit = Math.min(1, asp*(LABS && phone ? 1.5 : 1.7)*180/H/tot); H *= fit; var cur = -tot/2;
     var PY = ROWS ? [0.25,0.01,-0.23,-0.47] : phone ? [0.26,-0.02,-0.30,-0.58] : col ? [0.30,0.04,-0.22,-0.48] : [0.14,0.14,-0.34,-0.34],
@@ -185,7 +186,7 @@ export function mountSandWorld(opts){
       else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
       else { cxw = (cur + wd[ni]/2)*navH/180; cur += wd[ni] + gw; ni++; }
       x.clearRect(0,0,W,Hc); x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
-      x.font = '600 150px ' + (fontReady ? 'Archivo' : 'system-ui, sans-serif');
+      x.font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif');
       x.fillText(w.label, W/2, 160);
       var d = x.getImageData(0,0,W,Hc).data, pts = [], minx=W, maxx=0, miny=Hc, maxy=0;
       for(var yy=0;yy<Hc;yy+=1) for(var xx=0;xx<W;xx+=1) if(d[(yy*W+xx)*4+3] > 120){ pts.push(xx,yy); if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(yy<miny)miny=yy; if(yy>maxy)maxy=yy; }
@@ -224,8 +225,8 @@ export function mountSandWorld(opts){
   }
   on('resize', resize);
   resize();
-  if(document.fonts && document.fonts.load){ Promise.race([document.fonts.load('600 150px Archivo'), new Promise(function(r){ setTimeout(r, 2500); })])
-    .then(function(){ fontReady = document.fonts.check('600 150px Archivo'); if(fontReady) layoutWords(); }); }
+  if(document.fonts && document.fonts.load){ Promise.race([document.fonts.load('600 150px Geist'), new Promise(function(r){ setTimeout(r, 2500); })])
+    .then(function(){ fontReady = document.fonts.check('600 150px Geist'); if(fontReady) layoutWords(); }); }
 
   // ---------- the guide: follows the finger; idles in a slow figure; writes when asked
   var st = {hx:0, hy:-0.2, intro:0, mix:0, pulse:1, flash:0, headA:0, mode:'idle'};

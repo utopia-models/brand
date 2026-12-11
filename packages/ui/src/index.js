@@ -4,7 +4,7 @@ import css from './ui.css?inline';
 import { mountSandWorld } from '@utopia-models/sand-engine';
 
 let injected = false;
-/** Inject the UI stylesheet once (tokens.css supplies the variables and the Archivo font). */
+/** Inject the UI stylesheet once (tokens.css supplies the variables and the Geist fonts). */
 export function injectStyles() {
   if (injected || typeof document === 'undefined') return;
   injected = true;
@@ -24,7 +24,7 @@ export function sandButton({ label, href, variant = 'solid' }) {
   return href ? h('a', { class: `uto-button ${variant}`, href }, label) : h('button', { class: `uto-button ${variant}`, type: 'button' }, label);
 }
 
-/** SandCard: a glass card with a gold hairline edge. Pass href to make the whole card a link.
+/** SandCard: a Geist card (glass over the sand, gray-alpha-400 hairline edge). Pass href to make the whole card a link.
     props: meta (small label), title, body, price + per (pricing), items (bullet list), wide. */
 export function sandCard({ meta, title, body, price, per, items, href, wide = false, cta, featured = false, badge, id, lead, label }) {
   injectStyles();
@@ -50,7 +50,7 @@ export function sandTable({ head, rows }) {
 
 /** SandNav: the nav as words written in sand that ARE real links. words: [{id, label?, href}] (id is the drawn word).
     Mounts the full sand world (canvas + particle words) into `host`. Returns {el, canvas, world, destroy}. */
-export function sandNav({ words, host = document.body, intensity = 1, label = 'Utopia Models' }) {
+export function sandNav({ words, host = document.body, intensity = 0.7, label = 'Utopia Models' }) {
   injectStyles();
   const canvas = h('canvas', { class: 'uto-world', role: 'img', tabindex: '-1', 'aria-label': 'Sand shifts between a builder\'s cord, pyramids, the sun and the Utopia Models mark. A light follows your finger and writes the way in.' });
   const nav = h('nav', { class: 'uto-nav', 'aria-label': label }, words.map((w) => h('a', { id: `uto-w-${w.id}`, href: w.href, 'aria-label': w.label || w.id }, w.label || w.id)));
@@ -61,7 +61,7 @@ export function sandNav({ words, host = document.body, intensity = 1, label = 'U
 
 /** SandLabsWorld: the Labs page as one sand world: the title and every product written in sand (each a real link, its one-line
     description fading in under it) and the site nav words. words: { title, products: [{id, label?, href, d}], nav: [{id, href, current?}] }. */
-export function sandLabsWorld({ title = 'Labs', products, nav, host = document.body, intensity = 1, label = 'Utopia Models' }) {
+export function sandLabsWorld({ title = 'Labs', products, nav, host = document.body, intensity = 0.7, label = 'Utopia Models' }) {
   injectStyles();
   const canvas = h('canvas', { class: 'uto-world', role: 'img', tabindex: '-1', 'aria-label': `${title}, written in sand: ${products.map((p) => p.label || p.id).join(', ')}. A light follows your finger and writes the way.` });
   const pNav = h('nav', { class: 'uto-nav', 'aria-label': `${title} products` }, products.map((p) => h('a', { id: `uto-p-${p.id}`, href: p.href, 'aria-label': p.label || p.id }, p.label || p.id)));
@@ -75,8 +75,8 @@ export function sandLabsWorld({ title = 'Labs', products, nav, host = document.b
   return { canvas, world, destroy() { world.destroy(); [canvas, pNav, sNav, ...descs].forEach((e) => e.remove()); } };
 }
 
-/** SandBackdrop: the sand world behind a content page at the content intensity (token sand.intensity.content, 0.4). No words. */
-export function sandBackdrop({ host = document.body, intensity = 0.4 } = {}) {
+/** SandBackdrop: the sand world behind a content page at the content intensity (token sand.intensity.content, 0.28: subtle). No words. */
+export function sandBackdrop({ host = document.body, intensity = 0.28 } = {}) {
   injectStyles();
   const canvas = h('canvas', { class: 'uto-world behind', 'aria-hidden': 'true' });
   host.prepend(canvas);
@@ -88,6 +88,7 @@ export function sandBackdrop({ host = document.body, intensity = 0.4 } = {}) {
 export function sandMark() {
   const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
   s.setAttribute('viewBox', '0 160 400 150'); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = '<g fill="none" stroke="#d4a94e" stroke-width="10" stroke-linejoin="round"><path d="M22 300 L111 174 L200 300 Z"/><path d="M200 300 L289 174 L378 300 Z"/></g><circle cx="200" cy="236" r="44" fill="#d4a94e"/>';
+  // Geist: the mark is drawn in the text colour (currentColor, gray-1000), like Vercel's own triangle; no flat gold
+  s.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M22 300 L111 174 L200 300 Z"/><path d="M200 300 L289 174 L378 300 Z"/></g><circle cx="200" cy="236" r="44" fill="currentColor"/>';
   return s;
 }

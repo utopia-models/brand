@@ -5,7 +5,7 @@ export function shell(root, page, sections = []) {
   injectStyles();
   root.classList.add('uto-root');
   document.title = page.title || 'Utopia Models';
-  const backdrop = sandBackdrop({ host: root, intensity: page.intensity ?? 0.4 });
+  const backdrop = sandBackdrop({ host: root, intensity: page.intensity ?? 0.28 });
   const links = h('nav', { class: 'uto-links', 'aria-label': 'Utopia Models' }, (page.nav || []).map((l) => h('a', { href: l.href, 'aria-current': l.current ? 'page' : null }, l.label)));
   const header = h('header', { class: 'uto-header' }, h('a', { class: 'uto-brand', href: page.home || 'https://utopiamodels.ai' }, sandMark(), page.brand || 'Utopia Models'), links);
   const hero = page.hero && h('section', { class: 'uto-hero' },
