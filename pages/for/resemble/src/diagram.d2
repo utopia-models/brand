@@ -1,0 +1,45 @@
+# Eagle Live voice agent, C4 container level, with the two places Resemble AI plugs in.
+# Copied from: docs/features/video-specs/universe-technical/v01/diagram.d2 (utopia-models/fleet), same GCP look.
+# Render: d2 --layout=elk diagram.d2 diagram.svg
+vars: {d2-config: {layout-engine: elk; pad: 32}}
+direction: right
+style: {fill: "#ffffff"}
+
+classes: {
+  box: {shape: rectangle; width: 250; height: 200; icon.near: top-center; label.near: bottom-center; style: {fill: "#ffffff"; stroke: "#dadce0"; stroke-width: 2; border-radius: 10; font-color: "#202124"; font-size: 20; shadow: true}}
+  resemble: {shape: rectangle; width: 270; height: 200; icon.near: top-center; label.near: bottom-center; style: {fill: "#fef7e0"; stroke: "#f29900"; stroke-width: 3; border-radius: 10; font-color: "#202124"; font-size: 20; bold: true; shadow: true}}
+  edge: {style: {stroke: "#5f6368"; stroke-width: 2; font-size: 18; font-color: "#3c4043"}}
+}
+
+caller: "Caller\n[Person]\nphone or browser" {shape: person; width: 130; height: 160; style: {fill: "#e8f0fe"; stroke: "#1967d2"; font-color: "#1967d2"; font-size: 20}}
+
+eagle: "Eagle Live voice agent [Software System, Utopia Models]" {
+  style: {fill: "#f1f3f4"; stroke: "#5f6368"; stroke-width: 2; stroke-dash: 4; border-radius: 12; font-color: "#3c4043"; font-size: 22; bold: true}
+  label.near: top-left
+
+  room: "LiveKit room\n[Container: WebRTC SFU]\n:7900, one room per call" {class: box; icon: ./cloud_endpoints.svg}
+  ears: "Pipecat agent\n[Container: Python]\nSilero VAD + Smart Turn" {class: box; icon: ./cloud_run.svg}
+  stt: "call-stt\n[Container: sherpa-onnx]\nNeMo FastConformer\n~220 ms behind speech" {class: box; icon: ./speech-to-text.svg; height: 220}
+  srv: "Eagle Live server\n[Container: HTTP + WS]\n:18787, no audio, no keys" {class: box; icon: ./compute_engine.svg}
+  brain: "calls-copilot\n[Container: LLM worker]\nClaude Haiku 5.5,\none warm process" {class: box; icon: ./vertexai.svg; height: 220}
+  overlay: "Tauri overlay\n[Container: desktop]\nanswer card < 2 s" {class: box; icon: ./pubsub.svg}
+}
+
+resemble: "Resemble AI [External Software System]" {
+  style: {fill: "#fff8e1"; stroke: "#f29900"; stroke-width: 2; border-radius: 12; font-color: "#b06000"; font-size: 22; bold: true}
+  label.near: top-left
+  detect: "Resemble Detect\n[API: deepfake detection]\nscores the caller's audio\nPLUG-IN 1" {class: resemble; icon: ./cloud_armor.svg; height: 230}
+  tts: "Resemble TTS + voice clone\n[API: streaming TTS]\nthe agent's own voice\nPLUG-IN 2" {class: resemble; icon: ./text-to-speech.svg; height: 230}
+}
+
+caller -> eagle.room: "1 audio (WebRTC)" {class: edge}
+eagle.room -> eagle.ears: "2 audio frames" {class: edge}
+eagle.ears -> eagle.stt: "3 speech turn" {class: edge}
+eagle.stt -> eagle.srv: "4 transcript line" {class: edge}
+eagle.srv -> eagle.brain: "5 question + brief" {class: edge}
+eagle.brain -> eagle.srv: "6 answer" {class: edge}
+eagle.srv -> eagle.overlay: "7a card (copilot mode)" {class: edge}
+eagle.srv -> resemble.tts: "7b reply text (agent mode)" {class: edge; style.stroke: "#f29900"; style.stroke-width: 3}
+resemble.tts -> eagle.room: "8 streamed audio, cloned voice" {class: edge; style.stroke: "#f29900"; style.stroke-width: 3}
+eagle.ears -> resemble.detect: "audio sample" {class: edge; style.stroke: "#f29900"; style.stroke-dash: 5}
+resemble.detect -> eagle.srv: "synthetic-voice score" {class: edge; style.stroke: "#f29900"; style.stroke-dash: 5}

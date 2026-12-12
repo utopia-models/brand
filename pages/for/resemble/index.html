@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex,nofollow">
+<title>Eagle Live x Resemble AI | Utopia Models</title>
+<meta name="description" content="For David Bloomquist at Resemble AI: a live Eagle Live demo, the voice pipeline diagram with the two places Resemble plugs in, and a 90-second walkthrough.">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+html,body{margin:0;background:#0a0a0a}
+.el-video video{width:100%;max-width:960px;border-radius:12px;border:1px solid var(--uto-color-line);background:#000;display:block}
+.el-demo{border:1px solid var(--uto-color-line);border-radius:12px;background:var(--uto-color-glass);padding:16px;max-width:960px;font-family:Geist,"Geist Fallback",system-ui,sans-serif;color:var(--uto-color-ink)}
+.el-bar{display:flex;gap:10px;align-items:center;font:500 12px/1 "Geist Mono",monospace;color:var(--uto-color-ink-2);margin-bottom:12px}
+.el-dot{width:8px;height:8px;border-radius:50%;background:var(--uto-color-success)}
+.el-ms{margin-left:auto}
+.el-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.el-cols{grid-template-columns:1fr}}
+.el-feed,.el-cards{min-height:260px;max-height:340px;overflow:auto;border:1px solid var(--uto-color-line);border-radius:8px;padding:10px;background:var(--uto-color-bg)}
+.el-line{margin:0 0 8px;font-size:14px;line-height:1.45}
+.el-line b{font:600 11px "Geist Mono",monospace;margin-right:6px;color:var(--uto-color-link)}
+.el-me b{color:var(--uto-color-ink-3)}
+.el-card{border:1px solid var(--uto-color-line-hi);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--uto-color-surface);animation:elin .2s ease-out}
+@keyframes elin{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.el-card p{margin:0 0 6px;font-size:14px;line-height:1.45}
+.el-card span{display:block;font:500 11px "Geist Mono",monospace;color:var(--uto-color-ink-3);text-transform:uppercase}
+.el-hint,.el-note{color:var(--uto-color-ink-3);font-size:13px}
+.el-in{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.el-in input{flex:1 1 280px;min-height:44px;border-radius:8px;border:1px solid var(--uto-color-line-hi);background:var(--uto-color-bg);color:var(--uto-color-ink);padding:0 12px;font:inherit;font-size:15px}
+.el-btn{min-height:44px;border-radius:8px;border:1px solid var(--uto-color-line-hi);background:transparent;color:var(--uto-color-ink);padding:0 14px;font:500 14px Geist,system-ui,sans-serif;cursor:pointer}
+.el-btn:disabled{opacity:.45;cursor:default}
+.el-solid{background:var(--uto-color-accent);color:var(--uto-color-accent-ink);border-color:var(--uto-color-accent)}
+.el-say{min-height:36px;font-size:13px}
+.uto-shot img{width:100%;height:auto;background:#fff;border-radius:8px}
+</style></head>
+<body><script type="module">
+import { renderPage } from "https://brand.utopiamodels.ai/v1/sand.js";
+import { mount } from "./demo.js";
+const page = await (await fetch("./page.json")).json();
+renderPage("sand-page", page, document.body);
+const main = document.querySelector(".uto-main"), hero = document.querySelector(".uto-hero");
+const sec = (id, title, lead) => { const s = document.createElement("section"); s.className = "uto-section"; s.id = id;
+  const h = document.createElement("h2"); h.textContent = title; const p = document.createElement("p"); p.textContent = lead; s.append(h, p); return s; };
+const v = sec("video", page.video.title, page.video.lead);
+const box = document.createElement("div"); box.className = "el-video";
+box.innerHTML = `<video controls playsinline preload="metadata" poster="${page.video.poster}" src="${page.video.src}"></video>`;
+v.append(box);
+const d = sec("demo", page.demo.title, page.demo.lead);
+const host = document.createElement("div"); d.append(host); mount(host);
+hero.after(v, d);
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script></body></html>

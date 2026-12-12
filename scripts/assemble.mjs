@@ -23,4 +23,6 @@ for (const n of readdirSync("templates", { withFileTypes: true }).filter((d) => 
   writeFileSync(`dist/site/templates/${n.name}/index.html`, html(n.name));
   cpSync(`templates/${n.name}/page.json`, `dist/site/templates/${n.name}/page.json`);
 }
+// pages/: finished one-off pages served as they are (pages/for/<who>/ -> brand.utopiamodels.ai/for/<who>/); a page's src/ (diagram sources) is not shipped.
+cpSync("pages", "dist/site", { recursive: true, filter: (p) => !/(^|\/)src(\/|$)/.test(p.replace(/^pages\/?/, "")) });
 console.log("assemble: dist/site ready");
