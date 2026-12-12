@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Labs · Utopia Models</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Open-source tools from Utopia Models, built for AI agents.">
+<!-- Mockup for labs.utopiamodels.ai (UTO-14509). Reference: vercel.com/templates (refs/vercel-templates-*.png). Geist tokens only;
+     no sand here (gold sand is the front page only). Words come from the live labs.json. -->
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{background:var(--uto-color-bg-deep)}
+body{margin:0;color:var(--uto-color-ink);font-family:var(--uto-font-family-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:32px;height:64px;padding:0 24px;background:var(--uto-color-glass);
+  backdrop-filter:blur(var(--uto-blur-glass));-webkit-backdrop-filter:blur(var(--uto-blur-glass));border-bottom:1px solid var(--uto-color-geist-gray-alpha-200)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.brand svg{width:26px;height:auto}
+header nav{display:flex;gap:24px;font-size:14px;color:var(--uto-color-ink-2)}
+header nav a[aria-current]{color:var(--uto-color-ink)}
+.right{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:var(--uto-radius-control);font-size:14px;font-weight:500;
+  border:1px solid var(--uto-color-geist-gray-alpha-400);background:var(--uto-color-bg-deep);color:var(--uto-color-ink)}
+.btn:hover{background:var(--uto-color-geist-gray-100)}
+.btn.primary{background:var(--uto-color-accent);color:var(--uto-color-accent-ink);border-color:var(--uto-color-accent)}
+main{max-width:1400px;margin:0 auto;padding:72px 24px 96px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+h1{font-size:48px;line-height:1.1;letter-spacing:var(--uto-font-tracking-display);font-weight:600;margin:0 0 16px}
+.lead{color:var(--uto-color-ink-2);font-size:18px;max-width:420px;margin:0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:10px;width:260px;height:40px;padding:0 14px;border:1px solid var(--uto-color-geist-gray-alpha-500);border-radius:var(--uto-radius-pill);color:var(--uto-color-ink-3);font-size:14px}
+.search svg,.btn svg{width:15px;height:15px}
+.chips{display:flex;gap:6px;margin:0 0 24px;flex-wrap:wrap}
+.chip{height:28px;padding:0 12px;border-radius:var(--uto-radius-pill);border:1px solid var(--uto-color-geist-gray-400);font-size:13px;color:var(--uto-color-ink-2);display:inline-flex;align-items:center}
+.chip.on{background:var(--uto-color-geist-gray-1000);color:var(--uto-color-accent-ink);border-color:var(--uto-color-geist-gray-1000)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--uto-color-geist-gray-400);background:var(--uto-color-bg);border-radius:var(--uto-radius-card);overflow:hidden;transition:border-color var(--uto-motion-press)}
+.card:hover{border-color:var(--uto-color-geist-gray-500)}
+.prev{height:220px;border-bottom:1px solid var(--uto-color-geist-gray-400);background:var(--uto-color-bg-deep);padding:22px;position:relative;overflow:hidden}
+.prev .big{font-size:34px;line-height:1.05;letter-spacing:var(--uto-font-tracking-display);font-weight:600;margin-top:22px}
+.prev .k{font-family:var(--uto-font-family-mono);font-size:12px;color:var(--uto-color-ink-3)}
+.term{font-family:var(--uto-font-family-mono);font-size:12px;line-height:1.8;color:var(--uto-color-ink-2);border:1px solid var(--uto-color-geist-gray-400);border-radius:var(--uto-radius-control);padding:10px 12px;background:var(--uto-color-bg)}
+.term .g{color:var(--uto-color-geist-green-900)}.term .b{color:var(--uto-color-geist-blue-900)}.term .d{color:var(--uto-color-ink-3)}
+.list div{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid var(--uto-color-geist-gray-300);color:var(--uto-color-ink-2)}
+.list b{font-weight:500;color:var(--uto-color-ink)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--uto-radius-pill);font-size:11px;font-weight:500}
+.badge.green{background:var(--uto-color-geist-green-200);color:var(--uto-color-geist-green-900)}
+.badge.blue{background:var(--uto-color-geist-blue-200);color:var(--uto-color-geist-blue-900)}
+.badge.purple{background:var(--uto-color-geist-purple-200);color:var(--uto-color-geist-purple-900)}
+.badge.gray{background:var(--uto-color-geist-gray-200);color:var(--uto-color-ink-2)}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.body p{margin:0;color:var(--uto-color-ink-2);font-size:15px}
+.body .go{margin-top:auto;padding-top:12px;font-family:var(--uto-font-family-mono);font-size:13px;color:var(--uto-color-ink-2)}
+.card:hover .go{color:var(--uto-color-ink)}
+footer{border-top:1px solid var(--uto-color-geist-gray-400);padding:32px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--uto-color-ink-3);font-size:14px}
+footer nav{display:flex;gap:20px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  header{gap:16px;padding:0 16px}header nav{display:none}
+  main{padding:40px 16px 64px}h1{font-size:36px}.top{margin-bottom:32px}
+  .tools{width:100%}.search{flex:1;width:auto}
+  .grid{grid-template-columns:1fr;gap:16px}.prev{height:180px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://utopiamodels.ai" aria-label="Utopia Models home">
+    <svg viewBox="0 160 400 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round"><path d="M22 300 L111 174 L200 300 Z"/><path d="M200 300 L289 174 L378 300 Z"/></g><circle cx="200" cy="236" r="44" fill="currentColor"/></svg>
+    Utopia Models
+  </a>
+  <nav><a href="https://labs.utopiamodels.ai" aria-current="page">Labs</a><a href="https://learn.utopiamodels.ai">Learn</a><a href="https://services.utopiamodels.ai">Services</a></nav>
+  <div class="right"><a class="btn" href="https://github.com/utopia-models">GitHub</a><a class="btn primary" href="https://services.utopiamodels.ai">Book a call</a></div>
+</header>
+
+<main>
+  <div class="top">
+    <div>
+      <h1>Labs</h1>
+      <p class="lead">Open-source tools built for AI agents. Every one is live; open it, fork it, or have us run it.</p>
+    </div>
+    <div class="tools">
+      <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>Search Labs…</div>
+      <span class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5z"/></svg>Filters</span>
+    </div>
+  </div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Open source</span><span class="chip">Learn</span><span class="chip">Services</span></div>
+
+  <div class="grid">
+    <a class="card" href="https://eagleeye.sh">
+      <div class="prev"><span class="k">eagleeye.sh · open source</span><div class="big">Every hunt<br>in one list</div></div>
+      <div class="body"><h2>Eagle Eye <span class="badge green">Open source</span></h2><p>The open-source networking machine, built for AI agents. Every hunt in one list.</p><span class="go">eagleeye.sh →</span></div>
+    </a>
+    <a class="card" href="https://vizier.utopiamodels.ai">
+      <div class="prev"><span class="k">HTTP · MCP</span><div class="big">Display-only<br>teleprompter</div></div>
+      <div class="body"><h2>Vizier <span class="badge blue">HTTP · MCP</span></h2><p>A display-only teleprompter and call screen your agent drives over HTTP or MCP.</p><span class="go">vizier.utopiamodels.ai →</span></div>
+    </a>
+    <a class="card" href="https://kit.utopiamodels.ai">
+      <div class="prev"><div class="list"><div><b>copy</b><span>Vercel Geist</span></div><div><b>use</b><span>Mantine</span></div><div><b>run</b><span>Playwright</span></div></div></div>
+      <div class="body"><h2>Resource Kit <span class="badge gray">Reference</span></h2><p>Who we copy, clone, fork or run, with the material we own.</p><span class="go">kit.utopiamodels.ai →</span></div>
+    </a>
+    <a class="card" href="https://learn.utopiamodels.ai">
+      <div class="prev"><span class="k">01 · 02 · 03</span><div class="big">Build your own AI operations team</div></div>
+      <div class="body"><h2>Learn <span class="badge purple">Free</span></h2><p>Build your own AI operations team, free. Lessons with prompts you paste into your agent.</p><span class="go">learn.utopiamodels.ai →</span></div>
+    </a>
+    <a class="card" href="https://services.utopiamodels.ai">
+      <div class="prev"><span class="k">2 weeks · your hardware</span><div class="big">$5K</div></div>
+      <div class="body"><h2>Fleet Sprint <span class="badge gray">Service</span></h2><p>Your agent fleet installed on your hardware in two weeks, $5K.</p><span class="go">services.utopiamodels.ai →</span></div>
+    </a>
+    <a class="card" href="https://github.com/utopia-models">
+      <div class="prev"><span class="k">github.com/utopia-models</span><div class="big">Agents and<br>their runtime</div></div>
+      <div class="body"><h2>Agents <span class="badge green">Open source</span></h2><p>The agents and the runtime that dispatches them, open source.</p><span class="go">github.com/utopia-models →</span></div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <span>© Utopia Models, Inc.</span>
+  <nav><a href="https://utopiamodels.ai">Home</a><a href="https://learn.utopiamodels.ai">Learn</a><a href="https://services.utopiamodels.ai">Services</a><a href="https://github.com/utopia-models">GitHub</a></nav>
+</footer>
+</body>
+</html>
