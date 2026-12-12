@@ -1,0 +1,16 @@
+{ "title": "Eagle Live x Resemble AI | Utopia Models",
+  "nav": [{ "label": "Labs", "href": "https://labs.utopiamodels.ai" }, { "label": "Services", "href": "https://services.utopiamodels.ai" }, { "label": "Eagle Eye", "href": "https://eagleeye.sh" }, { "label": "Book a call", "href": "https://utopiamodels.ai/call" }],
+  "hero": { "title": "Eagle Live, with a *Resemble* voice", "lead": "For David Bloomquist at Resemble AI. Eagle Live hears both sides of a call and puts the answer on screen in under two seconds. Below: a 90-second walkthrough, a demo you can try now, and the two places Resemble plugs into the pipeline.", "actions": [{ "label": "Try the live demo", "href": "#demo", "variant": "solid" }, { "label": "Watch the walkthrough", "href": "#video", "variant": "outline" }] },
+  "video": { "title": "The walkthrough, 90 seconds", "lead": "The Eagle Live pipeline box by box, and where Resemble TTS and Resemble Detect go. Narrated with a stock text-to-speech voice.", "src": "./video.mp4", "poster": "./poster.jpg" },
+  "demo": { "title": "Live demo", "lead": "Be the caller: type a question, press Speak (Chrome), or play the sample call. A card lands with what they asked, the line to say and the question to ask next." },
+  "sections": [
+    { "title": "System diagram", "lead": "C4 container view of the Eagle Live voice agent. Orange is Resemble: Detect scores the caller's audio on the way in (plug-in 1); streaming TTS with a cloned voice speaks the reply in agent mode (plug-in 2).", "image": { "src": "./diagram.png", "alt": "Eagle Live voice agent: caller, LiveKit room, Pipecat agent, call-stt, Eagle Live server, calls-copilot on Claude Haiku 5.5, Tauri overlay; Resemble Detect on the inbound audio and Resemble TTS with voice clone on the reply", "width": 2400, "height": 708 } },
+    { "title": "Links", "lead": "Everything Utopia Models runs, one click each.", "cards": [
+      { "meta": "Live demo", "title": "Eagle Live", "body": "The call copilot above, in your browser, no login.", "href": "#demo" },
+      { "meta": "Open source", "title": "Eagle Eye", "body": "Our Apache-2.0 pipeline for leads and accounts, with its own live demo.", "href": "https://eagleeye.sh" },
+      { "meta": "Company", "title": "Utopia Models", "body": "We build AI agents on your hardware: voice, sales and operations.", "href": "https://utopiamodels.ai" },
+      { "meta": "Diagram", "title": "Full-size diagram", "body": "The SVG, zoomable.", "href": "./diagram.svg" }
+    ] }
+  ],
+  "cta": { "title": "See it on a real call", "lead": "Twenty minutes, live, with your voices in the loop.", "label": "Pick a time", "href": "https://utopiamodels.ai/call" },
+  "footer": "Utopia Models, Inc." }

@@ -1,0 +1,76 @@
+[
+ {
+  "sec": "Hook",
+  "lit": [],
+  "say": "David, this is the ninety-second version of what Utopia Models builds, and the two places Resemble fits into it. Everything you see here is live at the link with this video.",
+  "dur": 9.53
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "caller",
+   "eagle.room"
+  ],
+  "say": "A caller's audio comes into a LiveKit room on our own server.",
+  "dur": 4.32
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "eagle.ears",
+   "eagle.stt"
+  ],
+  "say": "A Pipecat agent finds the end of each turn, and sherpa-onnx writes the line about two hundred and twenty milliseconds behind the speaker.",
+  "dur": 7.64
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "eagle.srv",
+   "eagle.brain"
+  ],
+  "say": "The Eagle Live server sends the question and the call brief to one warm Claude Haiku process.",
+  "dur": 5.43
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "eagle.overlay"
+  ],
+  "say": "In copilot mode, the answer lands as a card on my screen in under two seconds. That is the demo in the corner.",
+  "dur": 6.61
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "resemble",
+   "resemble.tts"
+  ],
+  "say": "In agent mode, the same reply goes to Resemble's streaming text to speech, in a cloned voice the client owns, and streams back into the call. That is plug-in two.",
+  "dur": 9.56
+ },
+ {
+  "sec": "Diagram",
+  "lit": [
+   "resemble.detect"
+  ],
+  "say": "Plug-in one sits on the way in. Resemble Detect scores the caller's audio, so a synthetic caller gets flagged before the agent acts.",
+  "dur": 8.06
+ },
+ {
+  "sec": "Claim",
+  "lit": [
+   "*"
+  ],
+  "say": "Speech recognition runs on one Ryzen CPU with no GPU in the path. So the voice is where the quality is won, and that is Resemble's part.",
+  "dur": 8.75
+ },
+ {
+  "sec": "Close",
+  "lit": [
+   "*"
+  ],
+  "say": "The demo runs in your browser with no login. Try it at the link, and if it fits your startup program, pick a time and I will show it on a real call. This walkthrough uses a stock voice. The next one should be a Resemble voice.",
+  "dur": 12.79
+ }
+]
