@@ -4,6 +4,11 @@
 .uto-root *{box-sizing:border-box}
 .uto-world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;z-index:0}
 .uto-world.behind{pointer-events:none}
+/* sand-layering-v2 (UTO-15342, "overlapping behind other components"): the page backdrop is the hero's sand only. It fades out
+   toward the bottom of the screen and, as the page scrolls (--uto-sand-fade, set by sandBackdrop), before any section or card
+   reaches it, so no card, table or paragraph ever has sand under it. */
+.uto-world.behind{opacity:var(--uto-sand-fade,1);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,transparent 60%);mask-image:linear-gradient(180deg,#000 0,#000 36%,transparent 60%)}@media (max-width:640px){.uto-world.behind{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 22%,transparent 42%);mask-image:linear-gradient(180deg,#000 0,#000 22%,transparent 42%)}}
+
 /* nav words: the sand draws the glyphs; these anchors carry the hit area, focus ring and accessible name */
 .uto-nav a{position:fixed;display:block;color:transparent;font-size:1px;text-decoration:none;border-radius:40px;touch-action:manipulation;outline:none;z-index:2}
 .uto-nav a[aria-hidden="true"]{pointer-events:none}
@@ -40,6 +45,9 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-links a:hover{background:var(--uto-color-geist-gray-alpha-200,#ffffff17)}
 .uto-links a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--uto-color-focus,#52a8ff)}
 .uto-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:80px var(--uto-space-gutter,20px) 96px}
+/* the hero copy sits on its own bg scrim (sand-layering-v2), so the sand reads around the headline, never through it */
+.uto-hero{position:relative;isolation:isolate}
+.uto-hero:before{content:"";position:absolute;z-index:-1;inset:-56px -72px;background:radial-gradient(farthest-side,var(--uto-color-bg,#0a0a0a) 72%,transparent);pointer-events:none}
 .uto-hero h1{margin:0 0 20px;font-size:clamp(40px,7vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.06em;color:var(--uto-color-ink,#ededed)}
 .uto-hero h1 em{font-style:normal;color:var(--uto-color-ink-2,#a1a1a1)}
 .uto-hero p{margin:0 0 32px;max-width:640px;font-size:20px;line-height:1.5;color:var(--uto-color-ink-2,#a1a1a1)}
