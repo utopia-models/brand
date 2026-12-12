@@ -81,7 +81,11 @@ export function sandBackdrop({ host = document.body, intensity = 0.28 } = {}) {
   const canvas = h('canvas', { class: 'uto-world behind', 'aria-hidden': 'true' });
   host.prepend(canvas);
   const world = mountSandWorld({ canvas, words: [], intensity });
-  return { canvas, world, destroy() { world.destroy(); canvas.remove(); } };
+  // sand-layering-v2: the sand belongs to the hero; it fades to nothing over the first half screen of scroll, so the sections
+  // and cards below never scroll over a live sand canvas (UTO-15342)
+  const fade = () => { const f = Math.max(0, 1 - scrollY / (innerHeight * 0.5)); canvas.style.setProperty('--uto-sand-fade', f.toFixed(3)); canvas.style.visibility = f ? '' : 'hidden'; };
+  addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+  return { canvas, world, destroy() { removeEventListener('scroll', fade); removeEventListener('resize', fade); world.destroy(); canvas.remove(); } };
 }
 
 /** The Akhet mark as inline SVG (two pyramids and the sun), for headers. */
