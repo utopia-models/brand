@@ -44,6 +44,19 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-links a:hover,.uto-links a[aria-current]{color:var(--uto-color-ink,#ededed)}
 .uto-links a:hover{background:var(--uto-color-geist-gray-alpha-200,#ffffff17)}
 .uto-links a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--uto-color-focus,#52a8ff)}
+.uto-links{align-items:center}
+.uto-menu{position:relative}
+.uto-menu summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:var(--uto-radius-control,6px);cursor:pointer;list-style:none;color:var(--uto-color-ink-2,#a1a1a1);font-size:14px;user-select:none}
+.uto-menu summary::-webkit-details-marker{display:none}
+.uto-menu summary:after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.uto-menu summary:hover,.uto-menu[open] summary{color:var(--uto-color-ink,#ededed);background:var(--uto-color-geist-gray-alpha-200,#ffffff17)}
+.uto-menu summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--uto-color-focus,#52a8ff)}
+.uto-menu-list{position:absolute;top:calc(100% + 8px);right:0;z-index:4;display:flex;flex-direction:column;gap:2px;min-width:220px;padding:8px;border-radius:var(--uto-radius-card,12px);border:1px solid var(--uto-color-line,#ffffff24);background:var(--uto-color-bg,#0a0a0a);box-shadow:var(--uto-shadow-card,0 2px 2px #00000052)}
+.uto-menu-list a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 12px;white-space:nowrap;color:var(--uto-color-ink,#ededed)}
+.uto-menu-list small{font-size:13px;color:var(--uto-color-ink-3,#8f8f8f)}
+.uto-links a.uto-book{min-height:36px;margin-left:8px;padding:0 14px;font-size:14px;color:var(--uto-color-accent-ink,#0a0a0a)}
+.uto-links a.uto-book:hover{color:var(--uto-color-accent-ink,#0a0a0a);background:var(--uto-color-accent-hi,#fff)}
+@media (max-width:640px){.uto-links>a:not(.uto-book){display:none}.uto-links a.uto-book{margin-left:4px;padding:0 12px}.uto-menu-list{right:-60px}}
 .uto-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:80px var(--uto-space-gutter,20px) 96px}
 /* the hero copy sits on its own bg scrim (sand-layering-v2), so the sand reads around the headline, never through it */
 .uto-hero{position:relative;isolation:isolate}
