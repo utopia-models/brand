@@ -1,12 +1,33 @@
 /* Shared page shell for the content templates: sand backdrop (content intensity), header with the mark and links, hero, sections, footer. */
 import { h, sandBackdrop, sandButton, sandCard, sandTable, sandMark, injectStyles } from '@utopia-models/ui';
 
+/* Header (UTO-15235): every page of every subsite gets the same Products menu, Pricing link and Book a call button after its own nav links.
+   Opt out with page.header === false. An own nav item may carry children[] (a dropdown, native <details>, no script). */
+export const PRODUCTS_MENU = [
+  { label: 'Eagle Eye', href: 'https://eagle-eye.utopiamodels.ai', note: 'Leads and Accounts' },
+  { label: 'Eagle Live', href: 'https://eagle-live.utopiamodels.ai', note: 'Call copilot' },
+  { label: 'Resource Kit', href: 'https://kit.utopiamodels.ai', note: 'Who we copy' },
+];
+export const BOOK_A_CALL = 'https://utopiamodels.ai/call?c=services';
+function menu(label, children) {
+  return h('details', { class: 'uto-menu' }, h('summary', {}, label),
+    h('div', { class: 'uto-menu-list' }, children.map((c) => h('a', { href: c.href }, h('span', {}, c.label), c.note && h('small', {}, c.note)))));
+}
+function headerLinks(page) {
+  const own = (page.nav || []).map((l) => (l.children ? menu(l.label, l.children) : h('a', { href: l.href, 'aria-current': l.current ? 'page' : null }, l.label)));
+  if (page.header === false) return own;
+  const has = (t) => (page.nav || []).some((l) => l.label === t);
+  return [...own, ...(has('Products') ? [] : [menu('Products', PRODUCTS_MENU)]),
+    ...(has('Pricing') ? [] : [h('a', { href: 'https://eagle-eye.utopiamodels.ai/pricing/' }, 'Pricing')]),
+    h('a', { class: 'uto-button solid uto-book', href: BOOK_A_CALL }, 'Book a call')];
+}
+
 export function shell(root, page, sections = []) {
   injectStyles();
   root.classList.add('uto-root');
   document.title = page.title || 'Utopia Models';
   const backdrop = sandBackdrop({ host: root, intensity: page.intensity ?? 0.28 });
-  const links = h('nav', { class: 'uto-links', 'aria-label': 'Utopia Models' }, (page.nav || []).map((l) => h('a', { href: l.href, 'aria-current': l.current ? 'page' : null }, l.label)));
+  const links = h('nav', { class: 'uto-links', 'aria-label': 'Utopia Models' }, headerLinks(page));
   const header = h('header', { class: 'uto-header' }, h('a', { class: 'uto-brand', href: page.home || 'https://utopiamodels.ai' }, sandMark(), page.brand || 'Utopia Models'), links);
   const hero = page.hero && h('section', { class: 'uto-hero' },
     h('h1', {}, ...(page.hero.title || '').split(/\*(.+?)\*/).map((t, i) => (i % 2 ? h('em', {}, t) : t))),
