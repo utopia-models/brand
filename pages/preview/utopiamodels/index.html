@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Utopia Models</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Utopia Models, Inc.">
+<!-- Mockup for utopiamodels.ai (UTO-14509). Reference: vercel.com (refs/vercel-home-*.png). Every colour is a Geist token from
+     the brand kit; the only gold on the page is the sand engine inside the hero canvas. Words come from the live home.json / labs.json. -->
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+*{box-sizing:border-box}
+html{background:var(--uto-color-bg-deep)}
+body{margin:0;background:var(--uto-color-bg-deep);color:var(--uto-color-ink);font-family:var(--uto-font-family-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--uto-font-family-mono)}
+
+/* top bar: wordmark left, three text links, two buttons right (vercel.com) */
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:32px;height:64px;padding:0 24px;
+  background:var(--uto-color-glass);backdrop-filter:blur(var(--uto-blur-glass));-webkit-backdrop-filter:blur(var(--uto-blur-glass));border-bottom:1px solid var(--uto-color-geist-gray-alpha-200)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.brand svg{width:26px;height:auto;color:var(--uto-color-ink)}
+nav{display:flex;gap:24px;font-size:14px;color:var(--uto-color-ink-2)}
+nav a:hover{color:var(--uto-color-ink)}
+.right{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:var(--uto-radius-control);font-size:14px;font-weight:500;
+  border:1px solid var(--uto-color-geist-gray-alpha-400);background:var(--uto-color-bg-deep);color:var(--uto-color-ink);transition:background var(--uto-motion-press)}
+.btn:hover{background:var(--uto-color-geist-gray-100)}
+.btn.primary{background:var(--uto-color-accent);color:var(--uto-color-accent-ink);border-color:var(--uto-color-accent)}
+.btn.primary:hover{background:var(--uto-color-accent-hi)}
+.btn.lg{height:48px;padding:0 20px;font-size:16px;border-radius:var(--uto-radius-pill)}
+
+/* hero: the one place the gold sand lives */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:64px 24px 0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,var(--uto-color-bg-deep));z-index:1;pointer-events:none}
+.hero>div{position:relative;z-index:2}
+.hero>.pill{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap;z-index:2}
+.pill .tag{background:var(--uto-color-geist-blue-300);color:var(--uto-color-geist-blue-900);border-radius:var(--uto-radius-pill);padding:2px 10px;font-size:13px;font-weight:500}
+.pill a{border:1px solid var(--uto-color-geist-gray-alpha-400);border-radius:var(--uto-radius-pill);padding:4px 12px;background:var(--uto-color-glass)}
+h1{font-size:clamp(44px,5.4vw,72px);line-height:1.02;letter-spacing:var(--uto-font-tracking-display);font-weight:600;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.lines{justify-self:end;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.lines a{color:var(--uto-color-ink);display:flex;gap:8px;align-items:baseline}
+.lines a span{color:var(--uto-color-ink-3);font-size:13px}
+
+/* below the hero: flat Geist, no sand */
+section{max-width:1352px;margin:0 auto;padding:96px 24px}
+.eyebrow{font-size:13px;color:var(--uto-color-ink-3);font-family:var(--uto-font-family-mono);text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px}
+h2{font-size:40px;line-height:1.1;letter-spacing:var(--uto-font-tracking-display);font-weight:600;margin:0 0 12px;max-width:720px}
+.lead{color:var(--uto-color-ink-2);font-size:18px;max-width:620px;margin:0 0 48px}
+.table{border-top:1px solid var(--uto-color-geist-gray-400)}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--uto-color-geist-gray-400)}
+.row:hover{background:var(--uto-color-geist-gray-alpha-100)}
+.row b{font-weight:500;font-size:18px}
+.row p{margin:0;color:var(--uto-color-ink-2)}
+.row .go{font-family:var(--uto-font-family-mono);font-size:13px;color:var(--uto-color-ink-2);white-space:nowrap}
+.row:hover .go{color:var(--uto-color-ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--uto-color-geist-gray-400);border-radius:var(--uto-radius-card);overflow:hidden}
+.split>div{padding:40px}
+.split>div+div{border-left:1px solid var(--uto-color-geist-gray-400);background:var(--uto-color-bg)}
+.split h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em;font-weight:600}
+.split p{margin:0 0 24px;color:var(--uto-color-ink-2)}
+.code{font-family:var(--uto-font-family-mono);font-size:13px;background:var(--uto-color-bg-deep);border:1px solid var(--uto-color-geist-gray-400);border-radius:var(--uto-radius-control);padding:14px 16px;color:var(--uto-color-ink-2);overflow:auto}
+.code i{font-style:normal;color:var(--uto-color-geist-green-900)}
+footer{border-top:1px solid var(--uto-color-geist-gray-400);padding:32px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--uto-color-ink-3);font-size:14px;max-width:1352px;margin:0 auto}
+footer nav{gap:20px}
+
+@media (max-width:900px){
+  header{gap:16px;padding:0 16px}
+  header nav{display:none}
+  .right .btn:not(.primary){display:none}
+  .hero{grid-template-columns:1fr;align-content:end;padding:64px 16px 72px;gap:32px}
+  .hero>.pill{display:none}
+  .lines{justify-self:start}
+  h1{font-size:44px}
+  section{padding:64px 16px}
+  h2{font-size:32px}
+  .row{grid-template-columns:1fr auto;gap:4px 16px}
+  .row p{grid-column:1/-1;grid-row:2}
+  .split{grid-template-columns:1fr}
+  .split>div{padding:24px}
+  .split>div+div{border-left:0;border-top:1px solid var(--uto-color-geist-gray-400)}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://utopiamodels.ai" aria-label="Utopia Models">
+    <svg viewBox="0 160 400 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round"><path d="M22 300 L111 174 L200 300 Z"/><path d="M200 300 L289 174 L378 300 Z"/></g><circle cx="200" cy="236" r="44" fill="currentColor"/></svg>
+    Utopia Models
+  </a>
+  <nav><a href="https://labs.utopiamodels.ai">Labs</a><a href="https://learn.utopiamodels.ai">Learn</a><a href="https://services.utopiamodels.ai">Services</a></nav>
+  <div class="right"><a class="btn" href="https://github.com/utopia-models">GitHub</a><a class="btn primary" href="https://services.utopiamodels.ai">Book a call</a></div>
+</header>
+
+<main>
+<div class="hero">
+  <canvas id="sand" aria-hidden="true"></canvas>
+  <div class="pill"><span class="tag">Labs</span><span class="txt">Eagle Eye, the open-source networking machine</span><a href="https://eagleeye.sh">eagleeye.sh ›</a></div>
+  <div>
+    <h1>Your AI<br>operations team</h1>
+    <div class="cta"><a class="btn primary lg" href="https://learn.utopiamodels.ai">Start learning free</a><a class="btn lg" href="https://services.utopiamodels.ai">Set it up for me</a></div>
+  </div>
+  <div></div>
+  <div class="lines">
+    <a href="https://labs.utopiamodels.ai">Labs <span>open-source tools</span></a>
+    <a href="https://learn.utopiamodels.ai">Learn <span>lessons, free</span></a>
+    <a href="https://services.utopiamodels.ai">Services <span>installed for you</span></a>
+  </div>
+</div>
+
+<section>
+  <p class="eyebrow">Labs</p>
+  <h2>Open source, built for AI agents.</h2>
+  <p class="lead">Every product is live and linked. Use it, fork it, or have us run it for you.</p>
+  <div class="table">
+    <a class="row" href="https://eagleeye.sh"><b>Eagle Eye</b><p>The open-source networking machine, built for AI agents. Every hunt in one list.</p><span class="go">eagleeye.sh →</span></a>
+    <a class="row" href="https://vizier.utopiamodels.ai"><b>Vizier</b><p>A display-only teleprompter and call screen your agent drives over HTTP or MCP.</p><span class="go">vizier.utopiamodels.ai →</span></a>
+    <a class="row" href="https://kit.utopiamodels.ai"><b>Resource Kit</b><p>Who we copy, clone, fork or run, with the material we own.</p><span class="go">kit.utopiamodels.ai →</span></a>
+    <a class="row" href="https://github.com/utopia-models"><b>Agents</b><p>The agents and the runtime that dispatches them, open source.</p><span class="go">github.com/utopia-models →</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <p class="eyebrow">Learn</p>
+      <h3>Build your own AI operations team, free.</h3>
+      <p>Lessons with prompts you paste into your agent.</p>
+      <a class="btn" href="https://learn.utopiamodels.ai">Open the lessons →</a>
+    </div>
+    <div>
+      <p class="eyebrow">Services</p>
+      <h3>Fleet Sprint</h3>
+      <p>Your agent fleet installed on your hardware in two weeks, $5K.</p>
+      <a class="btn primary" href="https://services.utopiamodels.ai">Book a call</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Utopia Models, Inc.</span>
+  <nav><a href="https://labs.utopiamodels.ai">Labs</a><a href="https://learn.utopiamodels.ai">Learn</a><a href="https://services.utopiamodels.ai">Services</a><a href="https://github.com/utopia-models">GitHub</a></nav>
+</footer>
+
+<script type="module">
+// The gold sand: the brand kit's own engine, in the hero canvas only, subtle. No colour is set here; the engine owns it.
+const c = document.getElementById("sand");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  import("https://brand.utopiamodels.ai/v1/sand.js")
+    .then(k => { try { k.mountSandWorld({ canvas: c, words: [], intensity: 0.55 }); } catch (_) { c.remove(); } })
+    .catch(() => c.remove());
+}
+</script>
+</body>
+</html>
