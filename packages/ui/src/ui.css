@@ -96,3 +96,13 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-shot img{display:block;width:100%;height:auto;border-radius:6px}
 .uto-cmd{margin:0;padding:20px 24px;overflow-x:auto;border-radius:var(--uto-radius-card,12px);border:1px solid var(--uto-color-line,#ffffff24);background:var(--uto-color-bg-deep,#000);color:var(--uto-color-ink,#ededed);font:400 14px/1.7 var(--uto-font-family-mono,"Geist Mono",monospace);white-space:pre-wrap;word-break:break-all}
 .uto-cmd code{font:inherit}
+/* SandSnippet: copy-paste code block (Hugging Face doc-builder CodeBlock + CopyButton), Geist colours from tokens */
+.uto-snippet{margin:0;border-radius:var(--uto-radius-card,12px);border:1px solid var(--uto-color-line,#ffffff24);background:var(--uto-color-bg-deep,#000);overflow:hidden}
+.uto-snippet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 16px;min-height:44px;border-bottom:1px solid var(--uto-color-line,#ffffff24);font:500 12px/1.5 var(--uto-font-family-mono,"Geist Mono",monospace);color:var(--uto-color-ink-2,#a1a1a1);text-transform:lowercase}
+.uto-snippet-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:var(--uto-radius-control,6px);background:transparent;color:var(--uto-color-ink-2,#a1a1a1);font:500 13px/1 var(--uto-font-family-sans,Geist,system-ui,sans-serif);cursor:pointer}
+.uto-snippet-copy:hover{background:var(--uto-color-glass-hover,#1a1a1ac7);color:var(--uto-color-ink,#ededed)}
+.uto-snippet-copy:focus-visible{outline:none;box-shadow:0 0 0 2px var(--uto-color-focus,#52a8ff)}
+.uto-snippet-copy.done{color:var(--uto-color-ink,#ededed)}
+.uto-snippet-icon{display:inline-flex;font-size:15px}
+.uto-snippet .uto-cmd{border:0;border-radius:0;white-space:pre;word-break:normal}
+.uto-snippet.wrap .uto-cmd{white-space:pre-wrap;word-break:break-word}
