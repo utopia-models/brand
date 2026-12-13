@@ -1,5 +1,5 @@
 /* Eagle Live, in the browser: the caller's line goes in, an answer card comes out.
-   Production (docs/features/vizier/architecture.md in utopia-models/fleet): call-stt -> Eagle Live server -> calls-copilot (Claude Haiku 5.5)
+   Production (docs/features/eagle-live/architecture.md in utopia-models/fleet): call-stt -> Eagle Live server -> calls-copilot (Claude Haiku 5.5)
    -> card {asked, say, next} over a WebSocket, at most one card per 1.5 s. Here the call brief is matched in the page, so it runs
    with no login, no key and no server. Speech in: the browser's SpeechRecognition where it exists. Voice out: the browser's
    speechSynthesis, standing where Resemble TTS sits in agent mode. */
