@@ -48,6 +48,37 @@ export function sandTable({ head, rows }) {
     h('tbody', {}, rows.map(([row, ...cells]) => h('tr', {}, h('th', { scope: 'row' }, row), cells.map((c) => h('td', { class: c === '—' ? 'dim' : null }, c)))))));
 }
 
+/** SandSnippet: the copy-paste code block, copied from Hugging Face doc-builder (kit/src/lib/CodeBlock.svelte + CopyButton.svelte +
+    IconCopy.svelte, Apache-2.0, https://github.com/huggingface/doc-builder): a <pre> with a copy icon button top right that turns into
+    "Copied" for a moment. Unlike the docs, the button is always visible (no hover on a phone) and is a 44 px tap target; a header row
+    carries the label (e.g. "Prompt", "bash") as on the Hub's "Use this model" snippets.
+    props: code (the exact text copied), label, lang, wrap (default true), onCopy(code) for analytics. Returns the element. */
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* old browser or no permission: textarea fallback, as HF does */ }
+  const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); return ok;
+}
+export const COPY_ICON = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 32 32" fill="currentColor"><path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z"/><path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z"/></svg>';
+export const CHECK_ICON = '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 32 32" fill="currentColor"><path d="M13 24l-9-9 1.4-1.4L13 21.2 26.6 7.6 28 9z"/></svg>';
+export function sandSnippet({ code, label, lang, wrap = true, onCopy, copyLabel = 'Copy' }) {
+  injectStyles();
+  const icon = h('span', { class: 'uto-snippet-icon' }); icon.innerHTML = COPY_ICON;
+  const word = h('span', { class: 'uto-snippet-word' }, copyLabel);
+  const btn = h('button', { class: 'uto-snippet-copy', type: 'button', title: 'Copy to clipboard', 'aria-label': `${copyLabel}${label ? ` ${label}` : ''} to clipboard` }, icon, word);
+  const live = h('span', { class: 'uto-sr', role: 'status', 'aria-live': 'polite' });
+  let timer;
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(code);
+    onCopy?.(code, ok);
+    btn.classList.toggle('done', ok); icon.innerHTML = ok ? CHECK_ICON : COPY_ICON; word.textContent = ok ? 'Copied' : 'Select and copy';
+    live.textContent = ok ? 'Copied to clipboard' : 'Copy failed: select the text and copy it';
+    clearTimeout(timer); timer = setTimeout(() => { btn.classList.remove('done'); icon.innerHTML = COPY_ICON; word.textContent = copyLabel; live.textContent = ''; }, 2000);
+  });
+  return h('figure', { class: `uto-snippet${wrap ? ' wrap' : ''}` },
+    h('figcaption', { class: 'uto-snippet-head' }, h('span', { class: 'uto-snippet-label' }, label || lang || 'Code'), btn, live),
+    h('pre', { class: `uto-cmd${lang ? ` language-${lang}` : ''}` }, h('code', {}, code)));
+}
+
 /** SandNav: the nav as words written in sand that ARE real links. words: [{id, label?, href}] (id is the drawn word).
     Mounts the full sand world (canvas + particle words) into `host`. Returns {el, canvas, world, destroy}. */
 export function sandNav({ words, host = document.body, intensity = 0.7, label = 'Utopia Models' }) {
