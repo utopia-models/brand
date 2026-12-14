@@ -19,3 +19,9 @@ prove it at every size, let Tyler pick on a card, then ship it into the brand pa
   the chosen SVG is in `packages/eagle-ui/logo/` and served on eagleeye.sh.
 
 Runs: 2026-12-14 falcon -> eagle (UTO-19553): references USPS sonic eagle, Philadelphia Eagles head, Twitter bird; style reference the current Eagle Eye falcon.
+
+Run 2, 2026-12-14 wide exploration (UTO-19586, https://brand.utopiamodels.ai/eagle-ui/explore/): Tyler asked for more ideas, in colour,
+"completely different too", drawn from Utopia's own brand. 14 directions (c01-c14) generated from code:
+`npm pack @radix-ui/colors@3 && tar xzf radix-ui-colors-3.0.0.tgz && node eagle-ui-work/logo-design/gen-marks.mjs $PWD/package/index.js eagle-ui-work/logo-design/eagles.json pages/eagle-ui/explore`.
+Family system: base tile = Eagle Eye; live dot = Eagle Live; prompt badge = Agent Eagle; plus badge = Eagle services.
+Raster AI tools held by the fleet had no image credit (Gemini free tier, OpenRouter, Higgsfield); Recraft key job fleet-481k2 ($20 cap, card 7800).
