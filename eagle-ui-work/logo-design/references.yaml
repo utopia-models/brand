@@ -65,3 +65,49 @@
   link: https://www.paulrand.design/work/IBM.html
   tags: [geometric, one-shape]
   copy: reduce a mark to the fewest solid shapes that survive the smallest use (final round variant C)
+# Logo family references (UTO-19728, Tyler 12-14 "research other companies as well that have logos"); kit entry brand-logo-family-references
+- name: Mastercard circles (Pentagram, 2016)
+  owner: Mastercard / Pentagram
+  link: https://www.pentagram.com/work/mastercard/story
+  tags: [paired, geometric, one-shape]
+  copy: two equal shapes paired on one axis; the symbol works without the name
+- name: Atlassian product family
+  owner: Atlassian
+  link: https://atlassian.design/foundations/logos
+  tags: [family, geometric]
+  copy: one shape language across every product, each on the same tile; mark + wordmark lockups
+- name: Google Workspace icon family (2020)
+  owner: Google
+  link: https://workspace.google.com/blog/product-announcements/introducing-google-workspace
+  tags: [family, geometric]
+  copy: a family of icons on one grid with one colour logic, bold enough for favicon sizes
+- name: Arc browser
+  owner: The Browser Company
+  link: https://arc.net/
+  tags: [dev-tool, geometric]
+  copy: character from one expressive detail in a simple glyph
+- name: Stripe brand assets
+  owner: Stripe
+  link: https://stripe.com/newsroom/brand-assets
+  tags: [wordmark, geometric]
+  copy: restraint, a small confident mark with generous space around it
+- name: Apple app icons (Human Interface Guidelines)
+  owner: Apple
+  link: https://developer.apple.com/design/human-interface-guidelines/app-icons
+  tags: [geometric]
+  copy: one light source; dimension from two flat tones; a simplified glyph at small sizes
+- name: Pentagram case studies
+  owner: Pentagram
+  link: https://www.pentagram.com/work
+  tags: [geometric, family]
+  copy: a symbol reduced until it works as a stamp, avatar and app icon
+- name: Logobook (symbol archive)
+  owner: Logobook
+  link: https://www.logobook.com/
+  tags: [paired, geometric, bird]
+  copy: symmetric, paired and geometric symbol precedents to check a mark against
+- name: Brand New (UnderConsideration)
+  owner: UnderConsideration
+  link: https://www.underconsideration.com/brandnew/
+  tags: [family, wordmark]
+  copy: read the published reviews of paired and symbol rebrands before choosing
