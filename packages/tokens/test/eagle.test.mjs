@@ -40,3 +40,9 @@ test("tokens.json color.eagle is Clear sky as eagle.mjs generates it (no drift)"
     assert.deepEqual(Object.values(t[mode].cyan).map((x) => x.$value), eagle.modes[mode].cyan);
   }
 });
+
+test("every --uto-color-geist-* name tokens.css defines (bar amber) is re-pointed by Clear sky", () => {
+  const css = readFileSync(join(here, "../dist/tokens.css"), "utf8");
+  const names = [...new Set([...css.matchAll(/(--uto-color-geist-[a-z0-9-]+)\s*:/g)].map((m) => m[1]))].filter((n) => !/amber/.test(n));
+  for (const mode of MODES) { const v = vars(mode); assert.deepEqual(names.filter((n) => !(n in v)), [], mode); }
+});
