@@ -14,6 +14,8 @@
  *   allow  = files that may hold colour literals and gold (only the token file and the front-page sand animation).
  *   ignore = files that are not a surface (vendored code, test fixtures, archived pages).
  *
+ * SVG files: rule G only (an <img> SVG cannot read var()); their colours must be Geist neutral/blue values.
+ *
  * Usage: node brand-lint.mjs [--root DIR] [--write-baseline] [--json]
  */
 import fs from 'node:fs';
@@ -24,7 +26,7 @@ const flag = (f) => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : d; };
 const ROOT = path.resolve(opt('--root', '.'));
 
-const EXT = /\.(css|scss|sass|less|html?|tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart|xml)$/i;
+const EXT = /\.(css|scss|sass|less|html?|tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart|xml|svg)$/i;
 const SKIP_DIR = /(^|\/)(node_modules|\.git|dist|build|out|\.next|\.wrangler|\.expo|coverage|vendor|\.storybook-static|storybook-static|android\/app\/build|ios\/Pods)(\/|$)/;
 const DEFAULT_IGNORE = ['**/*.min.js', '**/*.min.css', '**/*.test.*', '**/*.spec.*', '**/test/**', '**/tests/**', '**/__tests__/**', '**/fixtures/**', '**/archive/**', '**/.brand-lint*', '**/brand-lint.mjs', '**/package-lock.json'];
 
@@ -151,7 +153,8 @@ for (const f of files) {
   if (allow.some((re) => re.test(f))) continue;
   const hits = scan(src, f);
   for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text });
-  const lit = hits.filter((h) => !h.named).length;
+  // an SVG served as <img> cannot read CSS variables: rule G (gold) applies, rule L (literals) does not
+  const lit = /\.svg$/i.test(f) ? 0 : hits.filter((h) => !h.named).length;
   if (lit) counts[f] = lit;
 }
 
@@ -170,4 +173,4 @@ if (flag('--json')) {
   for (const g of grown) console.log(`::error file=${g.file}::brand-lint L: ${g.now} colour literals (baseline ${g.baseline}); take colours from var(--uto-color-*) in https://brand.utopiamodels.ai/v1/tokens.css, never a local hex or a local colour variable`);
   console.log(`brand-lint: gold ${goldHits.length} | literal files over baseline ${grown.length} | colour literals left ${total} in ${Object.keys(counts).length} files (baseline goes only down)`);
 }
-process.exit(goldHits.length || grown.length ? 1 : 0);
+process.exitCode = goldHits.length || grown.length ? 1 : 0; // exitCode, not exit(): exit() cuts piped stdout at 64 KB

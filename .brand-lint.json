@@ -8,5 +8,7 @@
     "stories/Tokens.stories.js",
     "pages/preview/utopiamodels/index.html"
   ],
-  "ignore": []
+  "ignore": [
+    "pages/**/src/**"
+  ]
 }
