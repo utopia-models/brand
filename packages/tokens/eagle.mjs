@@ -56,6 +56,8 @@ export function vars(mode) {
   v["--ds-background-100"] = s.slate[0]; v["--ds-background-200"] = s.slate[1];
   const geist = { gray: "slate", "gray-alpha": "slateA", blue: "cyan", red: "red", green: "grass", teal: "teal", purple: "violet", pink: "pink", amber: "slate" };
   for (const [g, r] of Object.entries(geist)) for (let n = 1; n <= 10; n++) v[`--ds-${g}-${n * 100}`] = s[r][n + 1];
+  // the same Geist steps under tokens.css's own names (--uto-color-geist-*), which page CSS also reads
+  for (const k of Object.keys(v)) if (k.startsWith("--ds-")) v[k.replace("--ds-", "--uto-color-geist-")] = v[k];
   return v;
 }
 
