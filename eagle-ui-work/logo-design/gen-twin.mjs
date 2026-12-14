@@ -4,6 +4,9 @@
 // code (the method Tyler praised for the 14 directions), each for the four Eagle products, as an app icon and favicons (32 and 16).
 // NO beams, rays or glow: any light is a subtle gradient for depth only (checked). Colours: Radix slate + cyan (official blue = cyan 9),
 // read from the package (brand-lint rule L: no literals here; rule G: no gold).
+// Round 2 (Tyler 12-14): keep #1 Classic twin, #10 Crafted depth, #12 Horizon exactly; remove the rest (kept in a collapsed history
+// block); new items numbered from 15: iterations of 1/10/12, museum-grade abstract ideas, and blue-shade rows. R-07 (whole pyramids)
+// and R-08 (no static beams, no cheap glow) are checked for every item.
 // usage: node gen-twin.mjs <tools dir> <repo root>   (tools dir: `npm i sharp@0.33 @radix-ui/colors@3`)
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
 const [toolsDir, root] = process.argv.slice(2);
@@ -82,6 +85,14 @@ const REFS = [
   { id: 'logobook', name: 'Logobook (symbol archive)', link: 'https://www.logobook.com/', copy: 'symmetric, paired and geometric symbol precedents to check a mark against' },
   { id: 'brandnew', name: 'Brand New (UnderConsideration)', link: 'https://www.underconsideration.com/brandnew/', copy: 'read the published reviews of paired and symbol rebrands before choosing' },
   { id: 'utopia', name: 'Utopia Akhet and the Eagle Eye falcon (our own)', link: 'https://brand.utopiamodels.ai/eagle-ui/explore/', copy: 'the Akhet line language and the falcon eye Tyler liked' },
+  { id: 'escher', name: 'M. C. Escher (polyhedra and crystal prints)', link: 'https://mcescher.com/', copy: 'precise faceted solids where every plane has its own tone' },
+  { id: 'vasarely', name: 'Victor Vasarely (Op-art spheres)', link: 'https://www.fondationvasarely.org/', copy: 'a sphere made from concentric rings whose centres drift' },
+  { id: 'riley', name: 'Bridget Riley (stripe paintings)', link: 'https://www.tate.org.uk/art/artists/bridget-riley-1845', copy: 'parallel stripes whose width changes to make a flat shape move' },
+  { id: 'albers', name: 'Josef Albers, Homage to the Square', link: 'https://www.albersfoundation.org/', copy: 'nested squares set low in the frame, colour changing by its neighbour' },
+  { id: 'stripepress', name: 'Stripe Press covers', link: 'https://press.stripe.com/', copy: 'layered landscapes like cut paper under one light' },
+  { id: 'guilloche', name: 'Guilloché (banknote engraving)', link: 'https://en.wikipedia.org/wiki/Guilloch%C3%A9', copy: 'rosettes and fine parallel engraved lines that no casual hand can copy' },
+  { id: 'anadol', name: 'Refik Anadol (data sculpture)', link: 'https://refikanadol.com/', copy: 'depth built from many fine elements rather than one effect' },
+  { id: 'auerbach', name: 'Tauba Auerbach (fold paintings)', link: 'https://taubaauerbach.com/', copy: 'a flat plane that reads as folded and lit by tone alone' },
 ];
 // ---------- the 14 variations ----------
 // faces: 'two' (lit + shadow), 'mono' (one ink), 'outline' (stroked outline + ridge), 'steps' (tonal step courses), 'grad' (subtle gradient)
@@ -101,6 +112,39 @@ const V = [
   { id: 'v13', ref: 'pentagram', name: 'Seal', note: 'The twin set in a round seal: works as a stamp, an avatar and an app icon.', pal: DARK, geo: { hb: 7.5, g: 2, r: 5, clear: 2.5 }, faces: 'two', eye: 'almond', e16: 'pupil', seal: true },
   { id: 'v14', ref: 'logobook', name: 'Stone courses', note: 'The faces built from tonal stone courses (bands), Giza\'s stepped core; silhouettes stay whole.', pal: DARK, geo: {}, faces: 'steps', eye: 'pupil', e16: 'pupil' },
 ];
+for (const v of V) { v.num = +v.id.slice(1); v.group = ['v01', 'v10', 'v12'].includes(v.id) ? 'kept' : 'removed'; }
+// ---------- round 2 ----------
+const SHADES = { sky: { name: 'sky', sun: c('cyan', 11), stops: [c('cyan', 12), c('cyan', 10)] }, ocean: { name: 'ocean', sun: c('cyan', 8), stops: [c('cyan', 9), c('cyan', 7)] },
+  twotone: { name: 'two-tone', sun: c('cyan', 9), lin: [c('cyan', 11), c('cyan', 8)], stops: [c('cyan', 11), c('cyan', 8)] } };
+const shadePal = (pal, sh) => ({ ...pal, sun: sh.sun, live: sh.sun, px: { ...pal.px, C: sh.sun } });
+const base = (id) => V.find((v) => v.id === id);
+const R2 = [
+  // iterations of #1, #10, #12
+  { from: 'v01', name: 'Classic, wide stance', note: 'Classic twin with the pyramids set further apart; the eye has more air.', ref: 'apple', geo: { hb: 11, g: 7 } },
+  { from: 'v01', name: 'Classic, big eye', note: 'Classic twin with a larger eye for small sizes.', ref: 'apple', geo: { r: 10, clear: 3 } },
+  { from: 'v01', name: 'Classic, high contrast', note: 'Brighter lit faces and deeper shadow faces: the stone reads harder.', ref: 'apple', pal: { lit: WHITE, shade: c('slate', 8) } },
+  { from: 'v10', name: 'Depth, dawn tile', note: 'Crafted depth on a lighter dawn tile, faces lit from above.', ref: 'raycast', grad: { tile: [c('cyan', 3), c('cyan', 6)], lit: [WHITE, c('cyan', 11)], shade: [c('cyan', 7), c('cyan', 4)] } },
+  { from: 'v10', name: 'Depth, ridge light', note: 'Crafted depth with a fine lit ridge on each pyramid, like a sharp stone edge.', ref: 'raycast', ridge: true },
+  { from: 'v10', name: 'Depth, sphere eye', note: 'Crafted depth with the eye shaded as a sphere and a small specular point.', ref: 'raycast', eyeStops: [WHITE, c('cyan', 9), c('cyan', 7)], spec: true },
+  { from: 'v10', name: 'Depth, ground plane', note: 'Crafted depth standing on a ground plane that fades into the night.', ref: 'raycast', ground: 'grad' },
+  { from: 'v12', name: 'Horizon, ground band', note: 'The horizon becomes a solid ground band under both pyramids.', ref: 'stripe', ground: 'flat' },
+  { from: 'v12', name: 'Horizon, low sun', note: 'A smaller eye sitting low between the peaks, just above the horizon line.', ref: 'stripe', geo: { r: 6, clear: 2.5 } },
+  { from: 'v12', name: 'Horizon, double line', note: 'Two horizon lines, the second thinner: ground and reflection.', ref: 'stripe', horizon2: true },
+  { from: 'v10', name: 'Horizon with depth', note: 'A twist joining two kept marks: Crafted depth with the Horizon line.', ref: 'raycast', horizon: true },
+  // museum-grade new ideas
+  { from: 'v01', art: 'guilloche', name: 'Guilloché', note: 'Banknote engraving: the eye is a guilloché rosette, the faces are engraved with fine parallel lines over solid stone.', ref: 'guilloche', e16: 'ring' },
+  { from: 'v01', art: 'opart', name: 'Op-art', note: 'Bridget Riley stripes widening toward the base make the pyramids breathe; the eye is a Vasarely sphere of drifting rings.', ref: 'riley', e16: 'ring' },
+  { from: 'v01', art: 'facet', name: 'Faceted glass', note: 'Each pyramid cut into six glass facets, each its own tone; the eye is a faceted gem.', ref: 'escher' },
+  { from: 'v01', art: 'albers', name: 'Homage to the square', note: 'The twin set in front of three nested squares in deepening blues, Albers-style.', ref: 'albers' },
+  { from: 'v01', art: 'paper', name: 'Layered paper', note: 'Cut-paper dunes and pyramids, each layer casting a crisp paper shadow; the eye in stacked paper discs.', ref: 'stripepress' },
+];
+let n = 15; const NEW = [];
+for (const r of R2) { const b = base(r.from); NEW.push({ ...b, ...r, id: 'n' + n, num: n++, group: r.art ? 'museum' : 'iteration', pal: r.pal ? { ...b.pal, ...r.pal, px: { ...b.pal.px, W: r.pal.lit || b.pal.px.W, M: r.pal.shade || b.pal.px.M } } : b.pal, geo: { ...b.geo, ...(r.geo || {}) }, e16: r.e16 || b.e16 }); }
+for (const bid of ['v01', 'v10', 'v12']) for (const k of ['sky', 'ocean', 'twotone']) { const b = base(bid), sh = SHADES[k];
+  NEW.push({ ...b, id: 'n' + n, num: n++, group: 'shade', name: `${b.name}, ${sh.name} blue`, note: `#${b.num} ${b.name} with the eye in the ${sh.name} blue${k === 'twotone' ? ' (two tones within the official family)' : ''}.`, shade: sh, pal: shadePal(b.pal, sh), shadeOf: b.num }); }
+V.push(...NEW);
+const lum = (hx) => { const ch = [1, 3, 5].map((i) => parseInt(hx.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 // ---------- checks ----------
 function check(id, g, svg) {
@@ -119,26 +163,76 @@ function check(id, g, svg) {
 }
 
 // ---------- render ----------
-function render(v, mem) {
-  const g = twin(v.geo), col = v.pal, u = `${v.id}${mem.id}`; let defs = '', body = '';
-  if (v.seal) { body += `<circle cx="32" cy="32" r="21.5" fill="none" stroke="${col.shade}" stroke-width="1.6"/>`; for (const p of g.ps) for (const q of p.tri) if (Math.hypot(q[0] - 32, q[1] - 32) > 21.5 - 2) throw new Error(`twin ${v.id}: a pyramid crosses the seal`); if (Math.hypot(BADGE.c[0] - 32, BADGE.c[1] - 32) - BADGE.r < 21.5 + 1.5) throw new Error(`twin ${v.id}: the badge touches the seal`); }
-  if (v.horizon) body += `<path d="M6 ${f(g.horizon)}H58" stroke="${col.shade}" stroke-width="1"/>`;
-  for (const p of g.ps) {
-    if (v.faces === 'mono') body += `<path fill="${col.mono}" d="${poly(p.tri)}"/>`;
-    else if (v.faces === 'outline') body += `<path fill="none" stroke="${col.lit}" stroke-width="1.8" stroke-linejoin="round" d="${poly(p.tri)}M${P(p.A)}L${P(p.F)}"/>`;
-    else if (v.faces === 'grad') { defs += `<linearGradient id="l${u}${p.litSide}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c('slate', 12)}"/><stop offset="1" stop-color="${c('cyan', 12)}"/></linearGradient><linearGradient id="s${u}${p.litSide}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c('cyan', 8)}"/><stop offset="1" stop-color="${c('cyan', 5)}"/></linearGradient>`;
-      body += `<path fill="url(#l${u}${p.litSide})" d="${poly(p.lit)}"/><path fill="url(#s${u}${p.litSide})" d="${poly(p.shade)}"/>`; }
-    else if (v.faces === 'steps') { const n = 5; body += `<path fill="${col.shade}" d="${poly(p.tri)}"/>`;
-      for (let k = 0; k < n; k++) { const y0 = p.L[1] - (p.h * k) / n, y1 = p.L[1] - (p.h * (k + 1)) / n, t0 = k / n, t1 = (k + 1) / n, xf = (t) => p.F[0] + t * (p.A[0] - p.F[0]), edge = (t) => (p.litSide > 0 ? p.R[0] - t * p.hb : p.L[0] + t * p.hb);
-        if (k % 2 === 0) body += `<path fill="${col.lit}" d="M${P([xf(t0), y0])}L${P([edge(t0), y0])}L${P([edge(t1), y1])}L${P([xf(t1), y1])}Z"/>`; else body += `<path fill="${c('slate', 10)}" d="M${P([xf(t0), y0])}L${P([edge(t0), y0])}L${P([edge(t1), y1])}L${P([xf(t1), y1])}Z"/>`; } }
-    else body += `<path fill="${col.lit}" d="${poly(p.lit)}"/><path fill="${col.shade}" d="${poly(p.shade)}"/>`;
+const GROUND = (y) => `M0 ${f(y)}H64V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50Z`;
+function art(v, g, col, u) { let defs = '', back = '', body = '', eye = '';
+  const [sx, sy] = g.s, r = g.r;
+  const hatch = (p, step, colLit, colShade, w) => { let o = ''; for (let y = p.A[1] + step; y < p.L[1] - 0.2; y += step) { const t = (y - p.A[1]) / p.h, xl = p.A[0] - t * p.hb, xr = p.A[0] + t * p.hb, xf = p.A[0] + t * (p.F[0] - p.A[0]);
+    o += `<path d="M${f(xl + 0.2)} ${f(y)}H${f(xf)}" stroke="${p.litSide > 0 ? colShade : colLit}" stroke-width="${w}"/><path d="M${f(xf)} ${f(y)}H${f(xr - 0.2)}" stroke="${p.litSide > 0 ? colLit : colShade}" stroke-width="${w}"/>`; } return o; };
+  if (v.art === 'guilloche') {
+    for (const p of g.ps) body += `<path fill="${c('slate', 3)}" d="${poly(p.tri)}"/>` + hatch(p, 0.85, c('cyan', 11), c('cyan', 7), 0.28) + `<path fill="none" stroke="${c('slate', 12)}" stroke-width="0.5" stroke-linejoin="round" d="${poly(p.tri)}"/>`;
+    let ros = ''; for (let k = 0; k < 18; k++) ros += `<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(r * 0.94)}" ry="${f(r * 0.42)}" transform="rotate(${k * 10} ${f(sx)} ${f(sy)})"/>`;
+    eye = `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(r)}" fill="${c('slate', 2)}"/><g fill="none" stroke="${c('cyan', 9)}" stroke-width="0.26">${ros}</g><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(r)}" fill="none" stroke="${c('cyan', 11)}" stroke-width="0.5"/><circle cx="${f(sx + r * 0.12)}" cy="${f(sy)}" r="${f(r * 0.3)}" fill="${c('cyan', 9)}"/><circle cx="${f(sx + r * 0.16)}" cy="${f(sy - r * 0.04)}" r="${f(r * 0.12)}" fill="${c('cyan', 12)}"/>`;
+  } else if (v.art === 'opart') {
+    for (const p of g.ps) { body += `<path fill="${c('slate', 12)}" d="${poly(p.tri)}"/>`; let y = p.A[1] + 1.2, k = 0;
+      while (y < p.L[1] - 0.3) { const t = (y - p.A[1]) / p.h, w = 0.35 + t * 1.1, y2 = Math.min(y + w, p.L[1]), t2 = (y2 - p.A[1]) / p.h;
+        body += `<path fill="${c('cyan', 9)}" d="M${P([p.A[0] - t * p.hb, y])}L${P([p.A[0] + t * p.hb, y])}L${P([p.A[0] + t2 * p.hb, y2])}L${P([p.A[0] - t2 * p.hb, y2])}Z"/>`; y = y2 + 0.4 + t * 0.9; k++; } }
+    for (let k = 0; k < 7; k++) { const rr = r * (1 - k / 7), dx = (k / 7) * r * 0.28; eye += `<circle cx="${f(sx + dx)}" cy="${f(sy - dx * 0.3)}" r="${f(rr)}" fill="${k % 2 ? c('slate', 1) : c('cyan', 9)}"/>`; }
+  } else if (v.art === 'facet') {
+    const tones = [c('slate', 12), c('cyan', 12), c('cyan', 11), c('cyan', 8), c('cyan', 6), c('cyan', 5)];
+    for (const p of g.ps) { const m = (a, b2, t = 0.5) => [a[0] + (b2[0] - a[0]) * t, a[1] + (b2[1] - a[1]) * t], M1 = m(p.A, p.L), M2 = m(p.A, p.R), Mf = m(p.A, p.F), lit = p.litSide > 0;
+      const tris = [[p.A, M1, Mf], [M1, p.L, p.F], [M1, p.F, Mf], [p.A, Mf, M2], [Mf, p.F, p.R], [Mf, p.R, M2]], order = lit ? [4, 5, 3, 1, 0, 2] : [1, 0, 2, 4, 5, 3];
+      tris.forEach((t, i) => { body += `<path fill="${tones[order[i]]}" stroke="${tones[order[i]]}" stroke-width="0.15" stroke-linejoin="round" d="${poly(t)}"/>`; }); }
+    const N = 8, pts = Array.from({ length: N }, (_, i) => [sx + r * Math.cos((i + 0.5) * 2 * Math.PI / N), sy + r * Math.sin((i + 0.5) * 2 * Math.PI / N)]), ins = pts.map(([x, y]) => [sx + (x - sx) * 0.5, sy + (y - sy) * 0.5]);
+    const gt = [c('cyan', 11), c('cyan', 9), c('cyan', 8), c('cyan', 7), c('cyan', 8), c('cyan', 9), c('cyan', 10), c('cyan', 12)];
+    pts.forEach((q, i) => { const q2 = pts[(i + 1) % N], i1 = ins[i], i2 = ins[(i + 1) % N]; eye += `<path fill="${gt[i]}" stroke="${gt[i]}" stroke-width="0.12" d="${poly([q, q2, i2, i1])}"/>`; });
+    eye += `<path fill="${c('cyan', 10)}" d="${poly(ins)}"/><path fill="${c('slate', 1)}" d="${poly(ins.map(([x, y]) => [sx + (x - sx) * 0.55 + r * 0.08, sy + (y - sy) * 0.55]))}"/>`;
+  } else if (v.art === 'albers') {
+    back = `<rect x="6" y="8" width="52" height="52" rx="10" fill="${c('cyan', 2)}"/><rect x="12" y="16" width="40" height="40" rx="7" fill="${c('cyan', 3)}"/><rect x="18" y="24" width="28" height="28" rx="5" fill="${c('cyan', 4)}"/>`;
+    for (const p of g.ps) body += `<path fill="${c('slate', 12)}" d="${poly(p.lit)}"/><path fill="${c('slate', 10)}" d="${poly(p.shade)}"/>`;
+    eye = eyes.almond(g.s, r, col);
+  } else if (v.art === 'paper') {
+    const dune = (y0, amp, fill) => `<path fill="${c('cyan', 1)}" d="M0 ${f(y0 + 0.9)}C16 ${f(y0 - amp + 0.9)} 30 ${f(y0 + amp + 0.9)} 64 ${f(y0 + 0.9)}V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50Z"/><path fill="${fill}" d="M0 ${f(y0)}C16 ${f(y0 - amp)} 30 ${f(y0 + amp)} 64 ${f(y0)}V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50Z"/>`;
+    back = dune(g.horizon - 3, 2.2, c('cyan', 3)) + dune(g.horizon + 2, 1.6, c('cyan', 4)) + dune(g.horizon + 7, 1.2, c('cyan', 5));
+    for (const p of g.ps) body += `<path fill="${c('slate', 1)}" d="${poly(p.tri.map(([x, y]) => [x + 0.9, y + 0.9]))}"/><path fill="${c('slate', 12)}" d="${poly(p.lit)}"/><path fill="${c('slate', 10)}" d="${poly(p.shade)}"/>`;
+    for (const [k, fill] of [[1, c('cyan', 11)], [0.78, c('cyan', 9)], [0.56, c('cyan', 7)]]) eye += `<circle cx="${f(sx + 0.6)}" cy="${f(sy + 0.6)}" r="${f(r * k)}" fill="${c('cyan', 1)}"/><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(r * k)}" fill="${fill}"/>`;
+    eye += `<circle cx="${f(sx + r * 0.1)}" cy="${f(sy)}" r="${f(r * 0.24)}" fill="${c('cyan', 12)}"/>`;
   }
-  let eye = eyes[v.eye](g.s, g.r, col);
-  if (v.faces === 'grad') { defs += `<radialGradient id="eyeg${u}" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="${c('cyan', 10)}"/><stop offset="1" stop-color="${c('cyan', 8)}"/></radialGradient>`; eye = eyes[v.eye](g.s, g.r, { ...col, sun: `url(#eyeg${u})` });
-    defs += `<linearGradient id="t${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c('slate', 1)}"/><stop offset="1" stop-color="${c('cyan', 3)}"/></linearGradient>`; }
-  const tile = v.faces === 'grad' ? `url(#t${u})` : col.tile;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${defs ? `<defs>${defs}</defs>` : ''}<rect width="64" height="64" rx="14" fill="${tile}"/>${body}${eye}${mem.el(g, col)}</svg>`;
-  check(`${v.id}-${mem.id}`, g, svg); return svg;
+  return { defs, back, body, eye }; }
+function render(v, mem, opts = {}) {
+  const g = twin(v.geo), col = v.pal, u = `${v.id}${mem.id}${opts.flat ? 'f' : ''}`; let defs = '', back = '', body = '', eye = '';
+  const isArt = v.art && !opts.flat, grad = v.faces === 'grad' && !opts.flat, gc = { tile: [c('slate', 1), c('cyan', 3)], lit: [c('slate', 12), c('cyan', 12)], shade: [c('cyan', 8), c('cyan', 5)], ...(v.grad || {}) };
+  const lin = (id, [a, b2]) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b2}"/></linearGradient>`;
+  if (v.seal) { back += `<circle cx="32" cy="32" r="21.5" fill="none" stroke="${col.shade}" stroke-width="1.6"/>`; for (const p of g.ps) for (const q of p.tri) if (Math.hypot(q[0] - 32, q[1] - 32) > 21.5 - 2) throw new Error(`twin ${v.id}: a pyramid crosses the seal`); }
+  if (v.ground === 'flat') back += `<path fill="${c('slate', 3)}" d="${GROUND(g.horizon)}"/>`;
+  if (v.ground === 'grad') { defs += lin(`gr${u}`, [c('cyan', 4), c('slate', 1)]); back += `<path fill="url(#gr${u})" d="${GROUND(g.horizon)}"/>`; }
+  if (v.horizon) back += `<path d="M6 ${f(g.horizon)}H58" stroke="${col.shade}" stroke-width="1"/>`;
+  if (v.horizon2) back += `<path d="M10 ${f(g.horizon + 2.6)}H54" stroke="${col.shade}" stroke-width="0.5"/>`;
+  if (isArt) { const a = art(v, g, col, u); defs += a.defs; back += a.back; body = a.body; eye = a.eye; }
+  else {
+    for (const p of g.ps) {
+      if (v.faces === 'mono') body += `<path fill="${col.mono}" d="${poly(p.tri)}"/>`;
+      else if (v.faces === 'outline') body += `<path fill="none" stroke="${col.lit}" stroke-width="1.8" stroke-linejoin="round" d="${poly(p.tri)}M${P(p.A)}L${P(p.F)}"/>`;
+      else if (grad) { defs += lin(`l${u}${p.litSide}`, gc.lit) + lin(`s${u}${p.litSide}`, gc.shade); body += `<path fill="url(#l${u}${p.litSide})" d="${poly(p.lit)}"/><path fill="url(#s${u}${p.litSide})" d="${poly(p.shade)}"/>`;
+        if (v.ridge) body += `<path d="M${P(p.A)}L${P(p.F)}" stroke="${c('cyan', 12)}" stroke-width="0.45"/>`; }
+      else if (v.faces === 'steps') { const k5 = 5; body += `<path fill="${col.shade}" d="${poly(p.tri)}"/>`;
+        for (let k = 0; k < k5; k++) { const y0 = p.L[1] - (p.h * k) / k5, y1 = p.L[1] - (p.h * (k + 1)) / k5, t0 = k / k5, t1 = (k + 1) / k5, xf = (t) => p.F[0] + t * (p.A[0] - p.F[0]), edge = (t) => (p.litSide > 0 ? p.R[0] - t * p.hb : p.L[0] + t * p.hb);
+          body += `<path fill="${k % 2 === 0 ? col.lit : c('slate', 10)}" d="M${P([xf(t0), y0])}L${P([edge(t0), y0])}L${P([edge(t1), y1])}L${P([xf(t1), y1])}Z"/>`; } }
+      else body += `<path fill="${col.lit}" d="${poly(p.lit)}"/><path fill="${col.shade}" d="${poly(p.shade)}"/>`;
+    }
+    let sun = col.sun;
+    if (grad) { const st = v.eyeStops || (v.shade ? v.shade.stops : [c('cyan', 10), c('cyan', 8)]);
+      defs += `<radialGradient id="eyeg${u}" cx="0.4" cy="0.35" r="0.75">${st.map((x, i) => `<stop offset="${f(i / (st.length - 1))}" stop-color="${x}"/>`).join('')}</radialGradient>`; sun = `url(#eyeg${u})`; }
+    else if (v.shade?.lin && !opts.flat) { defs += `<linearGradient id="eyel${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v.shade.lin[0]}"/><stop offset="1" stop-color="${v.shade.lin[1]}"/></linearGradient>`; sun = `url(#eyel${u})`; }
+    eye = eyes[v.eye](g.s, g.r, { ...col, sun });
+    if (v.spec && grad) eye += `<circle cx="${f(g.s[0] - g.r * 0.45)}" cy="${f(g.s[1] - g.r * 0.5)}" r="${f(g.r * 0.12)}" fill="${WHITE}"/>`;
+  }
+  if (grad) defs += lin(`t${u}`, gc.tile);
+  const tile = grad ? `url(#t${u})` : col.tile;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${defs ? `<defs>${defs}</defs>` : ''}<rect width="64" height="64" rx="14" fill="${tile}"/>${back}${body}${eye}${mem.el(g, col)}</svg>`;
+  check(`${v.id}-${mem.id}`, g, svg);
+  // the eye must stand out from its tile (WCAG 1.4.11 non-text contrast, 3:1), for every shade, at every size
+  const tileHex = grad ? gc.tile[0] : col.tile; if (v.group !== 'removed' && /^#/.test(tileHex) && /^#/.test(col.sun) && ratio(col.sun, tileHex) < 3) throw new Error(`twin ${v.id}: eye contrast ${f(ratio(col.sun, tileHex))}:1 is under 3:1`);
+  return svg;
 }
 // favicon 16: pixel pyramids (Giza widening, symmetric), an eye sprite per treatment, product sprite; checked like round 4
 const E16 = { almond: [' CCCC ', 'CCCCCC', 'C....C', 'CC.HCC', 'CCCCCC', ' CCCC '], pupil: [' CCCC ', 'CCCCCC', 'CCC..C', 'CCC..C', 'CCCCCC', ' CCCC '],
@@ -162,16 +256,17 @@ function fav16(v, mem) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${rects}</svg>`;
 }
 
-const dir = path.join(root, 'pages/eagle-ui/twin'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const dir = path.join(root, 'pages/eagle-ui/twin'); fs.mkdirSync(dir, { recursive: true }); // index.html is hand-written: keep it
+for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory() && /^[vn]\d+-/.test(e.name)) fs.rmSync(path.join(dir, e.name), { recursive: true });
 const png = (svg, px, out) => sharp(Buffer.from(svg), { density: 72 * px / 64 }).resize(px, px).png().toFile(out);
 const out = [];
 for (const v of V) { const members = [];
   for (const mem of MEMBERS) { const key = `${v.id}-${mem.id}`, d = path.join(dir, key); fs.mkdirSync(d);
-    const icon = render(v, mem), f16 = fav16(v, mem); fs.writeFileSync(path.join(d, 'icon.svg'), icon + '\n'); fs.writeFileSync(path.join(d, 'fav16.svg'), f16 + '\n');
-    await png(icon, 192, path.join(d, 'icon-192.png')); await png(icon, 32, path.join(d, 'favicon-32.png'));
+    const icon = render(v, mem), f16 = fav16(v, mem), flat = v.art ? render(v, mem, { flat: true }) : icon; fs.writeFileSync(path.join(d, 'icon.svg'), icon + '\n'); fs.writeFileSync(path.join(d, 'fav16.svg'), f16 + '\n');
+    await png(icon, 192, path.join(d, 'icon-192.png')); await png(flat, 32, path.join(d, 'favicon-32.png')); if (v.group === 'museum') await png(icon, 512, path.join(d, 'icon-512.png'));
     await sharp(Buffer.from(f16), { density: 72 }).resize(16, 16, { kernel: 'nearest' }).png().toFile(path.join(d, 'favicon-16.png'));
-    members.push({ id: mem.id, name: mem.name, files: { 'icon-192': `${key}/icon-192.png`, 'favicon-32': `${key}/favicon-32.png`, 'favicon-16': `${key}/favicon-16.png`, icon: `${key}/icon.svg` } }); }
+    members.push({ id: mem.id, name: mem.name, files: { ...(v.group === 'museum' ? { 'icon-512': `${key}/icon-512.png` } : {}), 'icon-192': `${key}/icon-192.png`, 'favicon-32': `${key}/favicon-32.png`, 'favicon-16': `${key}/favicon-16.png`, icon: `${key}/icon.svg` } }); }
   const ref = REFS.find((r) => r.id === v.ref); if (!ref) throw new Error(`twin ${v.id}: every variation names the reference it copies`);
-  out.push({ id: v.id, name: v.name, note: v.note, ref: { name: ref.name, link: ref.link, copy: ref.copy }, members }); }
-fs.writeFileSync(path.join(dir, 'variants.json'), JSON.stringify({ run: 'Twin variations (UTO-19728)', base: 'round 4 Twin Akhet without glow or beams', rules: ['pyramids at the Giza slope 51.84 deg, mirrored on one horizon, whole (R-07)', 'eye on the axis, clear of both pyramids', 'no beams, rays, glow or translucent overlays; a radial gradient only inside the eye', 'no red or warm colour; Eagle Live uses blue broadcast arcs', '16 px: hand-built pixel grid, pyramids mirrored, eye and badges touch nothing'], references: REFS, variants: out }, null, 1) + '\n');
+  out.push({ id: v.id, num: v.num, group: v.group, name: v.name, note: v.note, ...(v.shade ? { shade: v.shade.name, shade_of: v.shadeOf, contrast: f(ratio(v.pal.sun, v.faces === 'grad' ? c('slate', 1) : v.pal.tile)) } : {}), ref: { name: ref.name, link: ref.link, copy: ref.copy }, members }); }
+fs.writeFileSync(path.join(dir, 'variants.json'), JSON.stringify({ run: 'Twin variations round 2 (UTO-19728)', kept: [1, 10, 12], base: 'round 4 Twin Akhet without glow or beams', rules: ['pyramids at the Giza slope 51.84 deg, mirrored on one horizon, whole (R-07)', 'eye on the axis, clear of both pyramids', 'R-08: no static beams, rays, glow or translucent overlays; a radial gradient only inside the eye', 'every eye at least 3:1 against its tile (WCAG 1.4.11), each blue shade included', 'museum ideas simplify to a flat 32 px and a pixel 16 px', 'no red or warm colour; Eagle Live uses blue broadcast arcs', '16 px: hand-built pixel grid, pyramids mirrored, eye and badges touch nothing'], references: REFS, variants: out }, null, 1) + '\n');
 console.log('twin variations', out.length);

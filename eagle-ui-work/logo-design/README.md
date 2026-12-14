@@ -75,3 +75,18 @@ Regenerate: `node eagle-ui-work/logo-design/gen-twin.mjs <tools dir> .`
   radial gradient outside the eye and on any translucent overlay, so beams, rays and haze cannot come back.
 - **References:** Tyler, 12-14: "research other companies as well that have logos ... integrate resources as well". The reference set
   is in `references.yaml` and in the resource kit as `brand-logo-family-references`.
+
+## Twin round 2, 2026-12-14 (UTO-19728)
+
+Tyler: "Could we do iterations on crafted depth? I also like Horizon and Classic Twin ... those 3 are good to keep" and "10, 1, and
+12, those we can keep. Let's do iterations on the rest. Remove the rest and let's do iterations and some brand new ideas as well."
+Also: "iterations on the blue so that we have different shades" and "really try to have that like magic type of look ... abstract,
+really detailed oriented look, like something that you would see in a museum."
+
+`gen-twin.mjs` now keeps #1, #10 and #12 exactly and numbers every new item from #15:
+- #15-#25: iterations of #1, #10 and #12
+- #26-#30: museum-grade ideas (guilloché, Op-art, faceted glass, Homage to the Square, layered paper), with hero icons at 512 and flat favicons
+- #31-#39: the kept marks in sky, ocean and two-tone blues
+
+Each new item names the work or mark it copies. Every eye is checked for at least 3:1 contrast against its tile (WCAG 1.4.11).
+The other round-1 variations sit in a collapsed "Removed" block. R-07 and R-08 are checked for every item.
