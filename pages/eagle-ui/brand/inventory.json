@@ -1,0 +1,158 @@
+{
+ "working_mark": "#39 Horizon, two-tone blue (pages/eagle-ui/twin/n39-*)",
+ "places": [
+  {
+   "place": "eagleeye.sh favicon",
+   "product": "Eagle Eye",
+   "path": "site/favicon.svg, site/favicon.ico, site/favicon-16.png, site/favicon-32.png, site/favicon-64.png",
+   "url": "https://eagleeye.sh/favicon.svg",
+   "repo": "utopia-models/eagle-eye",
+   "current": "falcon (Eagle Eye falcon head)",
+   "update_after_pick": true
+  },
+  {
+   "place": "eagleeye.sh header logo",
+   "product": "Eagle Eye",
+   "path": "site/assets/logo-eagle.svg",
+   "url": "https://eagleeye.sh/assets/logo-eagle.svg",
+   "repo": "utopia-models/eagle-eye",
+   "current": "falcon",
+   "update_after_pick": true
+  },
+  {
+   "place": "eagleeye.sh OG image",
+   "product": "Eagle Eye",
+   "path": "site/assets/og-card.png (rendered from utopia-models/sites og-cards/marks/eagle-eye.svg)",
+   "url": "https://eagleeye.sh/assets/og-card.png",
+   "repo": "utopia-models/eagle-eye + utopia-models/sites",
+   "current": "falcon on the og card",
+   "update_after_pick": true
+  },
+  {
+   "place": "eagleeye.sh PWA icons and manifest",
+   "product": "Eagle Eye",
+   "path": "site/icons/icon-192.png, icon-512.png, icon-192-maskable.png, icon-512-maskable.png, apple-touch-icon.png, site/manifest.webmanifest",
+   "url": "https://eagleeye.sh/manifest.webmanifest",
+   "repo": "utopia-models/eagle-eye",
+   "current": "falcon",
+   "update_after_pick": true
+  },
+  {
+   "place": "app.eagleeye.sh icon, PWA icons, maskable, manifest",
+   "product": "Eagle Eye",
+   "path": "eagle/server/web/icon.svg, icon-192.png, icon-512.png, icon-maskable.png, favicon.ico, manifest.webmanifest",
+   "url": "https://app.eagleeye.sh/icon.svg",
+   "repo": "utopia-models/fleet",
+   "current": "grey eye outline (placeholder)",
+   "update_after_pick": true
+  },
+  {
+   "place": "Eagle Eye viewer UI favicon (Ra)",
+   "product": "Eagle Eye",
+   "path": "eagle/ui/static/favicon.svg, favicon.ico, icons/apple-touch-icon.png, eye.png",
+   "repo": "utopia-models/eagle-eye (mirrored in utopia-models/fleet)",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "Eagle Eye Android app icon, adaptive icon, monochrome, splash, notification (571 and 719)",
+   "product": "Eagle Eye",
+   "path": "eagle/mobile/assets/icon.png, icon-foreground.png, icon-mono.png; eagle/mobile/app.config.ts (icon, adaptiveIcon, expo-splash-screen, expo-notifications)",
+   "repo": "utopia-models/fleet (public copy utopia-models/eagle-eye-mobile assets/android-icon-*.png, splash-icon.png, notification-icon.png)",
+   "current": "unverified (new build installing on the 571)",
+   "update_after_pick": true,
+   "note": "a new icon is a native change; bump runtimeVersion in app.config.ts and install the APK on both phones"
+  },
+  {
+   "place": "Eagle Live laptop app (window, taskbar, tray)",
+   "product": "Eagle Live",
+   "path": "app/icons/icon.png, app/icons/icon.ico (tauri.conf.json bundle.icon; the tray uses the same icon)",
+   "repo": "utopia-models/eagle-live",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "Eagle Live web app and mobile",
+   "product": "Eagle Live",
+   "path": "app/expo-web/favicon.ico, app/expo-web/assets/assets/icon.*.png, mobile/assets/icon.png, icon-foreground.png, icon-mono.png",
+   "repo": "utopia-models/eagle-live",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "Eagle Live UI on Ra (/app/)",
+   "product": "Eagle Live",
+   "path": "served by eagle-live-display.service on Ra (127.0.0.1:18787/app/)",
+   "repo": "utopia-models/eagle-live",
+   "current": "blue eye tile in the tab bar",
+   "update_after_pick": true
+  },
+  {
+   "place": "eagle-live.utopiamodels.ai (and eaglelive.sh) favicon and OG image",
+   "product": "Eagle Live",
+   "path": "products-site/public/favicon.ico, icon.svg, apple-icon.png, manifest.webmanifest; og-cards/png/eagle-live.png, og-cards/marks/eagle-live.png",
+   "url": "https://eagle-live.utopiamodels.ai/og/eagle-live.png",
+   "repo": "utopia-models/sites",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "utopiamodels.ai/eagle page",
+   "product": "Eagle Eye, Eagle Live",
+   "path": "apex-utopiamodels/eagle/index.html (site favicon /icon.svg is the Utopia mark, not Eagle)",
+   "url": "https://utopiamodels.ai/eagle",
+   "repo": "utopia-models/sites",
+   "current": "Utopia mark only; no Eagle mark on the page",
+   "update_after_pick": true,
+   "note": "add the Eagle mark beside the product names; keep the Utopia favicon"
+  },
+  {
+   "place": "Resource kit",
+   "product": "Resource kit",
+   "path": "README.md (no logo yet); GitHub social preview",
+   "repo": "utopia-models/resource-kit",
+   "current": "none",
+   "update_after_pick": true
+  },
+  {
+   "place": "Agent Eagle",
+   "product": "Agent Eagle",
+   "path": "repo README and social preview",
+   "repo": "utopia-models/agent-eagle",
+   "current": "none",
+   "update_after_pick": true
+  },
+  {
+   "place": "GitHub READMEs and social previews",
+   "product": "Eagle Eye, Eagle Live, brand",
+   "path": "README.md header image and Settings > Social preview of eagle-eye, eagle-live, brand",
+   "repo": "utopia-models/eagle-eye, utopia-models/eagle-live, utopia-models/brand",
+   "current": "no custom social preview set (GitHub default card)",
+   "update_after_pick": true
+  },
+  {
+   "place": "Social avatars",
+   "product": "Eagle Eye, Eagle Live",
+   "path": "Eagle Eye / Eagle Live profile pictures (LinkedIn page, X, YouTube if any)",
+   "repo": "none (accounts)",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "Email signatures",
+   "product": "Eagle Eye, Eagle Live",
+   "path": "signature image in the sending mailboxes (dev@, tyler@) when it carries an Eagle mark",
+   "repo": "none (Google Workspace)",
+   "current": "unverified",
+   "update_after_pick": true
+  },
+  {
+   "place": "Brand site Eagle pages",
+   "product": "all four",
+   "path": "pages/eagle-ui/brand/marks (this page), packages/eagle-ui/docs/index.html, pages/eagle-ui/palette/index.html (inline sample mark)",
+   "repo": "utopia-models/brand",
+   "current": "#39 shown as the working mark",
+   "update_after_pick": true
+  }
+ ]
+}

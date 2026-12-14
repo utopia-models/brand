@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eagle brand</title>
+<meta name="description" content="The Eagle brand in one page: the working mark (#39 Horizon two-tone blue) and its four product marks, every logo round, the palette with AA contrast, current product screens, live Eagle UI components and where the logo lives.">
+<link rel="icon" href="marks/n39-eye/favicon-32.png">
+<link rel="stylesheet" href="/v1/tokens.css">
+<link rel="stylesheet" href="/v1/eagle-tokens.css">
+<link rel="stylesheet" href="/v1/eagle-ui.css">
+<link rel="stylesheet" href="sheet.css">
+<style>
+  /* page chrome only; every colour is a token (var()) */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 72px; }
+  h1 { margin: 0; font: 600 28px/36px var(--eui-sans); letter-spacing: -.03em; }
+  h2 { margin: 40px 0 6px; font: 600 22px/28px var(--eui-sans); letter-spacing: -.02em; scroll-margin-top: 56px; }
+  .toc { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin-top: 12px; background: var(--eui-bg); border-bottom: 1px solid var(--eui-line); }
+  .toc a { flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--eui-line); border-radius: 999px; font: 500 12px/18px var(--eui-sans); color: var(--eui-ink); text-decoration: none; }
+  .comp { display: grid; gap: 14px; }
+  .foot { margin-top: 40px; font: 400 12px/18px var(--eui-sans); color: var(--eui-ink-2); }
+  @media (max-width: 560px) { h1 { font-size: 24px; line-height: 30px; } }
+</style>
+</head>
+<body class="eui-root">
+<main class="wrap bs">
+  <h1>Eagle brand</h1>
+  <p class="lead">One page for the Eagle products: the working mark, every logo round, the palette, the products as they look today, the shared UI components and where the logo lives. The same sections are on <a class="eui-link" href="/eagle-ui/">the Eagle UI sheet</a>.</p>
+  <nav class="toc" aria-label="Sections"><a href="#logo">1 Logo</a><a href="#logos">All logos</a><a href="#palette">2 Palette</a><a href="#screens">3 Product screens</a><a href="#components">4 Components</a><a href="#inventory">Inventory</a></nav>
+  <h2 id="logo">1. Logo</h2><div id="s-logo"></div>
+  <h2 id="logos">Every logo round</h2><div id="s-logos"></div>
+  <h2 id="palette">2. Palette</h2><div id="s-palette"></div>
+  <h2 id="screens">3. Product screens</h2><div id="s-screens"></div>
+  <h2 id="components">4. Components</h2>
+  <p class="lead">Live Eagle UI components from <a class="eui-link" href="/v1/eagle-ui.css">eagle-ui.css</a> in dark and light. Every component with React and native code: <a class="eui-link" href="/eagle-ui/">brand.utopiamodels.ai/eagle-ui</a>.</p>
+  <div class="modes" id="compmodes" style="margin-top:12px"></div>
+  <h2 id="inventory">Where the logo appears</h2><div id="s-inventory"></div>
+  <p class="foot">Sources: mark files copied from <a class="eui-link" href="../twin/">the Twin sheet</a> (generator <code>eagle-ui-work/logo-design/gen-twin.mjs</code>); palette from <a class="eui-link" href="https://www.radix-ui.com/colors">Radix Colors</a>; contrast per <a class="eui-link" href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2 1.4.3</a>. UTO-19710.</p>
+</main>
+<template id="tpl-comp">
+  <section class="mode eui comp">
+    <b></b>
+    <div class="blk"><p class="lab">Buttons</p><div class="used" data-used="Eagle Eye,Eagle Live,Agent Eagle,Resource kit"></div>
+      <div class="eui-btn-row"><button class="eui-btn" type="button">Open Eagle Eye</button><button class="eui-btn eui-btn--secondary" type="button">See the demo</button><button class="eui-btn eui-btn--tertiary" type="button">Skip</button><button class="eui-btn eui-btn--error" type="button">Delete</button></div></div>
+    <div class="blk"><p class="lab">Badges</p><div class="used" data-used="Eagle Eye,Eagle Live"></div>
+      <div class="eui-btn-row"><span class="eui-badge eui-badge--blue">Engaged</span><span class="eui-badge eui-badge--green">Replied</span><span class="eui-badge eui-badge--red">Bounced</span><span class="eui-badge eui-badge--outline">Upwork</span><span class="eui-badge eui-badge--teal">Startup</span><span class="eui-badge"><span class="eui-dot eui-dot--blue"></span> Live</span></div></div>
+    <div class="blk"><p class="lab">Lead row</p><div class="used" data-used="Eagle Eye"></div>
+      <div class="eui-list">
+        <div class="eui-row"><div class="eui-row__top"><p class="eui-row__title">Canadian ID authenticity project (AI/ML)</p><span class="eui-row__aside"><span class="eui-badge eui-badge--outline">Upwork</span><span class="eui-row__id">#0077</span></span></div>
+          <p class="eui-row__meta">Upwork client · Canada · Posted 18:28 · Fixed $75</p>
+          <div class="eui-row__status"><span class="eui-badge eui-badge--blue">Engaged</span> <span class="eui-badge eui-badge--green">Replied</span></div></div>
+        <div class="eui-row"><div class="eui-row__top"><p class="eui-row__title">Founding engineer, seed-stage dev tools</p><span class="eui-row__aside"><span class="eui-badge eui-badge--outline">Startup</span><span class="eui-row__id">#0081</span></span></div>
+          <p class="eui-row__meta">Hiring post · Remote · Posted 17:02</p>
+          <div class="eui-row__status"><span class="eui-badge eui-badge--red">Bounced</span></div></div>
+      </div></div>
+    <div class="blk"><p class="lab">Notes</p><div class="used" data-used="Eagle Eye,Eagle Live,Agent Eagle"></div>
+      <div class="eui-note eui-note--success">Proposal sent. 3 replies this week.</div>
+      <div class="eui-note eui-note--warning" style="margin-top:8px">Connects running low: 12 left.</div>
+      <div class="eui-note eui-note--error" style="margin-top:8px">2 emails bounced.</div></div>
+    <div class="blk"><p class="lab">Inputs</p><div class="used" data-used="Eagle Eye,Eagle Live,Resource kit"></div>
+      <div style="display:grid;gap:12px">
+        <label class="eui-field"><span class="eui-label">Email</span><input class="eui-input" placeholder="you@company.com"><span class="eui-help">We send the magic link here.</span></label>
+        <label class="eui-field" data-invalid><span class="eui-label">Model key</span><input class="eui-input" value="sk-..."><span class="eui-help">That key was refused.</span></label>
+        <label class="eui-field"><span class="eui-label">Lead type</span><select class="eui-select"><option>Jobs</option><option>Startups hiring</option><option>Upwork alerts</option></select></label>
+        <label class="eui-check"><input type="checkbox" checked> Email me new leads</label>
+      </div></div>
+  </section>
+</template>
+<script type="module">
+import { logo, logos, palette, designs, inventory } from "./sheet.js";
+const $ = (s) => document.querySelector(s);
+$("#s-logo").innerHTML = logo();
+palette($("#s-palette"));
+$("#s-screens").innerHTML = designs();
+const cm = $("#compmodes"), tc = $("#tpl-comp");
+for (const m of ["dark", "light"]) { const n = tc.content.firstElementChild.cloneNode(true); n.dataset.theme = m; n.querySelector("b").textContent = m === "dark" ? "Dark" : "Light"; cm.append(n); }
+for (const el of document.querySelectorAll("[data-used]")) el.innerHTML = el.dataset.used.split(",").map((p) => `<span class="eui-badge eui-badge--outline">${p}</span>`).join("");
+await Promise.all([logos($("#s-logos")), inventory($("#s-inventory"))]);
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eagle UI</title>
-<meta name="description" content="Eagle UI: the components every Eagle surface uses, on the Utopia brand tokens with the Clear sky palette (Radix slate + cyan, light and dark).">
+<link rel="icon" href="/eagle-ui/brand/marks/n39-eye/favicon-32.png">
+<meta name="description" content="Eagle UI: the Eagle logos (working mark #39 Horizon two-tone blue and every round), the palette, the product designs, where the logo lives, and the components every Eagle surface uses, on the Utopia brand tokens with the Clear sky palette (Radix slate + cyan, light and dark).">
 <link rel="stylesheet" href="/v1/tokens.css">
 <link rel="stylesheet" href="/v1/eagle-tokens.css">
 <link rel="stylesheet" href="/v1/eagle-ui.css">
+<link rel="stylesheet" href="/eagle-ui/brand/sheet.css">
 <style>
   /* docs chrome only (Geist docs layout: a 240 px side index, content up to 880 px); components come from eagle-ui.css */
   .doc { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 64px); }
@@ -26,6 +28,8 @@
   .code { margin: 0; padding: 16px; border-radius: 0 0 12px 12px; box-shadow: inset 0 0 0 1px var(--eui-line); border-top: 0; overflow-x: auto; font: 400 13px/20px var(--eui-mono); color: var(--eui-ink-2); background: var(--eui-bg); white-space: pre; }
   .code b { color: var(--eui-ink-3); font-weight: 400; display: block; margin-top: 8px; }
   .code b:first-child { margin-top: 0; }
+  .bs-toc { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 16px; }
+  .bs-toc a { flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--eui-line); border-radius: 999px; font: 500 12px/18px var(--eui-sans); color: var(--eui-ink); text-decoration: none; }
   @media (max-width: 899px) { .doc { grid-template-columns: minmax(0, 1fr); } .doc-side { display: none; } .doc-main { padding: 0 16px 64px; } .preview { padding: 16px; } }
 </style>
 </head>
@@ -35,7 +39,8 @@
   <a class="eui-nav__brand" href="/eagle-ui/">Eagle UI</a>
   <ul class="eui-nav__links" id="eui-nav-links">
     <li><a href="/eagle-ui/" aria-current="page">Components</a></li>
-    <li><a href="/eagle-ui/logos/">Logo options</a></li>
+    <li><a href="/eagle-ui/#logos">Logos</a></li>
+    <li><a href="/eagle-ui/brand/">Brand page</a></li>
     <li><a href="/?path=/docs/eagle-ui-overview--docs">Storybook</a></li>
     <li><a href="https://github.com/utopia-models/brand/tree/main/packages/eagle-ui">GitHub</a></li>
   </ul>
@@ -43,15 +48,21 @@
   <button class="eui-nav__menu" type="button" aria-label="Menu" aria-controls="eui-nav-links" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
 </header>
 <div class="doc">
-  <nav class="doc-side" aria-label="Components" id="side"><h4>Get started</h4><a href="#install">Install</a><a href="#rules">Rules</a><h4>Components</h4></nav>
+  <nav class="doc-side" aria-label="Components" id="side"><h4>Brand</h4><a href="#logo">Working mark</a><a href="#logos">Logos</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Where the logo appears</a><h4>Get started</h4><a href="#install">Install</a><a href="#rules">Rules</a><h4>Components</h4></nav>
   <main class="doc-main" id="main">
     <header class="eui-page-header eui-page-header--plain">
       <div class="eui-page-header__text">
         <p class="eui-page-header__eyebrow">@utopia-models/eagle-ui 1.4.0</p>
         <h1 class="eui-page-header__title">Eagle UI</h1>
-        <p class="eui-page-header__desc">The components every Eagle surface uses: Eagle Eye on the web and the phone, Eagle Live, Agent Eagle and Eagle services. Copied from Vercel Geist, drawn in Clear sky (Radix Colors slate + cyan, 12 steps, light and dark, WCAG AA in CI). No colour of its own. <button class="eui-btn eui-btn--secondary eui-btn--sm" type="button" id="theme-toggle" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'">Light / dark</button></p>
+        <p class="eui-page-header__desc">The Eagle brand and the components every Eagle surface uses: Eagle Eye on the web and the phone, Eagle Live, Agent Eagle and Eagle services. Copied from Vercel Geist, drawn in Clear sky (Radix Colors slate + cyan, 12 steps, light and dark, WCAG AA in CI). No colour of its own. <button class="eui-btn eui-btn--secondary eui-btn--sm" type="button" id="theme-toggle" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'">Light / dark</button></p>
       </div>
     </header>
+    <nav class="bs-toc" aria-label="Sections"><a href="#logo">Working mark</a><a href="#logos">Logos</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Inventory</a><a href="#install">Components</a></nav>
+    <section class="ex bs" id="logo"><h2>Working mark: #39 Horizon, two-tone blue</h2><div id="s-logo"></div></section>
+    <section class="ex bs" id="logos"><h2>Logos</h2><div id="s-logos"></div></section>
+    <section class="ex bs" id="palette"><h2>Palette</h2><div id="s-palette"></div></section>
+    <section class="ex bs" id="designs"><h2>Designs</h2><div id="s-designs"></div></section>
+    <section class="ex bs" id="inventory"><h2>Where the logo appears</h2><div id="s-inventory"></div></section>
     <section class="ex" id="install">
       <h2>Install</h2>
       <p>Web: load the brand tokens, the Clear sky tokens, then the sheet, and use the <code>eui-</code> classes or the React components. Native (React Native): add the package and import from <code>/native</code>. Every screen imports components; the lint fails a screen that styles colour by hand.</p>
@@ -73,6 +84,10 @@ import { Button, ListRow } from "@utopia-models/eagle-ui/native";    // React Na
 </div>
 <script type="module">
   import { examples } from "./examples.js";
+  import { logo, logos, palette, designs, inventory } from "/eagle-ui/brand/sheet.js";
+  const $b = (id) => document.getElementById(id);
+  $b("s-logo").innerHTML = logo(); palette($b("s-palette")); $b("s-designs").innerHTML = designs();
+  const brandDone = Promise.all([logos($b("s-logos")), inventory($b("s-inventory"))]);
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const side = document.getElementById("side"), root = document.getElementById("examples");
   for (const e of examples) {
@@ -82,7 +97,9 @@ import { Button, ListRow } from "@utopia-models/eagle-ui/native";    // React Na
   }
   const nav = document.querySelector(".eui-nav"), btn = nav.querySelector(".eui-nav__menu");
   btn.addEventListener("click", () => { const o = !nav.hasAttribute("data-open"); nav.toggleAttribute("data-open", o); btn.setAttribute("aria-expanded", String(o)); });
+  await brandDone;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  document.body.dataset.ready = "1";
 </script>
 </body>
 </html>
