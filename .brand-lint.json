@@ -8,6 +8,10 @@
     "stories/Tokens.stories.js",
     "pages/preview/utopiamodels/index.html"
   ],
+  "goldAllow": [
+    "packages/sand-engine/**",
+    "pages/preview/utopiamodels/index.html"
+  ],
   "ignore": [
     "pages/**/src/**"
   ]

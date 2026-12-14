@@ -10,7 +10,9 @@
  *   Prior art: ratcheting lint baselines (betterer, https://phenomnomnominal.github.io/betterer/; Stylelint
  *   color-no-hex / declaration-strict-value, https://github.com/AndyOGo/stylelint-declaration-strict-value).
  *
- * Config (.brand-lint.json at the repo root, optional): { "allow": ["glob", ...], "ignore": ["glob", ...] }
+ * Config (.brand-lint.json at the repo root, optional): { "allow": ["glob", ...], "goldAllow": ["glob", ...], "ignore": ["glob", ...] }
+ *   goldAllow = the subset of allow that may hold gold (the sand engine, the front-page preview); with it set, other allow files
+ *   still fail rule G. Design-token JSON (tokens*.json, *.tokens.json) is read too.
  *   allow  = files that may hold colour literals and gold (only the token file and the front-page sand animation).
  *   ignore = files that are not a surface (vendored code, test fixtures, archived pages).
  *
@@ -26,13 +28,16 @@ const flag = (f) => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : d; };
 const ROOT = path.resolve(opt('--root', '.'));
 
-const EXT = /\.(css|scss|sass|less|html?|tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart|xml|svg)$/i;
+const EXT = /\.(css|scss|sass|less|html?|tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart|xml|svg|json)$/i;
 const SKIP_DIR = /(^|\/)(node_modules|\.git|dist|build|out|\.next|\.wrangler|\.expo|coverage|vendor|\.storybook-static|storybook-static|android\/app\/build|ios\/Pods)(\/|$)/;
 const DEFAULT_IGNORE = ['**/*.min.js', '**/*.min.css', '**/*.test.*', '**/*.spec.*', '**/test/**', '**/tests/**', '**/__tests__/**', '**/fixtures/**', '**/archive/**', '**/.brand-lint*', '**/brand-lint.mjs', '**/package-lock.json'];
 
 const cfgPath = path.join(ROOT, '.brand-lint.json');
 const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
 const allow = (cfg.allow || []).map(globRe);
+// goldAllow: the files that may hold gold (only the front-page sand). When it is set, an `allow` file is free of rule L
+// (literals) but still held to rule G, so a token file can never bring gold back (brand#52 re-added --uto-color-gold, 12-14).
+const goldAllow = cfg.goldAllow ? cfg.goldAllow.map(globRe) : null;
 const ignore = [...DEFAULT_IGNORE, ...(cfg.ignore || [])].map(globRe);
 const basePath = path.join(ROOT, '.brand-lint-baseline.json');
 const baseline = fs.existsSync(basePath) ? JSON.parse(fs.readFileSync(basePath, 'utf8')) : {};
@@ -70,7 +75,7 @@ function rgbToHsl(r, g, b) {
   return [h * 60, s * 100, l * 100];
 }
 function oklchHue(c, h) { return { chroma: c, hue: h }; }
-const isGoldHsl = (h, s, l) => h >= 35 && h <= 62 && s > 35 && l > 15 && l < 92;
+const isGoldHsl = (h, s, l) => h >= 35 && h <= 62 && s > 35 && l > 15 && l < 91; // 91: Radix orange-3 #ffefd6 (l 92) is a pale warning tint, not gold
 
 function hexRgb(hex) {
   let h = hex.replace('#', '');
@@ -165,11 +170,14 @@ const counts = {};
 for (const f of files) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (src.length > 2_000_000) continue;
-  if (allow.some((re) => re.test(f))) continue;
+  const allowed = allow.some((re) => re.test(f));
+  if (allowed && (!goldAllow || goldAllow.some((re) => re.test(f)))) continue;
+  if (/\.json$/i.test(f) && !allowed && !/(^|\/)tokens[\w.-]*\.json$|\.tokens\.json$/i.test(f)) continue; // JSON: design-token files only
   const hits = scan(src, f);
+  if (allowed) { for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text }); continue; }
   for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text });
   // an SVG served as <img> cannot read CSS variables: rule G (gold) applies, rule L (literals) does not
-  const lit = /\.svg$/i.test(f) ? 0 : hits.filter((h) => !h.named).length;
+  const lit = /\.(svg|json)$/i.test(f) ? 0 : hits.filter((h) => !h.named).length; // SVG and token JSON: rule G only
   if (lit) counts[f] = lit;
 }
 
