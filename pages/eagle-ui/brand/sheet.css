@@ -59,3 +59,4 @@
 .bs .ph { display: grid; place-items: center; aspect-ratio: 9 / 19; border: 1px dashed var(--eui-line-hi); border-radius: 12px; color: var(--eui-ink-2); font: 500 13px/18px var(--eui-sans); text-align: center; padding: 12px; max-width: 200px; }
 .bs .inv td:first-child { font-weight: 500; min-width: 140px; }
 @media (max-width: 560px) { .bs .hero { grid-template-columns: 1fr; } .bs .hero img { max-width: 200px; margin: 0 auto; } .bs .inv .hide-sm { display: none; } }
+.bs table.aa td .eui-badge { white-space: normal; height: auto; line-height: 16px; padding-top: 2px; padding-bottom: 2px; }
