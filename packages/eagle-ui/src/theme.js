@@ -457,6 +457,9 @@ export const theme = {
       "error": "#ff949d",
       "successSolid": "#29a383",
       "errorSolid": "#e54666",
+      "markLight": "#b6ecf7",
+      "markDeep": "#12677e",
+      "markTile": "#111113",
       "neutral": [
         "#111113",
         "#18191b",
@@ -505,6 +508,9 @@ export const theme = {
       "error": "#ca244d",
       "successSolid": "#29a383",
       "errorSolid": "#e54666",
+      "markLight": "#b6ecf7",
+      "markDeep": "#12677e",
+      "markTile": "#111113",
       "neutral": [
         "#fcfcfd",
         "#f9f9fb",

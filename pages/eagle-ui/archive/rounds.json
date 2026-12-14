@@ -131,6 +131,19 @@
       "saved_by": "travis",
       "why": "Tyler 12-14: \"is there any way that we can save Eagle Mark Twin round 3... the option that I pick right now, I may want to change later.\"",
       "verdict": "Tyler 12-14: \"Let's go with 39 Horizon two-tone blue, but I want everything saved\" then \"iterations of 4639 engraved ... let's go with 4639\" (#46, #39 engraved)"
+    },
+    {
+      "id": "live-marks-r1",
+      "title": "Eagle Live mark options L1-L6 on #46 (no red)",
+      "commit": "see tag eagle-mark-live-marks-r1",
+      "git_tag": "eagle-mark-live-marks-r1",
+      "folder": "pages/eagle-ui/archive/live-marks-r1/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/live-marks-r1/",
+      "source_dir": "pages/eagle-ui/live-marks/",
+      "generator": "pages/eagle-ui/archive/live-marks-r1/gen-twin.mjs (--live)",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "verdict": "Tyler 12-14 ~19:00Z: \"New logo for eagle live send options\""
     }
   ]
 }
