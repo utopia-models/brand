@@ -90,3 +90,21 @@ really detailed oriented look, like something that you would see in a museum."
 
 Each new item names the work or mark it copies. Every eye is checked for at least 3:1 contrast against its tile (WCAG 1.4.11).
 The other round-1 variations sit in a collapsed "Removed" block. R-07 and R-08 are checked for every item.
+
+## Twin round 3, 2026-12-14 (UTO-19728)
+
+Tyler: "I really, really like 39 two-tone blue. Could we do iterations on that to make it pop ... I like 30. I like 36 to some
+extent, along with 35". Also: "iterations on the I as a whole ... some more emotion to it", "I really like the idea of layered paper. It's
+still not nearly good enough yet", "I also like 21 ... I also like 20 ... the sphere eye with a ground plane", "I actually do like 28".
+
+**Kept:** #1, #10, #12, #20, #21, #28, #30, #35, #36 and #39. #39 is the working mark: its id and SVG stay stable, and `/eagle-ui/brand/` reads it.
+
+**New:**
+- #40-#47: #39 iterations (deeper two-tone, edge light, emotional eyes, paper, engraved, night depth)
+- #48-#53: layered paper (stacked layers with crisp offset shadows)
+- #54-#63: iterations of #35, #36, #20 and #21, including the sphere eye over a ground plane with a stepped contact shadow
+- #64-#66: #28 faceted glass
+
+**Eyes:** 15 eye bases with emotion (focused, fierce, calm, wise, alert, falcon, hooded, hunter, side glance, hypnotic, sage, gentle,
+proud, determined, curious), each in two variants. No two new items share an eye; the generator checks this.
+Paper eye discs must stay inside the eye circle. R-07 and R-08 still apply.

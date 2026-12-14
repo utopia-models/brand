@@ -1,9 +1,16 @@
 {
- "run": "Twin variations round 2 (UTO-19728)",
+ "run": "Twin variations round 3 (UTO-19728)",
  "kept": [
   1,
   10,
-  12
+  12,
+  20,
+  21,
+  28,
+  30,
+  35,
+  36,
+  39
  ],
  "base": "round 4 Twin Akhet without glow or beams",
  "rules": [
@@ -141,6 +148,30 @@
    "name": "Tauba Auerbach (fold paintings)",
    "link": "https://taubaauerbach.com/",
    "copy": "a flat plane that reads as folded and lit by tone alone"
+  },
+  {
+   "id": "roganbrown",
+   "name": "Rogan Brown (layered paper sculpture)",
+   "link": "https://www.roganbrown.com/",
+   "copy": "many stacked cut layers, each a step deeper, edges razor crisp"
+  },
+  {
+   "id": "elsamora",
+   "name": "Elsa Mora (paper cut art)",
+   "link": "https://elsamora.net/",
+   "copy": "paper shapes stacked so each layer casts a crisp shadow on the next"
+  },
+  {
+   "id": "gildersleeve",
+   "name": "Owen Gildersleeve (paper craft illustration)",
+   "link": "https://owengildersleeve.com/",
+   "copy": "bold layered paper scenes with a single directional light"
+  },
+  {
+   "id": "harper",
+   "name": "Charley Harper (bird art)",
+   "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+   "copy": "birds reduced to geometry where the eye alone carries the emotion"
   }
  ],
  "variants": [
@@ -903,7 +934,7 @@
   {
    "id": "n15",
    "num": 15,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Classic, wide stance",
    "note": "Classic twin with the pyramids set further apart; the eye has more air.",
    "ref": {
@@ -957,7 +988,7 @@
   {
    "id": "n16",
    "num": 16,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Classic, big eye",
    "note": "Classic twin with a larger eye for small sizes.",
    "ref": {
@@ -1011,7 +1042,7 @@
   {
    "id": "n17",
    "num": 17,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Classic, high contrast",
    "note": "Brighter lit faces and deeper shadow faces: the stone reads harder.",
    "ref": {
@@ -1065,7 +1096,7 @@
   {
    "id": "n18",
    "num": 18,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Depth, dawn tile",
    "note": "Crafted depth on a lighter dawn tile, faces lit from above.",
    "ref": {
@@ -1119,7 +1150,7 @@
   {
    "id": "n19",
    "num": 19,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Depth, ridge light",
    "note": "Crafted depth with a fine lit ridge on each pyramid, like a sharp stone edge.",
    "ref": {
@@ -1173,7 +1204,7 @@
   {
    "id": "n20",
    "num": 20,
-   "group": "iteration",
+   "group": "kept",
    "name": "Depth, sphere eye",
    "note": "Crafted depth with the eye shaded as a sphere and a small specular point.",
    "ref": {
@@ -1227,7 +1258,7 @@
   {
    "id": "n21",
    "num": 21,
-   "group": "iteration",
+   "group": "kept",
    "name": "Depth, ground plane",
    "note": "Crafted depth standing on a ground plane that fades into the night.",
    "ref": {
@@ -1281,7 +1312,7 @@
   {
    "id": "n22",
    "num": 22,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Horizon, ground band",
    "note": "The horizon becomes a solid ground band under both pyramids.",
    "ref": {
@@ -1335,7 +1366,7 @@
   {
    "id": "n23",
    "num": 23,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Horizon, low sun",
    "note": "A smaller eye sitting low between the peaks, just above the horizon line.",
    "ref": {
@@ -1389,7 +1420,7 @@
   {
    "id": "n24",
    "num": 24,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Horizon, double line",
    "note": "Two horizon lines, the second thinner: ground and reflection.",
    "ref": {
@@ -1443,7 +1474,7 @@
   {
    "id": "n25",
    "num": 25,
-   "group": "iteration",
+   "group": "removed2",
    "name": "Horizon with depth",
    "note": "A twist joining two kept marks: Crafted depth with the Horizon line.",
    "ref": {
@@ -1497,7 +1528,7 @@
   {
    "id": "n26",
    "num": 26,
-   "group": "museum",
+   "group": "removed2",
    "name": "Guilloché",
    "note": "Banknote engraving: the eye is a guilloché rosette, the faces are engraved with fine parallel lines over solid stone.",
    "ref": {
@@ -1510,7 +1541,6 @@
      "id": "eye",
      "name": "Eagle Eye",
      "files": {
-      "icon-512": "n26-eye/icon-512.png",
       "icon-192": "n26-eye/icon-192.png",
       "favicon-32": "n26-eye/favicon-32.png",
       "favicon-16": "n26-eye/favicon-16.png",
@@ -1521,7 +1551,6 @@
      "id": "live",
      "name": "Eagle Live",
      "files": {
-      "icon-512": "n26-live/icon-512.png",
       "icon-192": "n26-live/icon-192.png",
       "favicon-32": "n26-live/favicon-32.png",
       "favicon-16": "n26-live/favicon-16.png",
@@ -1532,7 +1561,6 @@
      "id": "agent",
      "name": "Agent Eagle",
      "files": {
-      "icon-512": "n26-agent/icon-512.png",
       "icon-192": "n26-agent/icon-192.png",
       "favicon-32": "n26-agent/favicon-32.png",
       "favicon-16": "n26-agent/favicon-16.png",
@@ -1543,7 +1571,6 @@
      "id": "kit",
      "name": "Resource kit",
      "files": {
-      "icon-512": "n26-kit/icon-512.png",
       "icon-192": "n26-kit/icon-192.png",
       "favicon-32": "n26-kit/favicon-32.png",
       "favicon-16": "n26-kit/favicon-16.png",
@@ -1555,7 +1582,7 @@
   {
    "id": "n27",
    "num": 27,
-   "group": "museum",
+   "group": "removed2",
    "name": "Op-art",
    "note": "Bridget Riley stripes widening toward the base make the pyramids breathe; the eye is a Vasarely sphere of drifting rings.",
    "ref": {
@@ -1568,7 +1595,6 @@
      "id": "eye",
      "name": "Eagle Eye",
      "files": {
-      "icon-512": "n27-eye/icon-512.png",
       "icon-192": "n27-eye/icon-192.png",
       "favicon-32": "n27-eye/favicon-32.png",
       "favicon-16": "n27-eye/favicon-16.png",
@@ -1579,7 +1605,6 @@
      "id": "live",
      "name": "Eagle Live",
      "files": {
-      "icon-512": "n27-live/icon-512.png",
       "icon-192": "n27-live/icon-192.png",
       "favicon-32": "n27-live/favicon-32.png",
       "favicon-16": "n27-live/favicon-16.png",
@@ -1590,7 +1615,6 @@
      "id": "agent",
      "name": "Agent Eagle",
      "files": {
-      "icon-512": "n27-agent/icon-512.png",
       "icon-192": "n27-agent/icon-192.png",
       "favicon-32": "n27-agent/favicon-32.png",
       "favicon-16": "n27-agent/favicon-16.png",
@@ -1601,7 +1625,6 @@
      "id": "kit",
      "name": "Resource kit",
      "files": {
-      "icon-512": "n27-kit/icon-512.png",
       "icon-192": "n27-kit/icon-192.png",
       "favicon-32": "n27-kit/favicon-32.png",
       "favicon-16": "n27-kit/favicon-16.png",
@@ -1613,7 +1636,7 @@
   {
    "id": "n28",
    "num": 28,
-   "group": "museum",
+   "group": "kept",
    "name": "Faceted glass",
    "note": "Each pyramid cut into six glass facets, each its own tone; the eye is a faceted gem.",
    "ref": {
@@ -1671,7 +1694,7 @@
   {
    "id": "n29",
    "num": 29,
-   "group": "museum",
+   "group": "removed2",
    "name": "Homage to the square",
    "note": "The twin set in front of three nested squares in deepening blues, Albers-style.",
    "ref": {
@@ -1684,7 +1707,6 @@
      "id": "eye",
      "name": "Eagle Eye",
      "files": {
-      "icon-512": "n29-eye/icon-512.png",
       "icon-192": "n29-eye/icon-192.png",
       "favicon-32": "n29-eye/favicon-32.png",
       "favicon-16": "n29-eye/favicon-16.png",
@@ -1695,7 +1717,6 @@
      "id": "live",
      "name": "Eagle Live",
      "files": {
-      "icon-512": "n29-live/icon-512.png",
       "icon-192": "n29-live/icon-192.png",
       "favicon-32": "n29-live/favicon-32.png",
       "favicon-16": "n29-live/favicon-16.png",
@@ -1706,7 +1727,6 @@
      "id": "agent",
      "name": "Agent Eagle",
      "files": {
-      "icon-512": "n29-agent/icon-512.png",
       "icon-192": "n29-agent/icon-192.png",
       "favicon-32": "n29-agent/favicon-32.png",
       "favicon-16": "n29-agent/favicon-16.png",
@@ -1717,7 +1737,6 @@
      "id": "kit",
      "name": "Resource kit",
      "files": {
-      "icon-512": "n29-kit/icon-512.png",
       "icon-192": "n29-kit/icon-192.png",
       "favicon-32": "n29-kit/favicon-32.png",
       "favicon-16": "n29-kit/favicon-16.png",
@@ -1729,7 +1748,7 @@
   {
    "id": "n30",
    "num": 30,
-   "group": "museum",
+   "group": "kept",
    "name": "Layered paper",
    "note": "Cut-paper dunes and pyramids, each layer casting a crisp paper shadow; the eye in stacked paper discs.",
    "ref": {
@@ -1787,7 +1806,7 @@
   {
    "id": "n31",
    "num": 31,
-   "group": "shade",
+   "group": "removed2",
    "name": "Classic twin, sky blue",
    "note": "#1 Classic twin with the eye in the sky blue.",
    "shade": "sky",
@@ -1844,7 +1863,7 @@
   {
    "id": "n32",
    "num": 32,
-   "group": "shade",
+   "group": "removed2",
    "name": "Classic twin, ocean blue",
    "note": "#1 Classic twin with the eye in the ocean blue.",
    "shade": "ocean",
@@ -1901,7 +1920,7 @@
   {
    "id": "n33",
    "num": 33,
-   "group": "shade",
+   "group": "removed2",
    "name": "Classic twin, two-tone blue",
    "note": "#1 Classic twin with the eye in the two-tone blue (two tones within the official family).",
    "shade": "two-tone",
@@ -1958,7 +1977,7 @@
   {
    "id": "n34",
    "num": 34,
-   "group": "shade",
+   "group": "removed2",
    "name": "Crafted depth, sky blue",
    "note": "#10 Crafted depth with the eye in the sky blue.",
    "shade": "sky",
@@ -2015,7 +2034,7 @@
   {
    "id": "n35",
    "num": 35,
-   "group": "shade",
+   "group": "kept",
    "name": "Crafted depth, ocean blue",
    "note": "#10 Crafted depth with the eye in the ocean blue.",
    "shade": "ocean",
@@ -2072,7 +2091,7 @@
   {
    "id": "n36",
    "num": 36,
-   "group": "shade",
+   "group": "kept",
    "name": "Crafted depth, two-tone blue",
    "note": "#10 Crafted depth with the eye in the two-tone blue (two tones within the official family).",
    "shade": "two-tone",
@@ -2129,7 +2148,7 @@
   {
    "id": "n37",
    "num": 37,
-   "group": "shade",
+   "group": "removed2",
    "name": "Horizon, sky blue",
    "note": "#12 Horizon with the eye in the sky blue.",
    "shade": "sky",
@@ -2186,7 +2205,7 @@
   {
    "id": "n38",
    "num": 38,
-   "group": "shade",
+   "group": "removed2",
    "name": "Horizon, ocean blue",
    "note": "#12 Horizon with the eye in the ocean blue.",
    "shade": "ocean",
@@ -2243,7 +2262,7 @@
   {
    "id": "n39",
    "num": 39,
-   "group": "shade",
+   "group": "kept",
    "name": "Horizon, two-tone blue",
    "note": "#12 Horizon with the eye in the two-tone blue (two tones within the official family).",
    "shade": "two-tone",
@@ -2259,6 +2278,7 @@
      "id": "eye",
      "name": "Eagle Eye",
      "files": {
+      "icon-512": "n39-eye/icon-512.png",
       "icon-192": "n39-eye/icon-192.png",
       "favicon-32": "n39-eye/favicon-32.png",
       "favicon-16": "n39-eye/favicon-16.png",
@@ -2269,6 +2289,7 @@
      "id": "live",
      "name": "Eagle Live",
      "files": {
+      "icon-512": "n39-live/icon-512.png",
       "icon-192": "n39-live/icon-192.png",
       "favicon-32": "n39-live/favicon-32.png",
       "favicon-16": "n39-live/favicon-16.png",
@@ -2279,6 +2300,7 @@
      "id": "agent",
      "name": "Agent Eagle",
      "files": {
+      "icon-512": "n39-agent/icon-512.png",
       "icon-192": "n39-agent/icon-192.png",
       "favicon-32": "n39-agent/favicon-32.png",
       "favicon-16": "n39-agent/favicon-16.png",
@@ -2289,6 +2311,7 @@
      "id": "kit",
      "name": "Resource kit",
      "files": {
+      "icon-512": "n39-kit/icon-512.png",
       "icon-192": "n39-kit/icon-192.png",
       "favicon-32": "n39-kit/favicon-32.png",
       "favicon-16": "n39-kit/favicon-16.png",
@@ -2296,6 +2319,1672 @@
      }
     }
    ]
+  },
+  {
+   "id": "n40",
+   "num": 40,
+   "group": "lead",
+   "eye": "E1a focused",
+   "name": "#39 pop: deeper two-tone",
+   "note": "The two blues pushed apart (cyan 12 over cyan 7) and a crisp lit edge on each pyramid.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n40-eye/icon-512.png",
+      "icon-192": "n40-eye/icon-192.png",
+      "favicon-32": "n40-eye/favicon-32.png",
+      "favicon-16": "n40-eye/favicon-16.png",
+      "icon": "n40-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n40-live/icon-512.png",
+      "icon-192": "n40-live/icon-192.png",
+      "favicon-32": "n40-live/favicon-32.png",
+      "favicon-16": "n40-live/favicon-16.png",
+      "icon": "n40-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n40-agent/icon-512.png",
+      "icon-192": "n40-agent/icon-192.png",
+      "favicon-32": "n40-agent/favicon-32.png",
+      "favicon-16": "n40-agent/favicon-16.png",
+      "icon": "n40-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n40-kit/icon-512.png",
+      "icon-192": "n40-kit/icon-192.png",
+      "favicon-32": "n40-kit/favicon-32.png",
+      "favicon-16": "n40-kit/favicon-16.png",
+      "icon": "n40-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n41",
+   "num": 41,
+   "group": "lead",
+   "eye": "E2a fierce",
+   "name": "#39 pop: fierce",
+   "note": "Deeper two-tone with a fierce falcon brow and edge light.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n41-eye/icon-512.png",
+      "icon-192": "n41-eye/icon-192.png",
+      "favicon-32": "n41-eye/favicon-32.png",
+      "favicon-16": "n41-eye/favicon-16.png",
+      "icon": "n41-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n41-live/icon-512.png",
+      "icon-192": "n41-live/icon-192.png",
+      "favicon-32": "n41-live/favicon-32.png",
+      "favicon-16": "n41-live/favicon-16.png",
+      "icon": "n41-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n41-agent/icon-512.png",
+      "icon-192": "n41-agent/icon-192.png",
+      "favicon-32": "n41-agent/favicon-32.png",
+      "favicon-16": "n41-agent/favicon-16.png",
+      "icon": "n41-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n41-kit/icon-512.png",
+      "icon-192": "n41-kit/icon-192.png",
+      "favicon-32": "n41-kit/favicon-32.png",
+      "favicon-16": "n41-kit/favicon-16.png",
+      "icon": "n41-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n42",
+   "num": 42,
+   "group": "lead",
+   "eye": "E3a calm",
+   "name": "#39 pop: calm, side-lit",
+   "note": "The two tones run left to right, like light from the side; a calm half-lidded eye.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n42-eye/icon-512.png",
+      "icon-192": "n42-eye/icon-192.png",
+      "favicon-32": "n42-eye/favicon-32.png",
+      "favicon-16": "n42-eye/favicon-16.png",
+      "icon": "n42-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n42-live/icon-512.png",
+      "icon-192": "n42-live/icon-192.png",
+      "favicon-32": "n42-live/favicon-32.png",
+      "favicon-16": "n42-live/favicon-16.png",
+      "icon": "n42-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n42-agent/icon-512.png",
+      "icon-192": "n42-agent/icon-192.png",
+      "favicon-32": "n42-agent/favicon-32.png",
+      "favicon-16": "n42-agent/favicon-16.png",
+      "icon": "n42-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n42-kit/icon-512.png",
+      "icon-192": "n42-kit/icon-192.png",
+      "favicon-32": "n42-kit/favicon-32.png",
+      "favicon-16": "n42-kit/favicon-16.png",
+      "icon": "n42-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n43",
+   "num": 43,
+   "group": "lead",
+   "eye": "E4a wise",
+   "name": "#39 pop: wise",
+   "note": "Two-tone with iris rings and a level brow: the old, wise eagle.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n43-eye/icon-512.png",
+      "icon-192": "n43-eye/icon-192.png",
+      "favicon-32": "n43-eye/favicon-32.png",
+      "favicon-16": "n43-eye/favicon-16.png",
+      "icon": "n43-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n43-live/icon-512.png",
+      "icon-192": "n43-live/icon-192.png",
+      "favicon-32": "n43-live/favicon-32.png",
+      "favicon-16": "n43-live/favicon-16.png",
+      "icon": "n43-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n43-agent/icon-512.png",
+      "icon-192": "n43-agent/icon-192.png",
+      "favicon-32": "n43-agent/favicon-32.png",
+      "favicon-16": "n43-agent/favicon-16.png",
+      "icon": "n43-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n43-kit/icon-512.png",
+      "icon-192": "n43-kit/icon-192.png",
+      "favicon-32": "n43-kit/favicon-32.png",
+      "favicon-16": "n43-kit/favicon-16.png",
+      "icon": "n43-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n44",
+   "num": 44,
+   "group": "lead",
+   "eye": "E5a alert",
+   "name": "#39 pop: alert",
+   "note": "Two-tone, wide alert eye, edge light on the stone.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n44-eye/icon-512.png",
+      "icon-192": "n44-eye/icon-192.png",
+      "favicon-32": "n44-eye/favicon-32.png",
+      "favicon-16": "n44-eye/favicon-16.png",
+      "icon": "n44-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n44-live/icon-512.png",
+      "icon-192": "n44-live/icon-192.png",
+      "favicon-32": "n44-live/favicon-32.png",
+      "favicon-16": "n44-live/favicon-16.png",
+      "icon": "n44-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n44-agent/icon-512.png",
+      "icon-192": "n44-agent/icon-192.png",
+      "favicon-32": "n44-agent/favicon-32.png",
+      "favicon-16": "n44-agent/favicon-16.png",
+      "icon": "n44-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n44-kit/icon-512.png",
+      "icon-192": "n44-kit/icon-192.png",
+      "favicon-32": "n44-kit/favicon-32.png",
+      "favicon-16": "n44-kit/favicon-16.png",
+      "icon": "n44-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n45",
+   "num": 45,
+   "group": "lead",
+   "eye": "E14a determined",
+   "name": "#39 paper",
+   "note": "#39 rebuilt as cut paper: stacked horizon bands and pyramids, each layer casting a crisp paper shadow.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Elsa Mora (paper cut art)",
+    "link": "https://elsamora.net/",
+    "copy": "paper shapes stacked so each layer casts a crisp shadow on the next"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n45-eye/icon-512.png",
+      "icon-192": "n45-eye/icon-192.png",
+      "favicon-32": "n45-eye/favicon-32.png",
+      "favicon-16": "n45-eye/favicon-16.png",
+      "icon": "n45-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n45-live/icon-512.png",
+      "icon-192": "n45-live/icon-192.png",
+      "favicon-32": "n45-live/favicon-32.png",
+      "favicon-16": "n45-live/favicon-16.png",
+      "icon": "n45-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n45-agent/icon-512.png",
+      "icon-192": "n45-agent/icon-192.png",
+      "favicon-32": "n45-agent/favicon-32.png",
+      "favicon-16": "n45-agent/favicon-16.png",
+      "icon": "n45-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n45-kit/icon-512.png",
+      "icon-192": "n45-kit/icon-192.png",
+      "favicon-32": "n45-kit/favicon-32.png",
+      "favicon-16": "n45-kit/favicon-16.png",
+      "icon": "n45-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n46",
+   "num": 46,
+   "group": "lead",
+   "eye": "E8a hunter",
+   "name": "#39 engraved",
+   "note": "#39 with fine engraved lines on the shadow faces and a triple horizon, like a banknote vignette.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Guilloché (banknote engraving)",
+    "link": "https://en.wikipedia.org/wiki/Guilloch%C3%A9",
+    "copy": "rosettes and fine parallel engraved lines that no casual hand can copy"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n46-eye/icon-512.png",
+      "icon-192": "n46-eye/icon-192.png",
+      "favicon-32": "n46-eye/favicon-32.png",
+      "favicon-16": "n46-eye/favicon-16.png",
+      "icon": "n46-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n46-live/icon-512.png",
+      "icon-192": "n46-live/icon-192.png",
+      "favicon-32": "n46-live/favicon-32.png",
+      "favicon-16": "n46-live/favicon-16.png",
+      "icon": "n46-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n46-agent/icon-512.png",
+      "icon-192": "n46-agent/icon-192.png",
+      "favicon-32": "n46-agent/favicon-32.png",
+      "favicon-16": "n46-agent/favicon-16.png",
+      "icon": "n46-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n46-kit/icon-512.png",
+      "icon-192": "n46-kit/icon-192.png",
+      "favicon-32": "n46-kit/favicon-32.png",
+      "favicon-16": "n46-kit/favicon-16.png",
+      "icon": "n46-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n47",
+   "num": 47,
+   "group": "lead",
+   "eye": "E13a proud",
+   "name": "#39 night depth",
+   "note": "#39 on the crafted-depth night tile, two-tone eye, edge light.",
+   "shade": "two-tone",
+   "shade_of": 12,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Charley Harper (bird art)",
+    "link": "https://en.wikipedia.org/wiki/Charley_Harper",
+    "copy": "birds reduced to geometry where the eye alone carries the emotion"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n47-eye/icon-512.png",
+      "icon-192": "n47-eye/icon-192.png",
+      "favicon-32": "n47-eye/favicon-32.png",
+      "favicon-16": "n47-eye/favicon-16.png",
+      "icon": "n47-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n47-live/icon-512.png",
+      "icon-192": "n47-live/icon-192.png",
+      "favicon-32": "n47-live/favicon-32.png",
+      "favicon-16": "n47-live/favicon-16.png",
+      "icon": "n47-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n47-agent/icon-512.png",
+      "icon-192": "n47-agent/icon-192.png",
+      "favicon-32": "n47-agent/favicon-32.png",
+      "favicon-16": "n47-agent/favicon-16.png",
+      "icon": "n47-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n47-kit/icon-512.png",
+      "icon-192": "n47-kit/icon-192.png",
+      "favicon-32": "n47-kit/favicon-32.png",
+      "favicon-16": "n47-kit/favicon-16.png",
+      "icon": "n47-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n48",
+   "num": 48,
+   "group": "paper",
+   "eye": "E1b focused",
+   "name": "Paper: night layers",
+   "note": "Iteration of #30. Five stacked dune layers and two-layer pyramids, each layer a darker step with a crisp offset shadow.",
+   "ref": {
+    "name": "Rogan Brown (layered paper sculpture)",
+    "link": "https://www.roganbrown.com/",
+    "copy": "many stacked cut layers, each a step deeper, edges razor crisp"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n48-eye/icon-512.png",
+      "icon-192": "n48-eye/icon-192.png",
+      "favicon-32": "n48-eye/favicon-32.png",
+      "favicon-16": "n48-eye/favicon-16.png",
+      "icon": "n48-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n48-live/icon-512.png",
+      "icon-192": "n48-live/icon-192.png",
+      "favicon-32": "n48-live/favicon-32.png",
+      "favicon-16": "n48-live/favicon-16.png",
+      "icon": "n48-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n48-agent/icon-512.png",
+      "icon-192": "n48-agent/icon-192.png",
+      "favicon-32": "n48-agent/favicon-32.png",
+      "favicon-16": "n48-agent/favicon-16.png",
+      "icon": "n48-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n48-kit/icon-512.png",
+      "icon-192": "n48-kit/icon-192.png",
+      "favicon-32": "n48-kit/favicon-32.png",
+      "favicon-16": "n48-kit/favicon-16.png",
+      "icon": "n48-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n49",
+   "num": 49,
+   "group": "paper",
+   "eye": "E2b fierce",
+   "name": "Paper: dawn",
+   "note": "Iteration of #30. Lighter dawn paper with the eye in five stacked rings.",
+   "ref": {
+    "name": "Owen Gildersleeve (paper craft illustration)",
+    "link": "https://owengildersleeve.com/",
+    "copy": "bold layered paper scenes with a single directional light"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n49-eye/icon-512.png",
+      "icon-192": "n49-eye/icon-192.png",
+      "favicon-32": "n49-eye/favicon-32.png",
+      "favicon-16": "n49-eye/favicon-16.png",
+      "icon": "n49-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n49-live/icon-512.png",
+      "icon-192": "n49-live/icon-192.png",
+      "favicon-32": "n49-live/favicon-32.png",
+      "favicon-16": "n49-live/favicon-16.png",
+      "icon": "n49-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n49-agent/icon-512.png",
+      "icon-192": "n49-agent/icon-192.png",
+      "favicon-32": "n49-agent/favicon-32.png",
+      "favicon-16": "n49-agent/favicon-16.png",
+      "icon": "n49-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n49-kit/icon-512.png",
+      "icon-192": "n49-kit/icon-192.png",
+      "favicon-32": "n49-kit/favicon-32.png",
+      "favicon-16": "n49-kit/favicon-16.png",
+      "icon": "n49-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n50",
+   "num": 50,
+   "group": "paper",
+   "eye": "E3b calm",
+   "name": "Paper: two-tone sun",
+   "note": "Iteration of #30. Layered paper with the #39 two-tone eye on a paper disc stack.",
+   "ref": {
+    "name": "Elsa Mora (paper cut art)",
+    "link": "https://elsamora.net/",
+    "copy": "paper shapes stacked so each layer casts a crisp shadow on the next"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n50-eye/icon-512.png",
+      "icon-192": "n50-eye/icon-192.png",
+      "favicon-32": "n50-eye/favicon-32.png",
+      "favicon-16": "n50-eye/favicon-16.png",
+      "icon": "n50-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n50-live/icon-512.png",
+      "icon-192": "n50-live/icon-192.png",
+      "favicon-32": "n50-live/favicon-32.png",
+      "favicon-16": "n50-live/favicon-16.png",
+      "icon": "n50-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n50-agent/icon-512.png",
+      "icon-192": "n50-agent/icon-192.png",
+      "favicon-32": "n50-agent/favicon-32.png",
+      "favicon-16": "n50-agent/favicon-16.png",
+      "icon": "n50-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n50-kit/icon-512.png",
+      "icon-192": "n50-kit/icon-192.png",
+      "favicon-32": "n50-kit/favicon-32.png",
+      "favicon-16": "n50-kit/favicon-16.png",
+      "icon": "n50-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n51",
+   "num": 51,
+   "group": "paper",
+   "eye": "E4b wise",
+   "name": "Paper: deep dunes",
+   "note": "Deep dunes, small eye, the pyramids standing on three paper layers.",
+   "ref": {
+    "name": "Rogan Brown (layered paper sculpture)",
+    "link": "https://www.roganbrown.com/",
+    "copy": "many stacked cut layers, each a step deeper, edges razor crisp"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n51-eye/icon-512.png",
+      "icon-192": "n51-eye/icon-192.png",
+      "favicon-32": "n51-eye/favicon-32.png",
+      "favicon-16": "n51-eye/favicon-16.png",
+      "icon": "n51-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n51-live/icon-512.png",
+      "icon-192": "n51-live/icon-192.png",
+      "favicon-32": "n51-live/favicon-32.png",
+      "favicon-16": "n51-live/favicon-16.png",
+      "icon": "n51-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n51-agent/icon-512.png",
+      "icon-192": "n51-agent/icon-192.png",
+      "favicon-32": "n51-agent/favicon-32.png",
+      "favicon-16": "n51-agent/favicon-16.png",
+      "icon": "n51-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n51-kit/icon-512.png",
+      "icon-192": "n51-kit/icon-192.png",
+      "favicon-32": "n51-kit/favicon-32.png",
+      "favicon-16": "n51-kit/favicon-16.png",
+      "icon": "n51-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n52",
+   "num": 52,
+   "group": "paper",
+   "eye": "E5b alert",
+   "name": "Paper: slate",
+   "note": "Slate paper layers with one blue eye: the quietest paper version.",
+   "ref": {
+    "name": "Elsa Mora (paper cut art)",
+    "link": "https://elsamora.net/",
+    "copy": "paper shapes stacked so each layer casts a crisp shadow on the next"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n52-eye/icon-512.png",
+      "icon-192": "n52-eye/icon-192.png",
+      "favicon-32": "n52-eye/favicon-32.png",
+      "favicon-16": "n52-eye/favicon-16.png",
+      "icon": "n52-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n52-live/icon-512.png",
+      "icon-192": "n52-live/icon-192.png",
+      "favicon-32": "n52-live/favicon-32.png",
+      "favicon-16": "n52-live/favicon-16.png",
+      "icon": "n52-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n52-agent/icon-512.png",
+      "icon-192": "n52-agent/icon-192.png",
+      "favicon-32": "n52-agent/favicon-32.png",
+      "favicon-16": "n52-agent/favicon-16.png",
+      "icon": "n52-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n52-kit/icon-512.png",
+      "icon-192": "n52-kit/icon-192.png",
+      "favicon-32": "n52-kit/favicon-32.png",
+      "favicon-16": "n52-kit/favicon-16.png",
+      "icon": "n52-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n53",
+   "num": 53,
+   "group": "paper",
+   "eye": "E6a falcon",
+   "name": "Paper: matted",
+   "note": "The paper scene in a three-layer paper mat, like a framed print.",
+   "ref": {
+    "name": "Owen Gildersleeve (paper craft illustration)",
+    "link": "https://owengildersleeve.com/",
+    "copy": "bold layered paper scenes with a single directional light"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n53-eye/icon-512.png",
+      "icon-192": "n53-eye/icon-192.png",
+      "favicon-32": "n53-eye/favicon-32.png",
+      "favicon-16": "n53-eye/favicon-16.png",
+      "icon": "n53-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n53-live/icon-512.png",
+      "icon-192": "n53-live/icon-192.png",
+      "favicon-32": "n53-live/favicon-32.png",
+      "favicon-16": "n53-live/favicon-16.png",
+      "icon": "n53-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n53-agent/icon-512.png",
+      "icon-192": "n53-agent/icon-192.png",
+      "favicon-32": "n53-agent/favicon-32.png",
+      "favicon-16": "n53-agent/favicon-16.png",
+      "icon": "n53-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n53-kit/icon-512.png",
+      "icon-192": "n53-kit/icon-192.png",
+      "favicon-32": "n53-kit/favicon-32.png",
+      "favicon-16": "n53-kit/favicon-16.png",
+      "icon": "n53-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n54",
+   "num": 54,
+   "group": "depth",
+   "eye": "E6b falcon",
+   "name": "#35 iteration: Ocean depth, ridge light",
+   "note": "Iteration of #35 with the falcon eye.",
+   "shade": "ocean",
+   "shade_of": 10,
+   "contrast": 4.12,
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n54-eye/icon-192.png",
+      "favicon-32": "n54-eye/favicon-32.png",
+      "favicon-16": "n54-eye/favicon-16.png",
+      "icon": "n54-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n54-live/icon-192.png",
+      "favicon-32": "n54-live/favicon-32.png",
+      "favicon-16": "n54-live/favicon-16.png",
+      "icon": "n54-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n54-agent/icon-192.png",
+      "favicon-32": "n54-agent/favicon-32.png",
+      "favicon-16": "n54-agent/favicon-16.png",
+      "icon": "n54-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n54-kit/icon-192.png",
+      "favicon-32": "n54-kit/favicon-32.png",
+      "favicon-16": "n54-kit/favicon-16.png",
+      "icon": "n54-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n55",
+   "num": 55,
+   "group": "depth",
+   "eye": "E7a hooded",
+   "name": "#35 iteration: Ocean depth, ground",
+   "note": "Iteration of #35 with the hooded eye.",
+   "shade": "ocean",
+   "shade_of": 10,
+   "contrast": 4.12,
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n55-eye/icon-192.png",
+      "favicon-32": "n55-eye/favicon-32.png",
+      "favicon-16": "n55-eye/favicon-16.png",
+      "icon": "n55-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n55-live/icon-192.png",
+      "favicon-32": "n55-live/favicon-32.png",
+      "favicon-16": "n55-live/favicon-16.png",
+      "icon": "n55-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n55-agent/icon-192.png",
+      "favicon-32": "n55-agent/favicon-32.png",
+      "favicon-16": "n55-agent/favicon-16.png",
+      "icon": "n55-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n55-kit/icon-192.png",
+      "favicon-32": "n55-kit/favicon-32.png",
+      "favicon-16": "n55-kit/favicon-16.png",
+      "icon": "n55-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n56",
+   "num": 56,
+   "group": "depth",
+   "eye": "E7b hooded",
+   "name": "#36 iteration: Two-tone depth, sphere",
+   "note": "Iteration of #36 with the hooded eye.",
+   "shade": "two-tone",
+   "shade_of": 10,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n56-eye/icon-192.png",
+      "favicon-32": "n56-eye/favicon-32.png",
+      "favicon-16": "n56-eye/favicon-16.png",
+      "icon": "n56-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n56-live/icon-192.png",
+      "favicon-32": "n56-live/favicon-32.png",
+      "favicon-16": "n56-live/favicon-16.png",
+      "icon": "n56-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n56-agent/icon-192.png",
+      "favicon-32": "n56-agent/favicon-32.png",
+      "favicon-16": "n56-agent/favicon-16.png",
+      "icon": "n56-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n56-kit/icon-192.png",
+      "favicon-32": "n56-kit/favicon-32.png",
+      "favicon-16": "n56-kit/favicon-16.png",
+      "icon": "n56-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n57",
+   "num": 57,
+   "group": "depth",
+   "eye": "E8b hunter",
+   "name": "#36 iteration: Two-tone depth, ridge",
+   "note": "Iteration of #36 with the hunter eye.",
+   "shade": "two-tone",
+   "shade_of": 10,
+   "contrast": 6.28,
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n57-eye/icon-192.png",
+      "favicon-32": "n57-eye/favicon-32.png",
+      "favicon-16": "n57-eye/favicon-16.png",
+      "icon": "n57-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n57-live/icon-192.png",
+      "favicon-32": "n57-live/favicon-32.png",
+      "favicon-16": "n57-live/favicon-16.png",
+      "icon": "n57-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n57-agent/icon-192.png",
+      "favicon-32": "n57-agent/favicon-32.png",
+      "favicon-16": "n57-agent/favicon-16.png",
+      "icon": "n57-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n57-kit/icon-192.png",
+      "favicon-32": "n57-kit/favicon-32.png",
+      "favicon-16": "n57-kit/favicon-16.png",
+      "icon": "n57-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n58",
+   "num": 58,
+   "group": "depth",
+   "eye": "E9a side glance",
+   "name": "#20 iteration: sphere, key light left",
+   "note": "Iteration of #20; side glance eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n58-eye/icon-192.png",
+      "favicon-32": "n58-eye/favicon-32.png",
+      "favicon-16": "n58-eye/favicon-16.png",
+      "icon": "n58-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n58-live/icon-192.png",
+      "favicon-32": "n58-live/favicon-32.png",
+      "favicon-16": "n58-live/favicon-16.png",
+      "icon": "n58-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n58-agent/icon-192.png",
+      "favicon-32": "n58-agent/favicon-32.png",
+      "favicon-16": "n58-agent/favicon-16.png",
+      "icon": "n58-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n58-kit/icon-192.png",
+      "favicon-32": "n58-kit/favicon-32.png",
+      "favicon-16": "n58-kit/favicon-16.png",
+      "icon": "n58-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n59",
+   "num": 59,
+   "group": "depth",
+   "eye": "E9b side glance",
+   "name": "#20 iteration: deep sphere",
+   "note": "Iteration of #20; side glance eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n59-eye/icon-192.png",
+      "favicon-32": "n59-eye/favicon-32.png",
+      "favicon-16": "n59-eye/favicon-16.png",
+      "icon": "n59-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n59-live/icon-192.png",
+      "favicon-32": "n59-live/favicon-32.png",
+      "favicon-16": "n59-live/favicon-16.png",
+      "icon": "n59-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n59-agent/icon-192.png",
+      "favicon-32": "n59-agent/favicon-32.png",
+      "favicon-16": "n59-agent/favicon-16.png",
+      "icon": "n59-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n59-kit/icon-192.png",
+      "favicon-32": "n59-kit/favicon-32.png",
+      "favicon-16": "n59-kit/favicon-16.png",
+      "icon": "n59-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n60",
+   "num": 60,
+   "group": "depth",
+   "eye": "E10a hypnotic",
+   "name": "#21 iteration: long ground",
+   "note": "Iteration of #21; hypnotic eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n60-eye/icon-192.png",
+      "favicon-32": "n60-eye/favicon-32.png",
+      "favicon-16": "n60-eye/favicon-16.png",
+      "icon": "n60-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n60-live/icon-192.png",
+      "favicon-32": "n60-live/favicon-32.png",
+      "favicon-16": "n60-live/favicon-16.png",
+      "icon": "n60-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n60-agent/icon-192.png",
+      "favicon-32": "n60-agent/favicon-32.png",
+      "favicon-16": "n60-agent/favicon-16.png",
+      "icon": "n60-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n60-kit/icon-192.png",
+      "favicon-32": "n60-kit/favicon-32.png",
+      "favicon-16": "n60-kit/favicon-16.png",
+      "icon": "n60-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n61",
+   "num": 61,
+   "group": "depth",
+   "eye": "E10b hypnotic",
+   "name": "#21 iteration: ground and horizon",
+   "note": "Iteration of #21; hypnotic eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n61-eye/icon-192.png",
+      "favicon-32": "n61-eye/favicon-32.png",
+      "favicon-16": "n61-eye/favicon-16.png",
+      "icon": "n61-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n61-live/icon-192.png",
+      "favicon-32": "n61-live/favicon-32.png",
+      "favicon-16": "n61-live/favicon-16.png",
+      "icon": "n61-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n61-agent/icon-192.png",
+      "favicon-32": "n61-agent/favicon-32.png",
+      "favicon-16": "n61-agent/favicon-16.png",
+      "icon": "n61-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n61-kit/icon-192.png",
+      "favicon-32": "n61-kit/favicon-32.png",
+      "favicon-16": "n61-kit/favicon-16.png",
+      "icon": "n61-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n62",
+   "num": 62,
+   "group": "depth",
+   "eye": "E11a sage",
+   "name": "#20 iteration: sphere eye on a ground plane",
+   "note": "Iteration of #20 with a shaded sphere eye resting over a ground plane and a stepped contact shadow; sage eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n62-eye/icon-192.png",
+      "favicon-32": "n62-eye/favicon-32.png",
+      "favicon-16": "n62-eye/favicon-16.png",
+      "icon": "n62-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n62-live/icon-192.png",
+      "favicon-32": "n62-live/favicon-32.png",
+      "favicon-16": "n62-live/favicon-16.png",
+      "icon": "n62-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n62-agent/icon-192.png",
+      "favicon-32": "n62-agent/favicon-32.png",
+      "favicon-16": "n62-agent/favicon-16.png",
+      "icon": "n62-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n62-kit/icon-192.png",
+      "favicon-32": "n62-kit/favicon-32.png",
+      "favicon-16": "n62-kit/favicon-16.png",
+      "icon": "n62-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n63",
+   "num": 63,
+   "group": "depth",
+   "eye": "E11b sage",
+   "name": "#20 iteration: sphere on ground, stepped",
+   "note": "Iteration of #20 with a shaded sphere eye resting over a ground plane and a stepped contact shadow; sage eye.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "n63-eye/icon-192.png",
+      "favicon-32": "n63-eye/favicon-32.png",
+      "favicon-16": "n63-eye/favicon-16.png",
+      "icon": "n63-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "n63-live/icon-192.png",
+      "favicon-32": "n63-live/favicon-32.png",
+      "favicon-16": "n63-live/favicon-16.png",
+      "icon": "n63-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "n63-agent/icon-192.png",
+      "favicon-32": "n63-agent/favicon-32.png",
+      "favicon-16": "n63-agent/favicon-16.png",
+      "icon": "n63-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "n63-kit/icon-192.png",
+      "favicon-32": "n63-kit/favicon-32.png",
+      "favicon-16": "n63-kit/favicon-16.png",
+      "icon": "n63-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n64",
+   "num": 64,
+   "group": "facet",
+   "eye": "E12a gentle",
+   "name": "#28 iteration: fine facets",
+   "note": "Iteration of #28 Faceted glass (fine facets); gentle eye.",
+   "ref": {
+    "name": "M. C. Escher (polyhedra and crystal prints)",
+    "link": "https://mcescher.com/",
+    "copy": "precise faceted solids where every plane has its own tone"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n64-eye/icon-512.png",
+      "icon-192": "n64-eye/icon-192.png",
+      "favicon-32": "n64-eye/favicon-32.png",
+      "favicon-16": "n64-eye/favicon-16.png",
+      "icon": "n64-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n64-live/icon-512.png",
+      "icon-192": "n64-live/icon-192.png",
+      "favicon-32": "n64-live/favicon-32.png",
+      "favicon-16": "n64-live/favicon-16.png",
+      "icon": "n64-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n64-agent/icon-512.png",
+      "icon-192": "n64-agent/icon-192.png",
+      "favicon-32": "n64-agent/favicon-32.png",
+      "favicon-16": "n64-agent/favicon-16.png",
+      "icon": "n64-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n64-kit/icon-512.png",
+      "icon-192": "n64-kit/icon-192.png",
+      "favicon-32": "n64-kit/favicon-32.png",
+      "favicon-16": "n64-kit/favicon-16.png",
+      "icon": "n64-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n65",
+   "num": 65,
+   "group": "facet",
+   "eye": "E12b gentle",
+   "name": "#28 iteration: dawn glass",
+   "note": "Iteration of #28 Faceted glass (dawn glass); gentle eye.",
+   "ref": {
+    "name": "M. C. Escher (polyhedra and crystal prints)",
+    "link": "https://mcescher.com/",
+    "copy": "precise faceted solids where every plane has its own tone"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n65-eye/icon-512.png",
+      "icon-192": "n65-eye/icon-192.png",
+      "favicon-32": "n65-eye/favicon-32.png",
+      "favicon-16": "n65-eye/favicon-16.png",
+      "icon": "n65-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n65-live/icon-512.png",
+      "icon-192": "n65-live/icon-192.png",
+      "favicon-32": "n65-live/favicon-32.png",
+      "favicon-16": "n65-live/favicon-16.png",
+      "icon": "n65-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n65-agent/icon-512.png",
+      "icon-192": "n65-agent/icon-192.png",
+      "favicon-32": "n65-agent/favicon-32.png",
+      "favicon-16": "n65-agent/favicon-16.png",
+      "icon": "n65-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n65-kit/icon-512.png",
+      "icon-192": "n65-kit/icon-192.png",
+      "favicon-32": "n65-kit/favicon-32.png",
+      "favicon-16": "n65-kit/favicon-16.png",
+      "icon": "n65-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n66",
+   "num": 66,
+   "group": "facet",
+   "eye": "E13b proud",
+   "name": "#28 iteration: slate glass",
+   "note": "Iteration of #28 Faceted glass (slate glass); proud eye.",
+   "ref": {
+    "name": "M. C. Escher (polyhedra and crystal prints)",
+    "link": "https://mcescher.com/",
+    "copy": "precise faceted solids where every plane has its own tone"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-512": "n66-eye/icon-512.png",
+      "icon-192": "n66-eye/icon-192.png",
+      "favicon-32": "n66-eye/favicon-32.png",
+      "favicon-16": "n66-eye/favicon-16.png",
+      "icon": "n66-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-512": "n66-live/icon-512.png",
+      "icon-192": "n66-live/icon-192.png",
+      "favicon-32": "n66-live/favicon-32.png",
+      "favicon-16": "n66-live/favicon-16.png",
+      "icon": "n66-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-512": "n66-agent/icon-512.png",
+      "icon-192": "n66-agent/icon-192.png",
+      "favicon-32": "n66-agent/favicon-32.png",
+      "favicon-16": "n66-agent/favicon-16.png",
+      "icon": "n66-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-512": "n66-kit/icon-512.png",
+      "icon-192": "n66-kit/icon-192.png",
+      "favicon-32": "n66-kit/favicon-32.png",
+      "favicon-16": "n66-kit/favicon-16.png",
+      "icon": "n66-kit/icon.svg"
+     }
+    }
+   ]
+  }
+ ],
+ "eyes": [
+  {
+   "id": "E1",
+   "name": "focused",
+   "file": "eyes/E1.png"
+  },
+  {
+   "id": "E2",
+   "name": "fierce",
+   "file": "eyes/E2.png"
+  },
+  {
+   "id": "E3",
+   "name": "calm",
+   "file": "eyes/E3.png"
+  },
+  {
+   "id": "E4",
+   "name": "wise",
+   "file": "eyes/E4.png"
+  },
+  {
+   "id": "E5",
+   "name": "alert",
+   "file": "eyes/E5.png"
+  },
+  {
+   "id": "E6",
+   "name": "falcon",
+   "file": "eyes/E6.png"
+  },
+  {
+   "id": "E7",
+   "name": "hooded",
+   "file": "eyes/E7.png"
+  },
+  {
+   "id": "E8",
+   "name": "hunter",
+   "file": "eyes/E8.png"
+  },
+  {
+   "id": "E9",
+   "name": "side glance",
+   "file": "eyes/E9.png"
+  },
+  {
+   "id": "E10",
+   "name": "hypnotic",
+   "file": "eyes/E10.png"
+  },
+  {
+   "id": "E11",
+   "name": "sage",
+   "file": "eyes/E11.png"
+  },
+  {
+   "id": "E12",
+   "name": "gentle",
+   "file": "eyes/E12.png"
+  },
+  {
+   "id": "E13",
+   "name": "proud",
+   "file": "eyes/E13.png"
+  },
+  {
+   "id": "E14",
+   "name": "determined",
+   "file": "eyes/E14.png"
+  },
+  {
+   "id": "E15",
+   "name": "curious",
+   "file": "eyes/E15.png"
   }
  ]
 }
