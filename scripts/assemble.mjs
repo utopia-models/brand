@@ -5,6 +5,7 @@ cpSync("packages/tokens/dist", "dist/site/v1", { recursive: true });
 for (const n of readdirSync("templates", { withFileTypes: true }).filter((d) => d.isDirectory())) {
   cpSync(`templates/${n.name}/page.json`, `dist/site/v1/templates/${n.name}.json`);
 }
+cpSync("scripts/brand-lint.mjs", "dist/site/v1/brand-lint.mjs");
 writeFileSync("dist/site/v1/index.json", JSON.stringify({ name: "@utopia-models/brand", files: ["sand.js", "tokens.css", "tokens.json", "fonts/geist-variable.woff2", "fonts/geist-mono-variable.woff2", "fonts/archivo-600-latin.woff2"], templates: readdirSync("templates", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) }, null, 2) + "\n");
 // a plain-HTML page template a consumer can copy: content in page.json, design from the CDN
 const html = (name) => `<!doctype html>

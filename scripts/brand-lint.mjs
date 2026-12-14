@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+/* brand-lint: the one colour gate for every repo that ships a Utopia surface (fleet-zzuz9, Tyler 12-14).
+ *
+ * Rule G (gold, hard fail everywhere): no yellow/gold/amber colour outside the allowlist. A colour literal (hex, 0xAARRGGBB,
+ *   rgb[a], hsl[a], oklch) whose hue is 35-62 deg with saturation > 35%, a named colour (gold, goldenrod, yellow, amber, khaki,
+ *   orange), a Tailwind class (amber-*, yellow-*), or a reference to a gold/amber/yellow/sand token fails.
+ * Rule L (literals, ratchet): every colour comes from the brand library (https://brand.utopiamodels.ai/v1/tokens.css,
+ *   var(--uto-color-*)). A colour literal outside the allowlist fails when its file has more literals than the committed
+ *   baseline (.brand-lint-baseline.json); a file absent from the baseline may hold none. The baseline only goes down.
+ *   Prior art: ratcheting lint baselines (betterer, https://phenomnomnominal.github.io/betterer/; Stylelint
+ *   color-no-hex / declaration-strict-value, https://github.com/AndyOGo/stylelint-declaration-strict-value).
+ *
+ * Config (.brand-lint.json at the repo root, optional): { "allow": ["glob", ...], "ignore": ["glob", ...] }
+ *   allow  = files that may hold colour literals and gold (only the token file and the front-page sand animation).
+ *   ignore = files that are not a surface (vendored code, test fixtures, archived pages).
+ *
+ * Usage: node brand-lint.mjs [--root DIR] [--write-baseline] [--json]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const flag = (f) => args.includes(f);
+const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : d; };
+const ROOT = path.resolve(opt('--root', '.'));
+
+const EXT = /\.(css|scss|sass|less|html?|tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart|xml)$/i;
+const SKIP_DIR = /(^|\/)(node_modules|\.git|dist|build|out|\.next|\.wrangler|\.expo|coverage|vendor|\.storybook-static|storybook-static|android\/app\/build|ios\/Pods)(\/|$)/;
+const DEFAULT_IGNORE = ['**/*.min.js', '**/*.min.css', '**/*.test.*', '**/*.spec.*', '**/test/**', '**/tests/**', '**/__tests__/**', '**/fixtures/**', '**/archive/**', '**/.brand-lint*', '**/brand-lint.mjs', '**/package-lock.json'];
+
+const cfgPath = path.join(ROOT, '.brand-lint.json');
+const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
+const allow = (cfg.allow || []).map(globRe);
+const ignore = [...DEFAULT_IGNORE, ...(cfg.ignore || [])].map(globRe);
+const basePath = path.join(ROOT, '.brand-lint-baseline.json');
+const baseline = fs.existsSync(basePath) ? JSON.parse(fs.readFileSync(basePath, 'utf8')) : {};
+
+function globRe(g) {
+  let re = '';
+  for (let i = 0; i < g.length; i++) {
+    const c = g[i];
+    if (c === '*' && g[i + 1] === '*') { re += '.*'; i++; if (g[i + 1] === '/') i++; }
+    else if (c === '*') re += '[^/]*';
+    else if (c === '?') re += '[^/]';
+    else re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp('^' + re + '$');
+}
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    const rel = path.relative(ROOT, p).split(path.sep).join('/');
+    if (SKIP_DIR.test(rel)) continue;
+    if (e.isDirectory()) walk(p, out);
+    else if (EXT.test(e.name)) out.push(rel);
+  }
+  return out;
+}
+
+// ---- colour maths
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return [0, 0, l * 100];
+  const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s * 100, l * 100];
+}
+function oklchHue(c, h) { return { chroma: c, hue: h }; }
+const isGoldHsl = (h, s, l) => h >= 35 && h <= 62 && s > 35 && l > 15 && l < 92;
+
+function hexRgb(hex) {
+  let h = hex.replace('#', '');
+  if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split('').map((c) => c + c).join('');
+  h = h.slice(0, 6);
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+// ---- matchers (each returns [{index, text, gold}])
+const HEX = /(?<![\w&#/-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])/g;
+const ARGB = /\b0x([0-9a-fA-F]{2})([0-9a-fA-F]{6})\b/g; // Compose Color(0xFFRRGGBB)
+const RGB = /\brgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)/g;
+const HSL = /\bhsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%?[\s,]+([\d.]+)%?/g;
+const OKLCH = /\boklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)/g;
+const NAMED_GOLD = /(?<![\w$.-])(gold|goldenrod|darkgoldenrod|palegoldenrod|lightgoldenrodyellow|yellow|yellowgreen|greenyellow|amber|khaki|darkkhaki|orange|darkorange)(?![\w-])/gi;
+const TW_GOLD = /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|from|via|to|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder)-(?:amber|yellow|orange)-\d{2,3}\b/g;
+const TOKEN_GOLD = /--[\w-]*(gold|amber|yellow)[\w-]*|--[\w-]*sand-(lit|spark)[\w-]*/gi;
+
+function lineOf(src, idx) { let n = 1; for (let i = 0; i < idx; i++) if (src.charCodeAt(i) === 10) n++; return n; }
+
+function scan(src, file) {
+  const hits = [];
+  const isCode = /\.(tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart)$/i.test(file);
+  const lines = src.split('\n');
+  const skipLine = (idx) => {
+    const ln = lines[lineOf(src, idx) - 1] || '';
+    return /brand-lint:\s*ignore-line/.test(ln) || /\b(href|xlink:href|src)=["']#/.test(ln) && !/(style|fill|stroke|color)=/.test(ln) || /url\(#/.test(ln) && !/#[0-9a-f]{6}/i.test(ln.replace(/url\(#[^)]*\)/g, ''));
+  };
+  for (const m of src.matchAll(HEX)) {
+    if (skipLine(m.index)) continue;
+    // in code, a bare #abc outside a string/style is rarely a colour: require it to sit in quotes or a template/style context
+    if (isCode && m[1].length <= 4) { const pre = src.slice(Math.max(0, m.index - 2), m.index); if (!/['"`:(\s,]$/.test(pre)) continue; }
+    const [r, g, b] = hexRgb(m[1]);
+    const [h, s, l] = rgbToHsl(r, g, b);
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+  }
+  for (const m of src.matchAll(ARGB)) {
+    if (!/Color\(\s*$/.test(src.slice(Math.max(0, m.index - 10), m.index))) continue;
+    const [r, g, b] = hexRgb(m[2]); const [h, s, l] = rgbToHsl(r, g, b);
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+  }
+  for (const m of src.matchAll(RGB)) {
+    const v = [m[1], m[2], m[3]].map((x) => x.endsWith('%') ? parseFloat(x) * 2.55 : parseFloat(x));
+    const [h, s, l] = rgbToHsl(...v);
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+  }
+  for (const m of src.matchAll(HSL)) {
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])) });
+  }
+  for (const m of src.matchAll(OKLCH)) {
+    const c = parseFloat(m[2]), h = parseFloat(m[3]);
+    hits.push({ index: m.index, text: m[0], gold: c > 0.06 && h >= 60 && h <= 110 });
+  }
+  for (const m of src.matchAll(TW_GOLD)) hits.push({ index: m.index, text: m[0], gold: true, named: true });
+  for (const m of src.matchAll(TOKEN_GOLD)) {
+    if (/--uto-color-(warning)/.test(m[0])) continue;
+    hits.push({ index: m.index, text: m[0], gold: true, named: true });
+  }
+  // named colours count only where they are a colour value: CSS declarations, style props, Compose Color.Yellow
+  for (const m of src.matchAll(NAMED_GOLD)) {
+    const before = src.slice(Math.max(0, m.index - 40), m.index);
+    const ctx = /(color|background|bg|fill|stroke|border|outline|shadow|accent|caret|stop-color|tint)[\w-]*["']?\s*[:=]\s*["'`]?[^;\n{}]*$/i.test(before) || /Color\.$/.test(before);
+    if (!ctx) continue;
+    if (skipLine(m.index)) continue;
+    hits.push({ index: m.index, text: m[0], gold: true, named: true });
+  }
+  return hits.map((h) => ({ ...h, line: lineOf(src, h.index) }));
+}
+
+const files = walk(ROOT).filter((f) => !ignore.some((re) => re.test(f)));
+const goldHits = [];
+const counts = {};
+for (const f of files) {
+  const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (src.length > 2_000_000) continue;
+  if (allow.some((re) => re.test(f))) continue;
+  const hits = scan(src, f);
+  for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text });
+  const lit = hits.filter((h) => !h.named).length;
+  if (lit) counts[f] = lit;
+}
+
+if (flag('--write-baseline')) {
+  const sorted = Object.fromEntries(Object.entries(counts).sort());
+  fs.writeFileSync(basePath, JSON.stringify(sorted, null, 2) + '\n');
+}
+
+const grown = Object.entries(counts).filter(([f, n]) => n > (baseline[f] || 0)).map(([f, n]) => ({ file: f, now: n, baseline: baseline[f] || 0 }));
+const total = Object.values(counts).reduce((a, b) => a + b, 0);
+
+if (flag('--json')) {
+  console.log(JSON.stringify({ gold: goldHits, grown, literals: total, files: Object.keys(counts).length }, null, 2));
+} else {
+  for (const g of goldHits) console.log(`::error file=${g.file},line=${g.line}::brand-lint G: gold/yellow/amber colour "${g.text}" (only the front-page sand animation may hold gold; use var(--uto-color-*) from https://brand.utopiamodels.ai/v1/tokens.css)`);
+  for (const g of grown) console.log(`::error file=${g.file}::brand-lint L: ${g.now} colour literals (baseline ${g.baseline}); take colours from var(--uto-color-*) in https://brand.utopiamodels.ai/v1/tokens.css, never a local hex or a local colour variable`);
+  console.log(`brand-lint: gold ${goldHits.length} | literal files over baseline ${grown.length} | colour literals left ${total} in ${Object.keys(counts).length} files (baseline goes only down)`);
+}
+process.exit(goldHits.length || grown.length ? 1 : 0);
