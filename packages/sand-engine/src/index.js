@@ -23,8 +23,15 @@ export function mountSandWorld(opts){
   var Q = new URLSearchParams(location.search), DPR = Q.has('dpr') ? +Q.get('dpr') : Math.min(window.devicePixelRatio||1, 2), lastScale = 0;
   var renderer = new OGL.Renderer({canvas:canvas, alpha:false, antialias:false, dpr:DPR, powerPreference:'high-performance'});
   var gl = renderer.gl; gl.clearColor(10/255,10/255,10/255,1); // Geist background-100 #0a0a0a
-  // the grains: tokens color.sand (gold = metallic gold #d4af37, Tyler 12-11 'I like the actual gold'; lit #f0d28a; spark #fff4d6). Gold lives only here.
-  var GOLD1=[212/255,175/255,55/255], GOLD2=[240/255,210/255,138/255], GOLD3=[255/255,244/255,214/255];
+  // the grains. Gold (metallic gold #d4af37, lit #f0d28a, spark #fff4d6; Tyler 12-11 'I like the actual gold') is drawn ONLY on the
+  // utopiamodels.ai front page, the router to everything else; every other surface gets Geist silver sand (gray-900 #a1a1a1,
+  // gray-1000 #ededed, white) (fleet-zzuz9, Tyler 12-14: no yellow-gold anywhere else). opts.tint 'gold' | 'silver' overrides
+  // the host rule only for the front page itself and the brand preview of it.
+  var FRONT = /^(www\.)?utopiamodels\.ai$/.test(location.hostname) && (location.pathname === '/' || location.pathname === '');
+  var TINT = opts.tint === 'silver' ? 'silver' : (FRONT || (opts.tint === 'gold' && /^brand\.utopiamodels\.ai$|^localhost$/.test(location.hostname))) ? 'gold' : 'silver';
+  var GOLD1, GOLD2, GOLD3;
+  if(TINT === 'gold'){ GOLD1=[212/255,175/255,55/255]; GOLD2=[240/255,210/255,138/255]; GOLD3=[255/255,244/255,214/255]; }
+  else { GOLD1=[161/255,161/255,161/255]; GOLD2=[237/255,237/255,237/255]; GOLD3=[1,1,1]; }
   var rnd = Math.random;
   function gauss(){ var u=0; for(var i=0;i<4;i++) u+=rnd(); return (u-2)*1.7; }
 
