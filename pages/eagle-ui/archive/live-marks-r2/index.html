@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle Live mark options</title>
+<link rel="icon" href="L2/L2-32.png">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px 12px 64px;overflow-x:clip}
+h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}.sub{color:var(--ink2);font-size:13px;line-height:1.45;margin:0 0 12px;max-width:820px}a{color:var(--uto-color-link)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.o{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:10px;display:flex;flex-direction:column;gap:8px}
+.o h2{margin:0;font-size:15px;font-weight:600}.o p{margin:0;font-size:12px;color:var(--ink2);line-height:1.4}
+.icons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.icons img{width:100%;height:auto;display:block}
+.fav{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--ink2)}.fav img{display:block}.zoom{image-rendering:pixelated}
+</style></head><body><main>
+<h1>Eagle Live mark options on #46</h1>
+<p class="sub"><b>Round 2 (L7 to L12):</b> nothing above the eye unless it is a full ring. Tyler, 12-14: "could we do a different thing than the two things above the eyes?" The #46 base is unchanged; only the live element differs. <a href="r2/live-marks-r2-sheet.png">Round 2 contact sheet</a></p>
+<div class="grid" id="g2"></div>
+<h2 style="font-size:17px;margin:22px 0 6px">Round 1 (L1 to L6)</h2>
+<p class="sub">Six options for Eagle Live, all built on the chosen Eagle mark #46 (#39 engraved). Each adds one "live" element and none uses red. Each shows the app icon on dark and on light, then the favicons at real 32 and 16 px. Pick by number (L1 to L6). <a href="live-marks-sheet.png">Contact sheet</a> · <a href="../">Eagle UI</a></p>
+<div class="grid" id="g"></div>
+</main>
+<script>
+const card=(o,base='')=>{const rej=['L1','L2'].includes(o.id);return `<article class="o"${rej?' style="opacity:.55"':''}><h2>${o.id} ${o.name}${rej?' <span style="font-size:11px;font-weight:500;color:var(--uto-color-error)">rejected: marks above the eye</span>':''}</h2><div class="icons"><a href="${base}${o.files['512-dark']}"><img src="${base}${o.files['192-dark']}" alt="${o.id} dark"></a><a href="${base}${o.files['512-light']}"><img src="${base}${o.files['192-light']}" alt="${o.id} light"></a></div>
+<div class="fav"><img src="${base}${o.files['32']}" width="32" height="32" alt="">32<img src="${base}${o.files['16']}" width="16" height="16" alt="">16<img class="zoom" src="${base}${o.files['16']}" width="48" height="48" alt="">16 ×3</div><p>${o.note}${rej?' Tyler, 12-14: "could we do a different thing than the two things above the eyes?"':''}</p></article>`};
+(async()=>{const R2=await (await fetch('r2/live-marks.json')).json();document.getElementById('g2').innerHTML=R2.options.map(o=>card(o,'r2/')).join('');const M=await (await fetch('live-marks.json')).json();
+document.getElementById('g').innerHTML=M.options.map(o=>card(o)).join('');
+document.body.dataset.ready='1';})();
+</script></body></html>

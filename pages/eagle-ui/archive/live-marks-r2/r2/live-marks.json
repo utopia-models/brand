@@ -1,0 +1,85 @@
+{
+ "run": "Eagle Live options round 2 on #46 (live-marks-r2): nothing above the eye",
+ "base": "twin-r3/n46",
+ "rule": "no red; each option one live element; R-07/R-08 checked",
+ "options": [
+  {
+   "id": "L7",
+   "name": "Full ring",
+   "note": "One thin full ring around the eye, the whole circle, nothing else above it.",
+   "files": {
+    "16": "L7/L7-16.png",
+    "32": "L7/L7-32.png",
+    "512-dark": "L7/L7-512-dark.png",
+    "512-light": "L7/L7-512-light.png",
+    "192-dark": "L7/L7-192-dark.png",
+    "192-light": "L7/L7-192-light.png"
+   }
+  },
+  {
+   "id": "L8",
+   "name": "Side signal",
+   "note": "One signal arc on the outer side of each pyramid, facing out, level with the stone: the call carries left and right.",
+   "files": {
+    "16": "L8/L8-16.png",
+    "32": "L8/L8-32.png",
+    "512-dark": "L8/L8-512-dark.png",
+    "512-light": "L8/L8-512-light.png",
+    "192-dark": "L8/L8-192-dark.png",
+    "192-light": "L8/L8-192-light.png"
+   }
+  },
+  {
+   "id": "L9",
+   "name": "Voice waveform",
+   "note": "A symmetric voice waveform under the horizon, the centre bar brightest: the call is live.",
+   "files": {
+    "16": "L9/L9-16.png",
+    "32": "L9/L9-32.png",
+    "512-dark": "L9/L9-512-dark.png",
+    "512-light": "L9/L9-512-light.png",
+    "192-dark": "L9/L9-192-dark.png",
+    "192-light": "L9/L9-192-light.png"
+   }
+  },
+  {
+   "id": "L10",
+   "name": "Live halo",
+   "note": "A thin blue line runs around the tile edge, like an on-air frame; the mark itself is untouched.",
+   "files": {
+    "16": "L10/L10-16.png",
+    "32": "L10/L10-32.png",
+    "512-dark": "L10/L10-512-dark.png",
+    "512-light": "L10/L10-512-light.png",
+    "192-dark": "L10/L10-192-dark.png",
+    "192-light": "L10/L10-192-light.png"
+   }
+  },
+  {
+   "id": "L11",
+   "name": "Live bar",
+   "note": "A short progress bar along the bottom of the tile, two-thirds lit: Eagle Live is running.",
+   "files": {
+    "16": "L11/L11-16.png",
+    "32": "L11/L11-32.png",
+    "512-dark": "L11/L11-512-dark.png",
+    "512-light": "L11/L11-512-light.png",
+    "192-dark": "L11/L11-192-dark.png",
+    "192-light": "L11/L11-192-light.png"
+   }
+  },
+  {
+   "id": "L12",
+   "name": "Record pupil",
+   "note": "The pupil becomes a record light: a blue ring with a bright centre, inside the eye.",
+   "files": {
+    "16": "L12/L12-16.png",
+    "32": "L12/L12-32.png",
+    "512-dark": "L12/L12-512-dark.png",
+    "512-light": "L12/L12-512-light.png",
+    "192-dark": "L12/L12-192-dark.png",
+    "192-light": "L12/L12-192-light.png"
+   }
+  }
+ ]
+}

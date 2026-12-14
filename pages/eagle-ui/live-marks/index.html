@@ -15,12 +15,16 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}.sub{colo
 .fav{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--ink2)}.fav img{display:block}.zoom{image-rendering:pixelated}
 </style></head><body><main>
 <h1>Eagle Live mark options on #46</h1>
+<p class="sub"><b>Round 2 (L7 to L12):</b> nothing above the eye unless it is a full ring. Tyler, 12-14: "could we do a different thing than the two things above the eyes?" The #46 base is unchanged; only the live element differs. <a href="r2/live-marks-r2-sheet.png">Round 2 contact sheet</a></p>
+<div class="grid" id="g2"></div>
+<h2 style="font-size:17px;margin:22px 0 6px">Round 1 (L1 to L6)</h2>
 <p class="sub">Six options for Eagle Live, all built on the chosen Eagle mark #46 (#39 engraved). Each adds one "live" element and none uses red. Each shows the app icon on dark and on light, then the favicons at real 32 and 16 px. Pick by number (L1 to L6). <a href="live-marks-sheet.png">Contact sheet</a> · <a href="../">Eagle UI</a></p>
 <div class="grid" id="g"></div>
 </main>
 <script>
-(async()=>{const M=await (await fetch('live-marks.json')).json();
-document.getElementById('g').innerHTML=M.options.map(o=>`<article class="o"><h2>${o.id} ${o.name}</h2><div class="icons"><a href="${o.files['512-dark']}"><img src="${o.files['192-dark']}" alt="${o.id} dark"></a><a href="${o.files['512-light']}"><img src="${o.files['192-light']}" alt="${o.id} light"></a></div>
-<div class="fav"><img src="${o.files['32']}" width="32" height="32" alt="">32<img src="${o.files['16']}" width="16" height="16" alt="">16<img class="zoom" src="${o.files['16']}" width="48" height="48" alt="">16 ×3</div><p>${o.note}</p></article>`).join('');
+const card=(o,base='')=>{const rej=['L1','L2'].includes(o.id);return `<article class="o"${rej?' style="opacity:.55"':''}><h2>${o.id} ${o.name}${rej?' <span style="font-size:11px;font-weight:500;color:var(--uto-color-error)">rejected: marks above the eye</span>':''}</h2><div class="icons"><a href="${base}${o.files['512-dark']}"><img src="${base}${o.files['192-dark']}" alt="${o.id} dark"></a><a href="${base}${o.files['512-light']}"><img src="${base}${o.files['192-light']}" alt="${o.id} light"></a></div>
+<div class="fav"><img src="${base}${o.files['32']}" width="32" height="32" alt="">32<img src="${base}${o.files['16']}" width="16" height="16" alt="">16<img class="zoom" src="${base}${o.files['16']}" width="48" height="48" alt="">16 ×3</div><p>${o.note}${rej?' Tyler, 12-14: "could we do a different thing than the two things above the eyes?"':''}</p></article>`};
+(async()=>{const R2=await (await fetch('r2/live-marks.json')).json();document.getElementById('g2').innerHTML=R2.options.map(o=>card(o,'r2/')).join('');const M=await (await fetch('live-marks.json')).json();
+document.getElementById('g').innerHTML=M.options.map(o=>card(o)).join('');
 document.body.dataset.ready='1';})();
 </script></body></html>
