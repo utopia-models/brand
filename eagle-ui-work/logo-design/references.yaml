@@ -55,3 +55,13 @@
   link: https://www.raycast.com/press
   tags: [dev-tool, geometric]
   copy: app icon tile that reads at Dock and favicon sizes
+- name: Material Design product icon keylines
+  owner: Google
+  link: https://m3.material.io/styles/icons/designing-icons
+  tags: [geometric, one-shape]
+  copy: circle and square keylines on a fixed grid, flat fills, consistent optical size across a family (final round variant A)
+- name: Paul Rand IBM and UPS marks
+  owner: Paul Rand
+  link: https://www.paulrand.design/work/IBM.html
+  tags: [geometric, one-shape]
+  copy: reduce a mark to the fewest solid shapes that survive the smallest use (final round variant C)
