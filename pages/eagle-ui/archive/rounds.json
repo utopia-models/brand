@@ -144,6 +144,19 @@
       "saved": "2026-12-14",
       "saved_by": "travis",
       "verdict": "Tyler 12-14 ~19:00Z: \"New logo for eagle live send options\""
+    },
+    {
+      "id": "live-marks-r2",
+      "title": "Eagle Live mark options round 2, L7-L12 on #46: nothing above the eye (with round 1 alongside, L1/L2 rejected)",
+      "commit": "see tag eagle-mark-live-marks-r2",
+      "git_tag": "eagle-mark-live-marks-r2",
+      "folder": "pages/eagle-ui/archive/live-marks-r2/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/live-marks-r2/",
+      "source_dir": "pages/eagle-ui/live-marks/",
+      "generator": "pages/eagle-ui/archive/live-marks-r2/gen-twin.mjs (--live 2)",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "verdict": "Tyler 12-14 ~19:08Z: \"could we do a different thing than the two things above the eyes? That's what I mean.\""
     }
   ]
 }

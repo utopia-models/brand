@@ -368,7 +368,7 @@ function fav16(v, mem) {
 // usage: node gen-twin.mjs <tools dir> <repo root> --kit <num>  ->  packages/eagle-ui/logo/marks/twin-r3-n<num>/
 // ---------- Eagle Live options on #46 (Tyler 12-14 ~19:00Z: "New logo for eagle live send options"; no red) ----------
 // usage: node gen-twin.mjs <tools dir> <repo root> --live  ->  pages/eagle-ui/live-marks/
-if (flag === '--live') {
+if (flag === '--live') { const ROUND = kitNum === '2' ? 2 : 1;
   const v = V.find((x) => x.num === 46), g0 = twin(v.geo), [sx, sy] = g0.s, r0 = g0.r;
   const ring = (rr, w, col, a0 = -180, a1 = 180) => { const pt = (a) => [sx + rr * Math.cos(a * Math.PI / 180), sy + rr * Math.sin(a * Math.PI / 180)];
     return Math.abs(a1 - a0) >= 360 ? `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(rr)}" fill="none" stroke="${col}" stroke-width="${w}"/>` : `<path d="M${P(pt(a0))}A${f(rr)} ${f(rr)} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${P(pt(a1))}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; };
@@ -386,37 +386,52 @@ if (flag === '--live') {
       for (let k = 0; k < 6; k++) { const a = (k * 60 + 15) * Math.PI / 180, q = hex[k], e = [cx + ir * Math.cos(a + 0.9), cy + ir * Math.sin(a + 0.9)]; o += `<path d="M${P(q)}L${P(e)}" stroke="${c('slate', 1)}" stroke-width="0.35"/>`; }
       return o + `<path fill="${c('slate', 1)}" d="${poly(hex)}"/>`; }, px: 'lens' },
   ];
-  const dir = path.join(root, 'pages/eagle-ui/live-marks'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  // round 2 (Tyler 12-14 ~19:08Z: "could we do a different thing than the two things above the eyes"): nothing above the eye
+  // unless it is a full ring; never two marks above the eye; no red
+  const E = v.eyeP, tilt = (E.tilt || 0) * Math.PI / 180, pdx = (E.dx || 0) * r0, pc = [sx + pdx * Math.cos(tilt), sy + pdx * Math.sin(tilt)];
+  const LIVE2 = [
+    { id: 'L7', name: 'Full ring', note: 'One thin full ring around the eye, the whole circle, nothing else above it.', el: () => { clear(arcPts(r0 + 2, -180, 180), 'L7'); return ring(r0 + 2, 0.6, c('cyan', 11)); }, px: 'none' },
+    { id: 'L8', name: 'Side signal', note: 'One signal arc on the outer side of each pyramid, facing out, level with the stone: the call carries left and right.', el: () => {
+      const y = g0.horizon - 13, T = Math.tan(GIZA * Math.PI / 180), A = (edge, sgn) => { const x0 = edge + sgn * 3.8, pts = [[x0, y - 2.4], [x0 + sgn * 1.2, y], [x0, y + 2.4]]; clear(pts, 'L8');
+        return `<path d="M${P(pts[0])}Q${P([x0 + sgn * 2.2, y])} ${P(pts[2])}" fill="none" stroke="${c('cyan', 11)}" stroke-width="0.9" stroke-linecap="round"/>`; };
+      return A(g0.ps[0].L[0] + 13 / T, -1) + A(g0.ps[1].R[0] - 13 / T, 1); }, px: 'side' },
+    { id: 'L9', name: 'Voice waveform', note: 'A symmetric voice waveform under the horizon, the centre bar brightest: the call is live.', el: () => { const ys = g0.horizon + 5.4, hs = [0.8, 1.6, 2.8, 4, 2.4, 4.8, 2.4, 4, 2.8, 1.6, 0.8]; return hs.map((h, i) => { const x = 32 + (i - 5) * 2.2; return `<rect x="${f(x - 0.55)}" y="${f(ys + (4.8 - h) / 2)}" width="1.1" height="${f(h)}" rx="0.55" fill="${i === 5 ? c('cyan', 12) : c('cyan', 9)}"/>`; }).join(''); }, px: 'wave' },
+    { id: 'L10', name: 'Live halo', note: 'A thin blue line runs around the tile edge, like an on-air frame; the mark itself is untouched.', el: () => `<rect x="1.2" y="1.2" width="61.6" height="61.6" rx="12.8" fill="none" stroke="${c('cyan', 9)}" stroke-width="1.2"/>`, px: 'halo' },
+    { id: 'L11', name: 'Live bar', note: 'A short progress bar along the bottom of the tile, two-thirds lit: Eagle Live is running.', el: () => `<rect x="16" y="57" width="32" height="1.8" rx="0.9" fill="${c('cyan', 4)}"/><rect x="16" y="57" width="21" height="1.8" rx="0.9" fill="${c('cyan', 11)}"/>`, px: 'bar' },
+    { id: 'L12', name: 'Record pupil', note: 'The pupil becomes a record light: a blue ring with a bright centre, inside the eye.', el: () => `<circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="${f(r0 * 0.3)}" fill="${c('slate', 1)}" stroke="${c('cyan', 12)}" stroke-width="0.8"/><circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="${f(r0 * 0.14)}" fill="${c('cyan', 10)}"/>`, px: 'rec' },
+  ];
+  const LIVE_USE = ROUND === 2 ? LIVE2 : LIVE;
+  const dir = path.join(root, 'pages/eagle-ui/live-marks', ROUND === 2 ? 'r2' : ''); fs.mkdirSync(dir, { recursive: true }); for (const L of (ROUND === 2 ? LIVE2 : LIVE)) fs.rmSync(path.join(dir, L.id), { recursive: true, force: true });
   const png = (svg, px) => sharp(Buffer.from(svg), { density: 72 * px / 64 }).resize(px, px).png().toBuffer();
   const light = (svg) => svg.replace(/<rect width="64" height="64" rx="14" fill="[^"]+"\/>/, `<rect width="64" height="64" rx="14" fill="${c('slate', 2, false)}"/>`).replaceAll(`fill="${c('slate', 12)}"`, `fill="${c('slate', 12, false)}"`).replaceAll(`fill="${c('slate', 11)}"`, `fill="${c('slate', 9, false)}"`).replaceAll(`stroke="${c('slate', 9)}"`, `stroke="${c('slate', 8, false)}"`).replaceAll(`stroke="${c('slate', 11)}"`, `stroke="${c('slate', 9, false)}"`);
   // 16 px: the #46 Eagle Eye pixel grid plus each option's own pixels (checked: nothing lands on the mark)
   const base16 = fav16(v, MEMBERS[0]);
   const px16 = (kind) => { const g = [...base16.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="1" fill="([^"]+)"\/>/g)];
     const occ = new Set(); g.forEach((m) => { for (let i = 0; i < +m[3]; i++) if (m[4] !== v.pal.px['.']) occ.add(`${+m[1] + i},${m[2]}`); });
-    const add = { ring: [[4, 1], [11, 1], [3, 3], [12, 3]], arcs: [[3, 2], [3, 3], [12, 2], [12, 3]], wave: [[5, 15 - 1], [7, 14], [8, 14], [10, 14]], dot: [[13, 2], [14, 2], [13, 3], [14, 3]], lines: [[5, 14], [6, 14], [7, 14], [8, 14], [9, 14], [10, 14]], lens: [] }[kind];
-    let extra = ''; for (const [x, y] of add) { for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if (occ.has(`${x + dx},${y + dy}`) && !(kind === 'wave' || kind === 'lines')) throw new Error(`live 16 px ${kind}: touches the mark at ${x},${y}`); extra += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c('cyan', 11)}"/>`; }
+    const add = { none: [], side: [[0, 7], [0, 8], [15, 7], [15, 8]], halo: [[2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0]], bar: [[4, 15], [5, 15], [6, 15], [7, 15], [8, 15], [9, 15], [10, 15], [11, 15]], rec: [], ring: [[4, 1], [11, 1], [3, 3], [12, 3]], arcs: [[3, 2], [3, 3], [12, 2], [12, 3]], wave: [[5, 15 - 1], [7, 14], [8, 14], [10, 14]], dot: [[13, 2], [14, 2], [13, 3], [14, 3]], lines: [[5, 14], [6, 14], [7, 14], [8, 14], [9, 14], [10, 14]], lens: [] }[kind];
+    let extra = ''; for (const [x, y] of add) { for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if (occ.has(`${x + dx},${y + dy}`) && !(kind === 'wave' || kind === 'lines' || kind === 'halo' || kind === 'bar')) throw new Error(`live 16 px ${kind}: touches the mark at ${x},${y}`); extra += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c('cyan', 11)}"/>`; }
     if (kind === 'lens') extra += `<rect x="8" y="4" width="1" height="1" fill="${c('slate', 1)}"/>`;
     return base16.replace('</svg>', extra + '</svg>'); };
   const out = []; const evd = '/home/chief-of-staff/evidence/clear-sky-1214/live-marks'; fs.mkdirSync(evd, { recursive: true });
-  for (const L of LIVE) { const mem = { id: 'live-' + L.id, name: 'Eagle Live', el: L.el };
+  for (const L of LIVE_USE) { const mem = { id: 'live-' + L.id, name: 'Eagle Live', el: L.el };
     const hero = render(v, mem), flat = render(v, mem, { flat: true }), f16 = px16(L.px), d = path.join(dir, L.id); fs.mkdirSync(d);
     const files = { 'icon-dark.svg': hero, 'icon-light.svg': light(hero), 'favicon-32.svg': flat, 'favicon-16.svg': f16 };
     for (const [n, x] of Object.entries(files)) fs.writeFileSync(path.join(d, n), x + '\n');
     const rast = { '512-dark': await png(hero, 512), '512-light': await png(light(hero), 512), '192-dark': await png(hero, 192), '192-light': await png(light(hero), 192), '32': await png(flat, 32), '16': await sharp(Buffer.from(f16), { density: 72 }).resize(16, 16, { kernel: 'nearest' }).png().toBuffer() };
     for (const [n, b] of Object.entries(rast)) { fs.writeFileSync(path.join(d, `${L.id}-${n}.png`), b); fs.writeFileSync(path.join(evd, `${L.id}-${n}.png`), b); }
     out.push({ id: L.id, name: L.name, note: L.note, files: Object.fromEntries(Object.keys(rast).map((n) => [n, `${L.id}/${L.id}-${n}.png`])) }); }
-  fs.writeFileSync(path.join(dir, 'live-marks.json'), JSON.stringify({ run: 'Eagle Live options on #46 (live-marks-r1)', base: 'twin-r3/n46', rule: 'no red; each option one live element; R-07/R-08 checked', options: out }, null, 1) + '\n');
+  fs.writeFileSync(path.join(dir, 'live-marks.json'), JSON.stringify({ run: ROUND === 2 ? 'Eagle Live options round 2 on #46 (live-marks-r2): nothing above the eye' : 'Eagle Live options on #46 (live-marks-r1)', base: 'twin-r3/n46', rule: 'no red; each option one live element; R-07/R-08 checked', options: out }, null, 1) + '\n');
   // contact sheet: all six side by side, labelled (dark 192, light 192, 32 and 16 at real size and enlarged)
   const font = req('fontkit').openSync(path.resolve(toolsDir, 'node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf'));
   const word = (text, size) => { const run = font.layout(text), sc = size / font.unitsPerEm; let x = 0, dd = ''; run.glyphs.forEach((gl, i) => { dd += gl.path.scale(sc, -sc).translate(x, 0).toSVG(); x += run.positions[i].xAdvance * sc - 0.02 * size; }); return dd; };
   const comps = []; const CW = 300;
-  for (const [i, L] of LIVE.entries()) { const x = 20 + i * CW, b = (n) => fs.readFileSync(path.join(dir, L.id, `${L.id}-${n}.png`));
+  for (const [i, L] of LIVE_USE.entries()) { const x = 20 + i * CW, b = (n) => fs.readFileSync(path.join(dir, L.id, `${L.id}-${n}.png`));
     comps.push({ input: b('192-dark'), left: x, top: 90 }, { input: b('192-light'), left: x, top: 300 }, { input: b('32'), left: x, top: 512 }, { input: b('16'), left: x + 48, top: 520 },
       { input: await sharp(b('32')).resize(96, 96, { kernel: 'nearest' }).toBuffer(), left: x + 90, top: 510 }, { input: await sharp(b('16')).resize(96, 96, { kernel: 'nearest' }).toBuffer(), left: x + 196, top: 510 }); }
-  const labels = LIVE.map((L, i) => `<path fill="${c('slate', 12)}" transform="translate(${20 + i * CW} 60)" d="${word(`${L.id}  ${L.name}`, 26)}"/>`).join('');
-  const W2 = 20 + LIVE.length * CW, H2 = 630;
-  const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}"><rect width="${W2}" height="${H2}" fill="${c('slate', 2)}"/>${labels}<path fill="${c('slate', 11)}" transform="translate(20 ${H2 - 10})" d="${word('Eagle Live options on #46 (39 engraved). No red. Rows: app icon dark, app icon light, favicon 32 and 16 (real size, then enlarged).', 16)}"/></svg>`);
-  const sheet = await sharp(bg).composite(comps).png().toBuffer(); fs.writeFileSync(path.join(dir, 'live-marks-sheet.png'), sheet); fs.writeFileSync(path.join(evd, 'live-marks-sheet.png'), sheet);
+  const labels = LIVE_USE.map((L, i) => `<path fill="${c('slate', 12)}" transform="translate(${20 + i * CW} 60)" d="${word(`${L.id}  ${L.name}`, 26)}"/>`).join('');
+  const W2 = 20 + LIVE_USE.length * CW, H2 = 630;
+  const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}"><rect width="${W2}" height="${H2}" fill="${c('slate', 2)}"/>${labels}<path fill="${c('slate', 11)}" transform="translate(20 ${H2 - 10})" d="${word((ROUND === 2 ? 'Round 2: nothing above the eye. ' : '') + 'Eagle Live options on #46 (39 engraved). No red. Rows: app icon dark, app icon light, favicon 32 and 16 (real size, then enlarged).', 16)}"/></svg>`);
+  const sheet = await sharp(bg).composite(comps).png().toBuffer(); const sn = ROUND === 2 ? 'live-marks-r2-sheet.png' : 'live-marks-sheet.png'; fs.writeFileSync(path.join(dir, sn), sheet); fs.writeFileSync(path.join(evd, sn), sheet);
   console.log('live options', out.length, dir); process.exit(0);
 }
 if (flag === '--kit') {
