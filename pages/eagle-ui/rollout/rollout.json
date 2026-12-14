@@ -1,0 +1,223 @@
+{
+ "title": "Eagle mark rollout",
+ "mark": {
+  "eagle": "twin-r3/n46 (#46, #39 engraved)",
+  "eagle-live": "live-marks-r2/L9 (voice waveform)"
+ },
+ "updated": "2026-12-14",
+ "rows": [
+  {
+   "surface": "eagleeye.sh",
+   "product": "Eagle Eye web",
+   "status": "done",
+   "before": "shots/before-eagleeye.png",
+   "after": "shots/after-eagleeye.png",
+   "live": [
+    "https://eagleeye.sh/favicon.svg?v=5",
+    "https://eagleeye.sh/assets/og-card.png?v=46a"
+   ],
+   "note": "Favicons, header logo, OG card, PWA icons and maskables, apple-touch. eagle-eye#66 (9482ac4), deployed by deploy-site."
+  },
+  {
+   "surface": "eagleeye.sh/live",
+   "product": "Eagle Live",
+   "status": "done",
+   "before": "shots/before-eagleeye-pricing.png",
+   "after": "shots/after-eagleeye-live.png",
+   "live": [
+    "https://eagleeye.sh/assets/eagle-live-favicon.svg?v=l9",
+    "https://eagleeye.sh/assets/og-live.png?v=l9"
+   ],
+   "note": "Eagle Live L9 favicon and OG card on the Eagle Live page. eagle-eye#68 (bccd7bd)."
+  },
+  {
+   "surface": "app.eagleeye.sh",
+   "product": "Eagle Eye app (web)",
+   "status": "done",
+   "before": "shots/before-app-eagleeye.png",
+   "after": "shots/after-app-eagleeye.png",
+   "live": [
+    "https://app.eagleeye.sh/icon.svg",
+    "https://app.eagleeye.sh/icon-192.png"
+   ],
+   "note": "icon.svg, 192/512, maskable, favicon.ico. fleet#15917 (5e5daa4)."
+  },
+  {
+   "surface": "Eagle Eye Android app (571 and 719)",
+   "product": "Eagle Eye app",
+   "status": "building, Travis installs",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "Launcher, adaptive foreground, monochrome, splash: fleet#15917 (5e5daa4) + runtimeVersion 14 (fleet#15918). The APK is built from fleet eb961c66 and installed by Travis on the 571; the 719 is not on adb yet."
+  },
+  {
+   "surface": "Eagle Live laptop app (window, taskbar, tray)",
+   "product": "Eagle Live",
+   "status": "merged; ships with the next release",
+   "before": null,
+   "after": null,
+   "live": [
+    "https://raw.githubusercontent.com/utopia-models/eagle-live/main/app/icons/icon.png"
+   ],
+   "note": "Tauri icon.png and icon.ico (16-256) carry L9: eagle-live#191 (edee18c) and #192 (0df599d). Not rebuilt (never mid-recording): the next signed release tag (v0.3.3 or later, release.yml) picks it up; the running app updates through its update feed."
+  },
+  {
+   "surface": "Eagle Live UI on Ra (/app/)",
+   "product": "Eagle Live",
+   "status": "pending",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "Served by eagle-live-display.service; takes the new icons when that service is next updated from eagle-live main (not restarted now, to avoid a recording)."
+  },
+  {
+   "surface": "eagle-live.utopiamodels.ai",
+   "product": "Eagle Live",
+   "status": "done",
+   "before": "shots/before-eagle-live.png",
+   "after": "shots/after-eagle-live.png",
+   "live": [
+    "https://eagle-live.utopiamodels.ai/icon.svg",
+    "https://eagle-live.utopiamodels.ai/og/eagle-live.png"
+   ],
+   "note": "L9 favicon set and the re-rendered OG card. sites#106 (1c3760e) and #107 (d5b2250), deployed after visual-check passed."
+  },
+  {
+   "surface": "eaglelive.sh",
+   "product": "Eagle Live",
+   "status": "pending domain",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "Not registered yet; the build output exists (out/eagle-live-eaglelive) and deploys once the domain is registered."
+  },
+  {
+   "surface": "eagle-eye.utopiamodels.ai",
+   "product": "Eagle Eye",
+   "status": "done",
+   "before": null,
+   "after": "shots/after-eagle-eye-products.png",
+   "live": [
+    "https://eagle-eye.utopiamodels.ai/icon.svg",
+    "https://eagle-eye.utopiamodels.ai/og/eagle-eye.png"
+   ],
+   "note": "Per-product favicons (public-eagle-eye) and the #46 OG card. sites#106, deployed after visual-check."
+  },
+  {
+   "surface": "kit.utopiamodels.ai",
+   "product": "Resource kit",
+   "status": "done",
+   "before": null,
+   "after": "shots/after-kit.png",
+   "live": [
+    "https://kit.utopiamodels.ai/icon.svg"
+   ],
+   "note": "Resource kit favicons (public-kit). sites#106, deployed after visual-check."
+  },
+  {
+   "surface": "utopiamodels.ai/eagle",
+   "product": "Eagle Eye, Eagle Live",
+   "status": "done",
+   "before": "shots/before-utopia-eagle.png",
+   "after": "shots/after-utopia-eagle.png",
+   "live": [
+    "https://utopiamodels.ai/eagle/eagle-eye.svg",
+    "https://utopiamodels.ai/eagle/eagle-live.svg"
+   ],
+   "note": "Eagle Eye and Eagle Live (L9) marks beside the plan; /eagle/pricing now 301s to https://eagleeye.sh/pricing (it fell through to a dead eagle.utopiamodels.ai). sites#106/#107, apex worker deployed after visual-check."
+  },
+  {
+   "surface": "brand.utopiamodels.ai/eagle-ui",
+   "product": "all four",
+   "status": "done",
+   "before": "shots/before-brand-eagle-ui.png",
+   "after": "shots/after-brand-eagle-ui.png",
+   "live": [
+    "https://brand.utopiamodels.ai/v1/eagle-ui/logo/icon.svg",
+    "https://brand.utopiamodels.ai/v1/eagle-ui/logo/products/live/icon.svg"
+   ],
+   "note": "The current mark at /v1/eagle-ui/logo/ (rounds.json current: eagle twin-r3/n46, eagle-live live-marks-r2/L9); eagle-ui 1.5.0. brand#51, #56."
+  },
+  {
+   "surface": "GitHub eagle-eye",
+   "product": "Eagle Eye",
+   "status": "done (social preview: manual)",
+   "before": "shots/before-gh-eagle-eye.png",
+   "after": "shots/after-gh-eagle-eye.png",
+   "live": [
+    "https://raw.githubusercontent.com/utopia-models/eagle-eye/main/.github/social-preview.png"
+   ],
+   "note": "README lockup; .github/social-preview.png committed. GitHub has no API for the social preview image: set it once in Settings."
+  },
+  {
+   "surface": "GitHub eagle-live",
+   "product": "Eagle Live",
+   "status": "done (social preview: manual)",
+   "before": "shots/before-gh-eagle-live.png",
+   "after": "shots/after-gh-eagle-live.png",
+   "live": [
+    "https://raw.githubusercontent.com/utopia-models/eagle-live/main/.github/social-preview.png"
+   ],
+   "note": "README lockup (L9); social preview image committed."
+  },
+  {
+   "surface": "GitHub agent-eagle",
+   "product": "Agent Eagle",
+   "status": "done (social preview: manual)",
+   "before": "shots/before-gh-agent-eagle.png",
+   "after": "shots/after-gh-agent-eagle.png",
+   "live": [
+    "https://raw.githubusercontent.com/utopia-models/agent-eagle/main/.github/icon-512.png"
+   ],
+   "note": "README lockup, icon and social preview image (agent-eagle#2). The repo is the only Agent Eagle surface found."
+  },
+  {
+   "surface": "GitHub eagle-eye-utopia",
+   "product": "Eagle Eye",
+   "status": "done (social preview: manual)",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "README lockup and social preview image (eagle-eye-utopia#4, private)."
+  },
+  {
+   "surface": "GitHub resource-kit",
+   "product": "Resource kit",
+   "status": "done (social preview: manual)",
+   "before": "shots/before-gh-resource-kit.png",
+   "after": "shots/after-gh-resource-kit.png",
+   "live": [
+    "https://raw.githubusercontent.com/utopia-models/resource-kit/main/.github/icon-512.png"
+   ],
+   "note": "README lockup, icon and social preview image (resource-kit#36)."
+  },
+  {
+   "surface": "GitHub eagle-eye-mobile",
+   "product": "Eagle Eye app",
+   "status": "pending: repo archived",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "The repo is archived on GitHub (read-only), so the push was refused; the live app assets are in fleet eagle/mobile."
+  },
+  {
+   "surface": "GitHub org avatar",
+   "product": "Utopia Models",
+   "status": "not changed",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "Left as is, by instruction."
+  },
+  {
+   "surface": "Social avatars, email signatures",
+   "product": "Eagle Eye, Eagle Live",
+   "status": "pending",
+   "before": null,
+   "after": null,
+   "live": [],
+   "note": "Account settings, not repos (inventory rows); not changed in this pass."
+  }
+ ]
+}
