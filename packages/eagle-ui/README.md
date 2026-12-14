@@ -15,6 +15,6 @@ It holds no colour of its own; gold never appears (gold lives only in the utopia
 | Logo options (draft, not shipped) | `logo/options/`, `pages/eagle-ui/logos/` | https://brand.utopiamodels.ai/eagle-ui/logos/ |
 
 Install in an app: `npm i https://brand.utopiamodels.ai/v1/eagle-ui/eagle-ui-<version>.tgz`. The tarball is immutable per version:
-any change to `src/` bumps `version` in `package.json` (CI builds the new tarball beside the old ones' consumers).
+any change to `src/` bumps `version` in `package.json` and runs `npm run release -w @utopia-models/eagle-ui`, which freezes the tarball and CSS into `releases/` (committed) so every published version stays served.
 
 Change a look here, in the component, never in one page. Tests: `npm test -w @utopia-models/eagle-ui`.

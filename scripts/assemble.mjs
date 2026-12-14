@@ -1,5 +1,5 @@
 // assemble.mjs: dist/site = Storybook (root) + v1/ (sand.js, tokens.css, tokens.json, fonts/, templates/<name>.json) + worker.js's static dir.
-import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 mkdirSync("dist/site/v1/templates", { recursive: true });
@@ -7,12 +7,12 @@ cpSync("packages/tokens/dist", "dist/site/v1", { recursive: true });
 // Eagle UI (packages/eagle-ui): the sheet at /v1/eagle-ui.css, the npm package as an immutable versioned tarball (React and React Native
 // apps install it by URL), the lint, and the docs page at /eagle-ui/ (logo options at /eagle-ui/logos/ come from pages/).
 const eui = JSON.parse(readFileSync("packages/eagle-ui/package.json", "utf8"));
-mkdirSync(`dist/site/v1/eagle-ui/${eui.version}`, { recursive: true });
+// every released version (packages/eagle-ui/releases, frozen by `npm run release -w @utopia-models/eagle-ui`) stays served
+mkdirSync("dist/site/v1/eagle-ui", { recursive: true });
+cpSync("packages/eagle-ui/releases", "dist/site/v1/eagle-ui", { recursive: true });
+if (!existsSync(`packages/eagle-ui/releases/eagle-ui-${eui.version}.tgz`)) throw new Error(`eagle-ui ${eui.version} is not released: npm run release -w @utopia-models/eagle-ui`);
 cpSync("packages/eagle-ui/src/eagle-ui.css", "dist/site/v1/eagle-ui.css");
-cpSync("packages/eagle-ui/src/eagle-ui.css", `dist/site/v1/eagle-ui/${eui.version}/eagle-ui.css`);
 cpSync("packages/eagle-ui/lint/eagle-ui-lint.mjs", "dist/site/v1/eagle-ui/eagle-ui-lint.mjs");
-execFileSync("npm", ["pack", "--silent", "--pack-destination", resolve("dist/site/v1/eagle-ui")], { cwd: "packages/eagle-ui", stdio: ["ignore", "ignore", "inherit"] });
-renameSync(`dist/site/v1/eagle-ui/utopia-models-eagle-ui-${eui.version}.tgz`, `dist/site/v1/eagle-ui/eagle-ui-${eui.version}.tgz`);
 mkdirSync("dist/site/eagle-ui", { recursive: true });
 cpSync("packages/eagle-ui/docs/index.html", "dist/site/eagle-ui/index.html");
 cpSync("packages/eagle-ui/docs/examples.js", "dist/site/eagle-ui/examples.js");
