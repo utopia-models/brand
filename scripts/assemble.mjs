@@ -1,12 +1,26 @@
 // assemble.mjs: dist/site = Storybook (root) + v1/ (sand.js, tokens.css, tokens.json, fonts/, templates/<name>.json) + worker.js's static dir.
-import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 mkdirSync("dist/site/v1/templates", { recursive: true });
 cpSync("packages/tokens/dist", "dist/site/v1", { recursive: true });
+// Eagle UI (packages/eagle-ui): the sheet at /v1/eagle-ui.css, the npm package as an immutable versioned tarball (React and React Native
+// apps install it by URL), the lint, and the docs page at /eagle-ui/ (logo options at /eagle-ui/logos/ come from pages/).
+const eui = JSON.parse(readFileSync("packages/eagle-ui/package.json", "utf8"));
+mkdirSync(`dist/site/v1/eagle-ui/${eui.version}`, { recursive: true });
+cpSync("packages/eagle-ui/src/eagle-ui.css", "dist/site/v1/eagle-ui.css");
+cpSync("packages/eagle-ui/src/eagle-ui.css", `dist/site/v1/eagle-ui/${eui.version}/eagle-ui.css`);
+cpSync("packages/eagle-ui/lint/eagle-ui-lint.mjs", "dist/site/v1/eagle-ui/eagle-ui-lint.mjs");
+execFileSync("npm", ["pack", "--silent", "--pack-destination", resolve("dist/site/v1/eagle-ui")], { cwd: "packages/eagle-ui", stdio: ["ignore", "ignore", "inherit"] });
+renameSync(`dist/site/v1/eagle-ui/utopia-models-eagle-ui-${eui.version}.tgz`, `dist/site/v1/eagle-ui/eagle-ui-${eui.version}.tgz`);
+mkdirSync("dist/site/eagle-ui", { recursive: true });
+cpSync("packages/eagle-ui/docs/index.html", "dist/site/eagle-ui/index.html");
+cpSync("packages/eagle-ui/docs/examples.js", "dist/site/eagle-ui/examples.js");
 for (const n of readdirSync("templates", { withFileTypes: true }).filter((d) => d.isDirectory())) {
   cpSync(`templates/${n.name}/page.json`, `dist/site/v1/templates/${n.name}.json`);
 }
 cpSync("scripts/brand-lint.mjs", "dist/site/v1/brand-lint.mjs");
-writeFileSync("dist/site/v1/index.json", JSON.stringify({ name: "@utopia-models/brand", files: ["sand.js", "tokens.css", "tokens.json", "fonts/geist-variable.woff2", "fonts/geist-mono-variable.woff2", "fonts/archivo-600-latin.woff2"], templates: readdirSync("templates", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) }, null, 2) + "\n");
+writeFileSync("dist/site/v1/index.json", JSON.stringify({ name: "@utopia-models/brand", files: ["sand.js", "tokens.css", "tokens.json", "eagle-ui.css", `eagle-ui/eagle-ui-${eui.version}.tgz`, "eagle-ui/eagle-ui-lint.mjs", "fonts/geist-variable.woff2", "fonts/geist-mono-variable.woff2", "fonts/archivo-600-latin.woff2"], templates: readdirSync("templates", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) }, null, 2) + "\n");
 // a plain-HTML page template a consumer can copy: content in page.json, design from the CDN
 const html = (name) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0a0a">
