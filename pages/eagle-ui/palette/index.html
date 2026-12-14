@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eagle palette</title>
+<meta name="description" content="Clear sky, the Eagle products palette: one official blue (cyan 9) shared by the logo and the UI, jade and ruby status colours matched to it, light and dark.">
+<link rel="stylesheet" href="/v1/tokens.css">
+<link rel="stylesheet" href="/v1/eagle-tokens.css">
+<link rel="stylesheet" href="/v1/eagle-ui.css">
+<style>
+  /* page chrome only; every colour is a token (var()), hex labels are read from the live tokens by the script below */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 16px 64px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 24px; }
+  .mode { background: var(--eui-bg); color: var(--eui-ink); border: 1px solid var(--eui-line); border-radius: 16px; padding: 20px; }
+  .mode h2 { margin: 0 0 16px; font: 600 16px/24px var(--eui-sans); }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .chip { border-radius: 10px; overflow: hidden; border: 1px solid var(--eui-line); }
+  .chip i { display: block; height: 56px; }
+  .chip b { display: block; padding: 6px 8px 0; font: 500 12px/16px var(--eui-sans); }
+  .chip code { display: block; padding: 0 8px 6px; font: 400 11px/16px var(--eui-mono); color: var(--eui-ink-2); }
+  .greys { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: -8px 0 20px; }
+  .greys i { height: 20px; border-radius: 3px; }
+  .lab { font: 500 12px/16px var(--eui-mono); color: var(--eui-ink-3); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+  .mark { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .mark svg { width: 40px; height: 40px; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .solid { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; font: 500 13px/20px var(--eui-sans); color: var(--eagle-color-accent-ink); }
+</style>
+</head>
+<body class="eui-root">
+<main class="wrap">
+  <h1 style="margin:0;font:600 32px/40px var(--eui-sans);letter-spacing:-.03em">Clear sky: the Eagle palette</h1>
+  <p class="eui-muted" style="max-width:760px">One official Eagle blue, <b>cyan 9</b>, the same hex in the logo and the UI, in light and dark. Green and red are matched to it: Radix <b>jade</b> (as cool and as saturated as the cyan) and Radix <b>ruby</b> (the cool red). Warning is Radix orange, below the gold band. Greys are Radix slate. Every text pair passes WCAG 2.2 AA, tested in CI. Copied from <a class="eui-link" href="https://www.radix-ui.com/colors">Radix Colors</a> and its <a class="eui-link" href="https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette">palette composition guide</a>. Tokens: <a class="eui-link" href="/v1/eagle-tokens.css">/v1/eagle-tokens.css</a>.</p>
+  <div class="modes" id="modes"></div>
+</main>
+<template id="mode">
+  <section class="mode eui">
+    <h2></h2>
+    <div class="mark">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill:var(--eagle-slate-1)"/><path d="M6 52 22 26 38 52Z M26 52 42 26 58 52Z" style="fill:var(--eagle-slate-12)"/><circle cx="32" cy="16" r="9" style="fill:var(--eagle-color-accent)"/><circle cx="33.5" cy="16" r="3" style="fill:var(--eagle-slate-1)"/></svg>
+      <span style="font:600 18px/24px var(--eui-sans)">Eagle Eye</span>
+    </div>
+    <p class="lab">Colours</p>
+    <div class="sw">
+      <div class="chip"><i data-v="--eagle-color-accent"></i><b>Blue (official)</b><code data-v="--eagle-color-accent"></code></div>
+      <div class="chip"><i data-v="--eagle-color-success"></i><b>Green, jade</b><code data-v="--eagle-color-success"></code></div>
+      <div class="chip"><i data-v="--eagle-color-error"></i><b>Red, ruby</b><code data-v="--eagle-color-error"></code></div>
+      <div class="chip"><i data-v="--eagle-color-warning"></i><b>Warning</b><code data-v="--eagle-color-warning"></code></div>
+    </div>
+    <p class="lab">Greys (slate 1-12)</p>
+    <div class="greys"></div>
+    <p class="lab">On an Eagle Eye row</p>
+    <div class="eui-list">
+      <div class="eui-row"><div class="eui-row__top"><p class="eui-row__title">Canadian ID authenticity project (AI/ML)</p><span class="eui-row__aside"><span class="eui-badge eui-badge--outline">Upwork</span><span class="eui-row__id">#0077</span></span></div>
+        <p class="eui-row__meta">Upwork client · Canada · Posted 18:28 · Fixed $75</p>
+        <div class="eui-row__status"><span class="eui-badge eui-badge--blue">Engaged</span> <span class="eui-badge eui-badge--green">Replied</span> <span class="eui-badge eui-badge--red">Bounced</span></div></div>
+    </div>
+    <div class="eui-btn-row" style="margin-top:16px"><button class="eui-btn" type="button">Open Eagle Eye</button><button class="eui-btn eui-btn--secondary" type="button">See the demo</button><button class="eui-btn eui-btn--error" type="button">Delete</button></div>
+    <div class="status"><span class="solid" data-bg="--eagle-color-success-solid">Sent</span><span class="solid" data-bg="--eagle-color-error-solid">Failed</span><span class="solid" data-bg="--eagle-color-accent">Recording</span></div>
+    <div class="eui-note eui-note--success" style="margin-top:12px">Proposal sent. 3 replies this week.</div>
+    <div class="eui-note eui-note--error" style="margin-top:8px">2 emails bounced.</div>
+  </section>
+</template>
+<script>
+  const host = document.getElementById("modes"), tpl = document.getElementById("mode");
+  for (const m of ["dark", "light"]) {
+    const n = tpl.content.firstElementChild.cloneNode(true);
+    n.dataset.theme = m; n.querySelector("h2").textContent = m === "dark" ? "Dark" : "Light";
+    const g = n.querySelector(".greys");
+    for (let i = 1; i <= 12; i++) { const s = document.createElement("i"); s.style.background = `var(--eagle-slate-${i})`; g.append(s); }
+    host.append(n);
+    for (const el of n.querySelectorAll("i[data-v]")) el.style.background = `var(${el.dataset.v})`;
+    for (const el of n.querySelectorAll("[data-bg]")) el.style.background = `var(${el.dataset.bg})`;
+    for (const el of n.querySelectorAll("code[data-v]")) el.textContent = getComputedStyle(n).getPropertyValue(el.dataset.v).trim();
+  }
+</script>
+</body>
+</html>
