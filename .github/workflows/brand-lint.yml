@@ -28,6 +28,9 @@ jobs:
           else curl -fsSL https://raw.githubusercontent.com/utopia-models/brand/main/scripts/brand-lint.mjs -o "$RUNNER_TEMP/brand-lint.mjs"; fi
       - name: No gold, no local colours
         run: node "$RUNNER_TEMP/brand-lint.mjs" --root .
+      - name: brand-lint fixtures (gold band, UTO-19958)
+        if: github.repository == 'utopia-models/brand'
+        run: node --test scripts/brand-lint.test.mjs
       - name: Eagle mark archive is append-only
         if: github.repository == 'utopia-models/brand' && github.event_name == 'pull_request'
         run: git fetch --no-tags origin "${{ github.base_ref }}" --depth=200 && git fetch --deepen=200 && node scripts/archive-guard.mjs "origin/${{ github.base_ref }}"
