@@ -24,6 +24,9 @@ export function themeSource() {
       ? { fill: geist["gray-100"], line: geist["gray-alpha-400"], ink: geist["gray-1000"] }
       : { fill: geist[`${h}-100`], line: geist[`${h}-400`], ink: geist[`${h}-900`] }])),
     geist,
+    // the Eagle product palette (Pearl: Radix sand + violet, light and dark; tokens.json color.eagle, UTO-19582)
+    eagle: Object.fromEntries(["dark", "light"].map((m) => [m, Object.fromEntries(Object.entries(c.eagle[m]).filter(([k]) => !k.startsWith("$"))
+      .map(([k, x]) => [k.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()), "$value" in x ? v(x) : Object.values(x).map(v)]))])),
     space: { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, gutter: px(t.space.gutter) },
     radius: { control: px(t.radius.control), card: px(t.radius.card), sheet: 16, pill: px(t.radius.pill) },
     font: { sans: "Geist", mono: "Geist Mono", size: { xs: 12, sm: 13, md: 14, lg: 16, xl: 20, xxl: 24, figure: 32 }, weight: { body: "400", strong: "500", title: "600" } },

@@ -1,8 +1,8 @@
 {
   "name": "@utopia-models/eagle-ui",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "license": "Apache-2.0",
-  "description": "Eagle UI: the design system every Eagle surface uses (Eagle Eye web and app, Eagle Live, Agent Eagle, Eagle services). Components on the Utopia brand tokens (Vercel Geist dark); no colour of its own.",
+  "description": "Eagle UI: the design system every Eagle surface uses (Eagle Eye web and app, Eagle Live, Agent Eagle, Eagle services). Components on the Utopia brand tokens (Eagle Pearl palette); no colour of its own.",
   "main": "src/react/index.js",
   "types": "src/react/index.d.ts",
   "files": [
