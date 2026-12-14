@@ -1,0 +1,33 @@
+{
+ "id": "twin-r3/n46",
+ "live_option": "L9",
+ "num": 46,
+ "name": "#39 engraved",
+ "note": "#39 with fine engraved lines on the shadow faces and a triple horizon, like a banknote vignette.",
+ "eye": "E8a hunter",
+ "background": "#111113",
+ "two_blues": [
+  "#b6ecf7",
+  "#12677e"
+ ],
+ "official_blue": "#00a2c7",
+ "products": [
+  {
+   "id": "eye",
+   "name": "Eagle Eye"
+  },
+  {
+   "id": "live",
+   "name": "Eagle Live",
+   "live_option": "L9"
+  },
+  {
+   "id": "agent",
+   "name": "Agent Eagle"
+  },
+  {
+   "id": "kit",
+   "name": "Resource kit"
+  }
+ ]
+}
