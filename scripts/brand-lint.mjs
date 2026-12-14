@@ -90,14 +90,23 @@ const NAMED_GOLD = /(?<![\w$.-])(gold|goldenrod|darkgoldenrod|palegoldenrod|ligh
 const TW_GOLD = /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|from|via|to|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder)-(?:amber|yellow|orange)-\d{2,3}\b/g;
 const TOKEN_GOLD = /--[\w-]*(gold|amber|yellow)[\w-]*|--[\w-]*sand-(lit|spark)[\w-]*/gi;
 
-function lineOf(src, idx) { let n = 1; for (let i = 0; i < idx; i++) if (src.charCodeAt(i) === 10) n++; return n; }
+// line number by binary search over the newline offsets (one pass per file): a 1.7 MB single-file Worker with 7,000 colours
+// took minutes with a scan from 0 per hit
+const nlCache = new Map();
+function lineOf(src, idx) {
+  let nl = nlCache.get(src);
+  if (!nl) { nl = []; for (let i = src.indexOf('\n'); i >= 0; i = src.indexOf('\n', i + 1)) nl.push(i); nlCache.clear(); nlCache.set(src, nl); }
+  let lo = 0, hi = nl.length; while (lo < hi) { const m = (lo + hi) >> 1; if (nl[m] < idx) lo = m + 1; else hi = m; } return lo + 1;
+}
 
 function scan(src, file) {
   const hits = [];
   const isCode = /\.(tsx|jsx|ts|js|mjs|cjs|vue|svelte|astro|kt|kts|swift|dart)$/i.test(file);
   const lines = src.split('\n');
-  const skipLine = (idx) => {
-    const ln = lines[lineOf(src, idx) - 1] || '';
+  const skipCache = new Map(); // one regex pass per line, not per colour (a minified line can hold thousands)
+  const skipLine = (idx) => { const n = lineOf(src, idx); if (!skipCache.has(n)) skipCache.set(n, skipLineAt(n)); return skipCache.get(n); };
+  const skipLineAt = (n) => {
+    const ln = lines[n - 1] || '';
     return /brand-lint:\s*ignore-line/.test(ln) || /\b(href|xlink:href|src)=["']#/.test(ln) && !/(style|fill|stroke|color)=/.test(ln) || /url\(#/.test(ln) && !/#[0-9a-f]{6}/i.test(ln.replace(/url\(#[^)]*\)/g, ''));
   };
   for (const m of src.matchAll(HEX)) {
