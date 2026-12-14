@@ -45,3 +45,19 @@ product icon keylines (64 = 192 dp / 3). The pyramids are mirrored on one baseli
 Each product adds one badge in the top right: none, a live dot, a prompt badge or a stack badge. `gen-final.mjs` checks the baseline,
 mirror symmetry (within 0.5), the eye on the axis, equal clearances and badge clearance at every size including the 16 px grids. Round 3
 also sits at the top of https://brand.utopiamodels.ai/eagle-ui/explore/, the every-iteration page.
+
+Run 3 round 4, 2026-12-14 (UTO-19728): Tyler asked for "pyramids with real Giza proportions, wider than tall and symmetric, with a lit
+face and a shadow face ... glowing light from the eagle eye over the pyramids at sunrise". There are three directions: Twin Akhet,
+Giza dawn and Rising capstone. Each has a hero icon at 512/192 (gradient sky, glow, rays, sand-light particles, stone coursing) and flat
+32/16/mono/lockups, for all four products. `gen-final.mjs` checks the Giza slope (51.84 +/- 1 deg), symmetry about each pyramid's own
+axis, one horizon, no touching pyramids, eye and badge clearance, and no gradients below hero size; the 16 px pixel grids are checked
+the same way. Round 3 is archived at pages/eagle-ui/final/r3/. Recraft was not used: there is no key in the vault yet (job fleet-481k2 is open).
+
+## What worked
+
+- Hand-built SVG from code, with many directions on one sheet. Tyler, 12-14: "when you gave the 14 directions, the SVG made from code,
+  they actually look really good. The 14 suggestions actually were really, really good." Keep this method: finals are code SVG
+  (generator + checks). Recraft or another tool is optional and only for exploration.
+- Round 4: Eagle Live gets no red and no recording dot. Tyler, 12-14: "I don't like the red component at the top ... I don't really
+  like the red." Eagle Live's element is broadcast arcs from the eye in the official blue. `gen-final.mjs` fails if any product element is
+  red or ruby.
