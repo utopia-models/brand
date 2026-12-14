@@ -38,3 +38,10 @@ Run 3 v2, 2026-12-14 (UTO-19728): Tyler: "let's try to create some designs where
 stay as is" (rejected design R-07). The three variants were redrawn with whole pyramids and the eye above or between them. `gen-final.mjs`
 enforces R-07 and fails the run if any pyramid is not a plain triangle, the eye comes within 1.5 units of a pyramid, an SVG has a
 clip-path or mask, or a 16 px pyramid is not whole or touches the eye.
+
+Run 3 round 3, 2026-12-14 (UTO-19728): Tyler said the pyramids did not line up with the blue eye. He leans to Flat (with Bold as
+the second option) and wants the family covered: Eagle Eye, Eagle Live, Agent Eagle and Resource kit. Both weights are now drawn on Material's
+product icon keylines (64 = 192 dp / 3). The pyramids are mirrored on one baseline, the sun sits on the centre axis, and every gap is 4 units.
+Each product adds one badge in the top right: none, a live dot, a prompt badge or a stack badge. `gen-final.mjs` checks the baseline,
+mirror symmetry (within 0.5), the eye on the axis, equal clearances and badge clearance at every size including the 16 px grids. Round 3
+also sits at the top of https://brand.utopiamodels.ai/eagle-ui/explore/, the every-iteration page.
