@@ -33,3 +33,8 @@ simplification, 16 px first). Lockups copy Linear's mark + sentence-case wordmar
 favicons are hand-drawn pixel grids (`PIX` in the generator), not downscales. Regenerate:
 `mkdir -p /tmp/mt && (cd /tmp/mt && npm i fontkit@2 sharp@0.33 @radix-ui/colors@3 geist@1) && node eagle-ui-work/logo-design/gen-final.mjs /tmp/mt .`
 Writes `pages/eagle-ui/final/` (marks.json, per-variant SVG + 512/192/32/16 PNG) and drafts in `packages/eagle-ui/logo/final/`.
+
+Run 3 v2, 2026-12-14 (UTO-19728): Tyler: "let's try to create some designs where you're not indenting the pyramids and the pyramids
+stay as is" (rejected design R-07). The three variants were redrawn with whole pyramids and the eye above or between them. `gen-final.mjs`
+enforces R-07 and fails the run if any pyramid is not a plain triangle, the eye comes within 1.5 units of a pyramid, an SVG has a
+clip-path or mask, or a 16 px pyramid is not whole or touches the eye.

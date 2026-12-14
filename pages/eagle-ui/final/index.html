@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 8px;b
 .scroll{overflow-x:auto}
 </style></head><body><main>
 <h1>Eagle Eye: the final mark</h1>
-<p class="lede">Final round for concept c05, <b>Akhet eye</b>: Utopia's Akhet (two peaks with the sun between them) where the sun is an eagle's eye. Three refinements, each copied from a named, proven logo system, all in the <b>Clear sky</b> palette (Radix Colors slate + cyan). Every size below is shown at its real pixel size. Pick one; it then ships into <code>packages/eagle-ui/logo/</code> and every Eagle surface.</p>
+<p class="lede">Final round for concept c05, <b>Akhet eye</b>: Utopia's Akhet (two peaks with the sun between them) where the sun is an eagle's eye. <b>Round 2: the pyramids stay whole.</b> No notch, indent, gap or cut in any pyramid (rejected design R-07); the eye sits above the pyramids or in the clear space between them, and the falcon tear-line stays inside the eye. Three refinements, each copied from a named, proven logo system, all in the <b>Clear sky</b> palette (Radix Colors slate + cyan). Every size below is shown at its real pixel size. Pick one; it then ships into <code>packages/eagle-ui/logo/</code> and every Eagle surface.</p>
 <p class="sub">Earlier rounds: <a href="../explore/">wide exploration (14 directions)</a> · <a href="../falcon/">falcon to eagle</a>. Data: <a href="marks.json">marks.json</a>.</p>
 
 <h2>The three</h2>
@@ -79,7 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 8px;b
 <div class="scroll"><table><thead><tr><th>Variant</th><th>Copied from</th><th>What was copied</th><th>Falcon element kept</th></tr></thead><tbody id="prior"></tbody></table></div>
 
 <h2>How it was made</h2>
-<p class="sub">Hand-authored geometry in code: <code>eagle-ui-work/logo-design/gen-final.mjs</code> (circles and straight lines only, colours read from the Radix Colors package, wordmark outlined from the Geist font, PNGs rasterised with sharp). Drafts: <code>packages/eagle-ui/logo/final/</code>. No gold, yellow or amber anywhere (brand-lint rule G).</p>
+<p class="sub">Hand-authored geometry in code: <code>eagle-ui-work/logo-design/gen-final.mjs</code> (circles and straight lines only, colours read from the Radix Colors package, wordmark outlined from the Geist font, PNGs rasterised with sharp). The generator refuses to write a mark that breaks R-07: every pyramid must be a plain three-corner triangle, the eye's bounding circle must clear every pyramid by 1.5 units, no clip-path or mask on any mark, and at 16 px each pyramid must be one widening run per row with no eye pixel touching it. Drafts: <code>packages/eagle-ui/logo/final/</code>. No gold, yellow or amber anywhere (brand-lint rule G).</p>
 </main>
 <script>
 const $=(s)=>document.querySelector(s);
