@@ -32,6 +32,10 @@ export function roles(mode) {
     // pairing Radix gives for cool accents (https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette)
     success: step("jade", 11), warning: dark ? step("warn", 11) : step("warn", 12), error: step("ruby", 11),
     "success-solid": step("jade", 9), "error-solid": step("ruby", 9),
+    // the Eagle mark #46 (#39 Horizon two-tone, engraved; Tyler 12-14 "ship 4639 engraved as the eagle logo"): the eye's two
+    // blues, top to bottom, the same in both modes because the mark always sits on its own dark tile (mark-tile). Flat sizes
+    // (16/32 px, mono) use the official blue, accent.
+    "mark-light": eagle.modes.dark.cyan[11], "mark-deep": eagle.modes.dark.cyan[6], "mark-tile": eagle.modes.dark.slate[0],
   };
 }
 

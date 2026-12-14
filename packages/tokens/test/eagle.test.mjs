@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MODES, checks, vars, roles, eagle } from "../eagle.mjs";
+import { MODES, checks, vars, roles, eagle, contrast } from "../eagle.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 
 for (const mode of MODES) {
@@ -45,4 +45,16 @@ test("every --uto-color-geist-* name tokens.css defines (bar amber) is re-pointe
   const css = readFileSync(join(here, "../dist/tokens.css"), "utf8");
   const names = [...new Set([...css.matchAll(/(--uto-color-geist-[a-z0-9-]+)\s*:/g)].map((m) => m[1]))].filter((n) => !/amber/.test(n));
   for (const mode of MODES) { const v = vars(mode); assert.deepEqual(names.filter((n) => !(n in v)), [], mode); }
+});
+
+test("Eagle mark #46: the two blues are Radix cyan dark 12 and 7 on the dark tile, in both modes, and read against the tile", () => {
+  for (const mode of MODES) { const r = roles(mode);
+    assert.equal(r["mark-light"], eagle.modes.dark.cyan[11]); assert.equal(r["mark-deep"], eagle.modes.dark.cyan[6]); assert.equal(r["mark-tile"], eagle.modes.dark.slate[0]);
+    // WCAG 2.2 1.4.11: the eye's light half carries its outline (>= 3:1); the two blues stay distinct from each other (>= 3:1);
+    // the flat favicon eye is the official blue (>= 3:1). The deep end alone is 2.93:1 on the tile, held only by the lower rim.
+    assert.ok(contrast(r["mark-light"], r["mark-tile"]) >= 3); assert.ok(contrast(r["mark-light"], r["mark-deep"]) >= 3); assert.ok(contrast(r.accent, r["mark-tile"]) >= 3);
+    assert.equal(contrast(r["mark-deep"], r["mark-tile"]), 2.93);
+  }
+  // the UI accent stays the official blue
+  for (const mode of MODES) assert.equal(roles(mode).accent, eagle.modes[mode].cyan[8]);
 });

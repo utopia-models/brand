@@ -108,3 +108,11 @@ still not nearly good enough yet", "I also like 21 ... I also like 20 ... the sp
 **Eyes:** 15 eye bases with emotion (focused, fierce, calm, wise, alert, falcon, hooded, hunter, side glance, hypnotic, sage, gentle,
 proud, determined, curious), each in two variants. No two new items share an eye; the generator checks this.
 Paper eye discs must stay inside the eye circle. R-07 and R-08 still apply.
+
+## Shipped: #46 (#39 engraved), 2026-12-14
+
+Tyler: "Let's go with 39 Horizon two-tone blue, but I want everything saved because I may change things up later", then "let's go
+with 4639" and "ship 4639 engraved as the eagle logo". Every round is frozen in `pages/eagle-ui/archive/`, with a tag `eagle-mark-<id>`
+for each; `scripts/archive-guard.mjs` keeps the archive append-only in CI. `current` is `twin-r3/n46`. Its kit is in
+`packages/eagle-ui/logo/marks/twin-r3-n46/` (`gen-twin.mjs --kit 46`). `rollout.mjs` writes `packages/eagle-ui/logo/current/` and copies
+the files into other repos per `rollout-targets.json`.

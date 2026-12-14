@@ -1,0 +1,18 @@
+{
+ "about": "Where the current Eagle mark goes. `from` is a file in packages/eagle-ui/logo/current/ (written by rollout.mjs); `path` is relative to the repo clone. Run: node rollout.mjs <tools> <repo>=<clone> ...",
+ "repos": {
+  "fleet": [
+   { "path": "eagle/mobile/assets/icon.png", "from": "icon-1024.png" },
+   { "path": "eagle/mobile/assets/icon-foreground.png", "from": "adaptive-foreground-1024.png" },
+   { "path": "eagle/mobile/assets/icon-mono.png", "from": "adaptive-mono-1024.png" },
+   { "path": "eagle/server/web/icon.svg", "from": "icon.svg" },
+   { "path": "eagle/server/web/icon-192.png", "from": "icon-192.png" },
+   { "path": "eagle/server/web/icon-512.png", "from": "icon-512.png" },
+   { "path": "eagle/server/web/icon-maskable.png", "from": "maskable-512.png" },
+   { "path": "eagle/server/web/favicon.ico", "from": "favicon.ico" },
+   { "path": "eagle/ui/static/favicon.ico", "from": "favicon.ico" },
+   { "path": "eagle/ui/static/favicon.svg", "from": "favicon.svg" },
+   { "path": "eagle/ui/static/icons/apple-touch-icon.png", "from": "apple-touch-icon.png" }
+  ]
+ }
+}

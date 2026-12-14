@@ -1,5 +1,7 @@
 {
   "about": "Every Eagle mark round, frozen. Each entry points at a frozen folder served at brand.utopiamodels.ai/eagle-ui/archive/<id>/ and a git tag. Never overwritten; new rounds get new ids.",
+  "current": "twin-r3/n46",
+  "current_note": "Tyler 12-14 ~18:12Z: \"let's go with 4639\" (#46, #39 engraved; the sheet label read \"46 · 39 engraved\"). Switch = change this id, run eagle-ui-work/logo-design/rollout.mjs, ship the targets.",
   "rounds": [
     {
       "id": "logos-r0",

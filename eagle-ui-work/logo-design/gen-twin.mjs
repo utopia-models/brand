@@ -9,7 +9,7 @@
 // and R-08 (no static beams, no cheap glow) are checked for every item.
 // usage: node gen-twin.mjs <tools dir> <repo root>   (tools dir: `npm i sharp@0.33 @radix-ui/colors@3`)
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
-const [toolsDir, root] = process.argv.slice(2);
+const [toolsDir, root, flag, kitNum] = process.argv.slice(2); // `--kit <num>`: write only the logo kit of one item (rollout.mjs)
 const req = createRequire(path.resolve(toolsDir, 'node_modules', 'x.js'));
 const RX = req('@radix-ui/colors'), sharp = req('sharp');
 const c = (name, step, dark = true) => RX[name + (dark ? 'Dark' : '')][name + step];
@@ -364,6 +364,34 @@ function fav16(v, mem) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${rects}</svg>`;
 }
 
+// ---------- logo kit: everything one mark needs to ship (read by rollout.mjs) ----------
+// usage: node gen-twin.mjs <tools dir> <repo root> --kit <num>  ->  packages/eagle-ui/logo/marks/twin-r3-n<num>/
+if (flag === '--kit') {
+  const v = V.find((x) => x.num === +kitNum); if (!v) throw new Error(`no twin item #${kitNum}`);
+  const font = req('fontkit').openSync(path.resolve(toolsDir, 'node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf'));
+  const word = (text, size) => { const run = font.layout(text), sc = size / font.unitsPerEm; let x = 0, d = ''; run.glyphs.forEach((gl, i) => { d += gl.path.scale(sc, -sc).translate(x, 0).toSVG(); x += run.positions[i].xAdvance * sc - 0.02 * size; }); return { d, w: x + 0.02 * size }; };
+  const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const kd = path.join(root, `packages/eagle-ui/logo/marks/twin-r3-n${v.num}`); fs.rmSync(kd, { recursive: true, force: true }); fs.mkdirSync(kd, { recursive: true });
+  const W = (n, x) => fs.writeFileSync(path.join(kd, n), x + '\n'); const ink = { dark: c('slate', 12), light: c('slate', 12, false) };
+  for (const mem of MEMBERS) {
+    const hero = render(v, mem), flat = render(v, mem, { flat: true });
+    W(`hero-${mem.id}.svg`, hero); W(`flat-${mem.id}.svg`, flat); W(`fav16-${mem.id}.svg`, fav16(v, mem));
+    for (const m of ['dark', 'light']) { const wd = word(mem.name, 22), Wd = Math.ceil(32 + 10 + wd.w + 2);
+      W(`lockup-${mem.id}-${m}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Wd} 40" width="${Wd}" height="40"><svg x="0" y="4" width="32" height="32" viewBox="0 0 64 64">${inner(flat)}</svg><path fill="${ink[m]}" transform="translate(42 ${f(20 + 22 * 0.36)})" d="${wd.d}"/></svg>`); }
+    const big = word(mem.name, 96), sub = word('Utopia Models', 34);
+    W(`og-${mem.id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><rect width="1200" height="630" fill="${c('slate', 1)}"/><svg x="110" y="165" width="300" height="300" viewBox="0 0 64 64">${inner(hero)}</svg><path fill="${c('slate', 12)}" transform="translate(470 ${f(315 + 96 * 0.36)})" d="${big.d}"/><path fill="${c('slate', 11)}" transform="translate(472 ${f(400 + 34 * 0.36)})" d="${sub.d}"/></svg>`);
+  }
+  // monochrome: pyramids + eye (disk, opening hole, iris, pupil hole), one ink, even-odd
+  const g = twin(v.geo), e = v.eyeP, [cx, cy] = g.s, r = g.r, q = (x, y) => P([cx + x * r / 12, cy + y * r / 12]);
+  const opening = e.open === 'almond' ? `M${q(-9.5, -1.5)}L${q(9.5, -4)}C${q(9, 3)} ${q(5, 6.5)} ${q(0, 6.5)}C${q(-5, 6.5)} ${q(-9, 3.5)} ${q(-9.5, -1.5)}Z` : circ(cx, cy, r * (e.ro || 0.6));
+  const ic = [cx + (e.dx || 0) * r, cy + (e.dy || 0) * r];
+  W('mono.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="currentColor"><path d="${g.ps.map((p) => poly(p.tri)).join('')}"/>${v.horizon ? `<path d="M6 ${f(g.horizon - 0.5)}H58v1H6Z"/>` : ''}<g${e.tilt ? ` transform="rotate(${e.tilt} ${f(cx)} ${f(cy)})"` : ''}><path fill-rule="evenodd" d="${circ(cx, cy, r)}${opening}${circ(...ic, r * e.iris)}${circ(...ic, r * e.pupil)}"/></g></g></svg>`);
+  // Android adaptive icon foreground (108 dp canvas, glyph inside the 66 dp safe circle), transparent; background = slate 1
+  const glyph = inner(render(v, MEMBERS[0], { flat: true })).replace(/<rect width="64" height="64" rx="14" fill="[^"]+"\/>/, '');
+  W('adaptive-foreground.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g transform="translate(25.2 25.2) scale(0.9)">${glyph}</g></svg>`);
+  W('kit.json', JSON.stringify({ id: `twin-r3/n${v.num}`, num: v.num, name: v.name, note: v.note, eye: e ? `${e.vid} ${e.name}` : null, background: c('slate', 1), two_blues: v.shade?.lin || null, official_blue: c('cyan', 9), products: MEMBERS.map((m) => ({ id: m.id, name: m.name })) }, null, 1));
+  console.log('kit', kd); process.exit(0);
+}
 const dir = path.join(root, 'pages/eagle-ui/twin'); fs.mkdirSync(dir, { recursive: true }); // index.html is hand-written: keep it
 for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory() && /^[vn]\d+-/.test(e.name)) fs.rmSync(path.join(dir, e.name), { recursive: true });
 const png = (svg, px, out) => sharp(Buffer.from(svg), { density: 72 * px / 64 }).resize(px, px).png().toFile(out);

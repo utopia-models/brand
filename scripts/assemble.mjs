@@ -13,6 +13,8 @@ cpSync("packages/eagle-ui/releases", "dist/site/v1/eagle-ui", { recursive: true 
 if (!existsSync(`packages/eagle-ui/releases/eagle-ui-${eui.version}.tgz`)) throw new Error(`eagle-ui ${eui.version} is not released: npm run release -w @utopia-models/eagle-ui`);
 cpSync("packages/eagle-ui/src/eagle-ui.css", "dist/site/v1/eagle-ui.css");
 cpSync("packages/eagle-ui/lint/eagle-ui-lint.mjs", "dist/site/v1/eagle-ui/eagle-ui-lint.mjs");
+// the current Eagle mark (rounds.json "current", exported by eagle-ui-work/logo-design/rollout.mjs) at a stable URL for every surface
+cpSync("packages/eagle-ui/logo/current", "dist/site/v1/eagle-ui/logo", { recursive: true });
 mkdirSync("dist/site/eagle-ui", { recursive: true });
 cpSync("packages/eagle-ui/docs/index.html", "dist/site/eagle-ui/index.html");
 cpSync("packages/eagle-ui/docs/examples.js", "dist/site/eagle-ui/examples.js");
