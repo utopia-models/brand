@@ -1,0 +1,18 @@
+{
+  "about": "Every Eagle mark round, frozen. Each entry points at a frozen folder served at brand.utopiamodels.ai/eagle-ui/archive/<id>/ and a git tag. Never overwritten; new rounds get new ids.",
+  "rounds": [
+    {
+      "id": "twin-r3",
+      "title": "Eagle Mark Twin round 3 (#39 two-tone blue leads, 8 iterations, eye study, layered paper)",
+      "commit": "43cb5e9",
+      "git_tag": "eagle-mark-twin-r3",
+      "folder": "pages/eagle-ui/archive/twin-r3/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/twin-r3/",
+      "variants": "pages/eagle-ui/archive/twin-r3/variants.json",
+      "generator": "pages/eagle-ui/archive/twin-r3/gen-twin.mjs",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "why": "Tyler 12-14: \"is there any way that we can save Eagle Mark Twin round 3... the option that I pick right now, I may want to change later.\""
+    }
+  ]
+}
