@@ -50,10 +50,14 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:4px 6px;b
 .status{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:11px}.status span{border:1px solid var(--p-border);border-radius:999px;padding:2px 8px}
 .icons{display:flex;gap:10px;margin-top:10px;align-items:center}.icons svg{width:64px;height:64px;border-radius:14px}
 .tw{overflow-x:auto}
+.r3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.r3 .cc .fam img{width:100%;max-width:52px;height:auto;display:block;margin:0 auto 3px}.r3 .lock img{height:24px;width:auto;display:block}
 </style></head><body><main>
 <h1>Eagle Eye: wider exploration</h1>
 <p class="lede">Round 2. Fourteen genuinely different directions for the Eagle Eye mark, in colour, each shown as an app icon, a header and a favicon, with the family it makes for Eagle Live, Agent Eagle and Eagle services. Then four palettes chosen for where product brands are going, not for what ships today. Drawn from Utopia's own brand as its first product family. Nothing ships until a direction and a palette are picked.</p>
 
+<h2 id="round3">Round 3 (latest): the Eagle family on the Flat Akhet</h2>
+<p class="sub">Picked from c05 Akhet eye. The pyramids are whole and mirrored on one baseline, and the eye sits on the centre axis with equal gaps, drawn on Material's product icon keylines. Each product is the same mark plus one badge. Flat is the base and Bold is the second option. Full proof at real sizes: <a href="../final/">eagle-ui/final</a>. Rounds 1 and 2 stay below.</p>
+<div class="r3" id="r3"></div>
 <h2 id="utopia">1. What carries over from Utopia</h2>
 <p class="sub">Read from the live utopiamodels.ai front page, the brand package scenes (<code>packages/scenes</code>: cord, steps, pyramid, Giza, sun and rays, Akhet), the design language Tyler praised on 2026-11-13, and the 12-11 brand vision (hardware, Nothing look). Google Drive brand folders were not readable from this session.</p>
 <div class="grid2">
@@ -89,6 +93,13 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:4px 6px;b
 <h2 id="tools">4. Tools used this round</h2>
 <p class="sub">Code-drawn SVG from Radix Colors (free). Raster AI exploration was attempted on the tools we hold: Gemini image (no free image quota), OpenRouter (no image credit), Higgsfield (no credits). The Recraft API key (up to $20 on the 7800 card, authorized) is being set up as a fleet job; its vector explorations of the picked directions go on this page when it lands.</p>
 </main>
+<script>
+(async()=>{try{const M=await (await fetch('../final/marks.json')).json();const el=document.getElementById('r3');
+ el.innerHTML=M.weights.map(w=>{const F=w.members,e=F[0].files;return `<article class="cc"><div class="top"><div class="big"><img src="../final/${e['icon-192']}" width="112" height="112" alt="" style="border-radius:24px;display:block"></div><div><h3>${w.name}<span class="id">${w.base?'base':'option 2'}</span></h3><p>${w.what}</p></div></div>
+ <div class="bar"><span class="lock"><img src="../final/${e['lockup-dark']}" alt=""></span><nav><span>Leads</span></nav></div>
+ <div class="fam">${F.map(m=>`<div><img src="../final/${m.files['icon-192']}" alt="">${m.name}</div>`).join('')}</div>
+ <div class="fav">${F.map(m=>`<img src="../final/${m.files['favicon-16']}" width="16" height="16" alt=""><img src="../final/${m.files['favicon-32']}" width="32" height="32" alt="">`).join('')}</div></article>`}).join('');}catch(e){}})();
+</script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const sized=(svg,cls='')=>svg.replace('<svg ','<svg '+(cls?`class="${cls}" `:'')+'aria-hidden="true" ');

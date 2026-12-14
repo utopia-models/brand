@@ -1,112 +1,64 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eagle Eye final mark</title>
+<title>Eagle family mark</title>
+<link rel="icon" href="flat-eye/favicon-32.png">
 <link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
 <style>
 :root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
-main{max-width:1680px;margin:0 auto;padding:32px 16px 72px}
-h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:21px;font-weight:600;margin:44px 0 6px;letter-spacing:-.01em}h3{margin:0;font-size:17px;font-weight:600}
+main{max-width:1440px;margin:0 auto;padding:32px 16px 72px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:22px;font-weight:600;margin:44px 0 6px;letter-spacing:-.01em}h3{margin:0 0 8px;font-size:16px;font-weight:600}
 .lede,.sub{color:var(--ink2);line-height:1.55;font-size:15px;max-width:900px;margin:0 0 16px}.sub{font-size:14px}
 a{color:var(--uto-color-link)}code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
 .id{font:12px "Geist Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media (max-width:900px){.three{grid-template-columns:1fr}}
-.card{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}.card p b{color:var(--ink)}
-.card .hero{display:flex;gap:14px;align-items:center}.card .hero img{width:96px;height:96px;flex:none}
-.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
-.fig{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink2);min-width:0}
-.fig img{display:block;max-width:100%;height:auto}
-.real{image-rendering:auto}.zoom{image-rendering:pixelated}
-.pane{border-radius:12px;padding:16px;border:1px solid var(--line)}
-.pane.d{background:var(--d-bg);color:var(--d-text)}.pane.l{background:var(--l-bg);color:var(--l-text)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 16px;border-radius:8px;margin-bottom:8px}
-.bar.d{background:var(--d-bg);border:1px solid var(--d-border)}.bar.l{background:var(--l-bg);border:1px solid var(--l-border)}
-.bar nav{display:flex;gap:14px;font-size:13px}.bar.d nav{color:var(--d-muted)}.bar.l nav{color:var(--l-muted)}
-.bar img{height:40px;width:auto;display:block}
-.mono{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.mono span{display:inline-flex;width:64px;height:64px}.mono svg{width:64px;height:64px}
-/* fake browser */
-.br{border-radius:10px;overflow:hidden;border:1px solid var(--d-border);background:var(--d-surface);max-width:100%}
-.br.l{border-color:var(--l-border);background:var(--l-surface)}
-.tabs{display:flex;gap:2px;padding:8px 8px 0;background:var(--d-bg);overflow-x:auto}.br.l .tabs{background:var(--l-surface2)}
-.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;color:var(--d-muted);white-space:nowrap;min-width:0}
-.tab.on{background:var(--d-surface);color:var(--d-text)}.br.l .tab{color:var(--l-muted)}.br.l .tab.on{background:var(--l-bg);color:var(--l-text)}
-.tab img{width:16px;height:16px;display:block;flex:none}
-.url{margin:0;padding:8px 12px;font:12px "Geist Mono",monospace;color:var(--d-muted)}.br.l .url{color:var(--l-muted);background:var(--l-bg)}
-/* android home row */
-.home{border-radius:24px;padding:22px 14px 18px;background:var(--d-subtle);display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:420px}
-.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--d-text)}
-.app img,.app i{width:56px;height:56px;border-radius:50%;display:block}.app i{background:var(--d-surface)}
-.home.sq .app img,.home.sq .app i{border-radius:16px}
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:500}
-.scroll{overflow-x:auto}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:16px;min-width:0}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:900px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}.m p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.m .big{width:192px;max-width:100%;height:auto;display:block}
+.sizes{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;font-size:11px;color:var(--ink2)}.sizes div{display:flex;flex-direction:column;gap:4px;align-items:center}
+.zoom{image-rendering:pixelated}
+.lk{width:100%;border-radius:8px;padding:8px 10px;display:flex;align-items:center}.lk img{height:32px;width:auto;max-width:100%;display:block}
+.lk.d{background:var(--d-bg);border:1px solid var(--line)}.lk.l{background:var(--l-bg)}
+.mono{display:flex;gap:8px}.mono span{display:inline-flex;width:48px;height:48px;border-radius:8px;padding:4px}.mono svg{width:40px;height:40px}
+.mono .d{background:var(--d-bg);color:var(--d-text);border:1px solid var(--line)}.mono .l{background:var(--l-bg);color:var(--l-text)}
+.hero{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}.hero img{max-width:100%;height:auto;display:block}
+.home{border-radius:24px;padding:20px 14px 16px;background:var(--d-subtle);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--d-text);text-align:center}.app img{width:56px;height:56px;border-radius:50%;display:block}
+.br{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--d-surface);max-width:100%}
+.tabs{display:flex;gap:2px;padding:8px 8px 0;background:var(--d-bg);overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;color:var(--d-muted);white-space:nowrap;background:var(--d-bg)}.tab.on{background:var(--d-surface);color:var(--d-text)}
+.tab img{width:16px;height:16px;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:900px){.two{grid-template-columns:1fr}}
+ul.checks{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
 </style></head><body><main>
-<h1>Eagle Eye: the final mark</h1>
-<p class="lede">Final round for concept c05, <b>Akhet eye</b>: Utopia's Akhet (two peaks with the sun between them) where the sun is an eagle's eye. <b>Round 2: the pyramids stay whole.</b> No notch, indent, gap or cut in any pyramid (rejected design R-07); the eye sits above the pyramids or in the clear space between them, and the falcon tear-line stays inside the eye. Three refinements, each copied from a named, proven logo system, all in the <b>Clear sky</b> palette (Radix Colors slate + cyan). Every size below is shown at its real pixel size. Pick one; it then ships into <code>packages/eagle-ui/logo/</code> and every Eagle surface.</p>
-<p class="sub">Earlier rounds: <a href="../explore/">wide exploration (14 directions)</a> · <a href="../falcon/">falcon to eagle</a>. Data: <a href="marks.json">marks.json</a>.</p>
-
-<h2>The three</h2>
-<div class="three" id="cards"></div>
-
-<h2>App icon, 512 px</h2>
-<p class="sub">The real 512 × 512 PNG on the dark tile (Play Store listing size). On a narrow screen it scales down to fit.</p>
-<div class="row" id="i512"></div>
-
-<h2>App icon, 192 px</h2>
-<p class="sub">The Android launcher and web-manifest size.</p>
-<div class="row" id="i192"></div>
-
-<h2>Favicon, 32 and 16 px</h2>
-<p class="sub">Real raster PNGs at 1:1, then the same pixels enlarged 8× so each pixel is visible. The 16 px file is a separate drawing, hand-hinted on the pixel grid: each pixel holds one palette colour, no grey anti-aliasing, gaps at least one pixel.</p>
-<div class="three" id="fav"></div>
-
-<h2>Browser tab</h2>
-<div class="three" id="tabs"></div>
-
-<h2>Android home screen</h2>
-<p class="sub">At launcher size (56 px), in the circle mask Pixel phones use and in a rounded square.</p>
-<div class="three" id="home"></div>
-
-<h2>Header lockup</h2>
-<p class="sub">Mark plus the wordmark "Eagle Eye", outlined from Geist SemiBold, on dark and light. Lockup copied from Linear's mark-plus-sentence-case-wordmark (<a href="https://linear.app/brand">linear.app/brand</a>).</p>
-<div class="three" id="lock"></div>
-
-<h2>Monochrome</h2>
-<p class="sub">One SVG path, <code>fill="currentColor"</code>: the same file in ink on dark, ink on light and the accent.</p>
-<div class="three" id="mono"></div>
-
-<h2>Prior art</h2>
-<div class="scroll"><table><thead><tr><th>Variant</th><th>Copied from</th><th>What was copied</th><th>Falcon element kept</th></tr></thead><tbody id="prior"></tbody></table></div>
-
-<h2>How it was made</h2>
-<p class="sub">Hand-authored geometry in code: <code>eagle-ui-work/logo-design/gen-final.mjs</code> (circles and straight lines only, colours read from the Radix Colors package, wordmark outlined from the Geist font, PNGs rasterised with sharp). The generator refuses to write a mark that breaks R-07: every pyramid must be a plain three-corner triangle, the eye's bounding circle must clear every pyramid by 1.5 units, no clip-path or mask on any mark, and at 16 px each pyramid must be one widening run per row with no eye pixel touching it. Drafts: <code>packages/eagle-ui/logo/final/</code>. No gold, yellow or amber anywhere (brand-lint rule G).</p>
+<h1>Eagle family mark</h1>
+<p class="lede">Round 3 of concept c05, <b>Akhet eye</b> (Utopia's Akhet: two pyramids with the sun between them, the sun an eagle's eye). <b>Flat</b> is the base and <b>Bold</b> is the second option. Both are redrawn on a keyline grid so the pyramids and the eye line up. The pyramids are whole and mirrored on one shared baseline. The eye sits on the centre axis, the same 4-unit gap from each pyramid as the pyramids are from each other. The same mark makes the whole family (<b>Eagle Eye</b>, <b>Eagle Live</b>, <b>Agent Eagle</b> and the <b>Resource kit</b>), each with one badge that never touches a pyramid.</p>
+<p class="sub">Every iteration so far: <a href="../explore/">explore (all 14 directions with their families, round 3 on top)</a> · <a href="../falcon/">falcon to eagle</a> · <a href="../logos/">first logo options</a>. Data: <a href="marks.json">marks.json</a>.</p>
+<div id="root"></div>
+<h2>Grid and checks</h2>
+<div class="card"><p class="sub" id="grid"></p><ul class="checks" id="checks"></ul>
+<p class="sub" style="margin-top:10px">The generator <code>eagle-ui-work/logo-design/gen-final.mjs</code> fails the run if any check breaks. Lockups copy Linear's mark plus sentence-case wordmark (<a href="https://linear.app/brand">linear.app/brand</a>), and the wordmarks are outlined from Geist SemiBold. The family badges follow the explore round-2 family system. Colours come from Radix Colors slate, cyan and red, with no gold.</p></div>
 </main>
 <script>
 const $=(s)=>document.querySelector(s);
 (async()=>{
- const M=await (await fetch('marks.json')).json();const V=M.variants;
- const root=document.documentElement.style;
- for(const m of ['dark','light'])for(const [k,v] of Object.entries(M.palette[m]))root.setProperty(`--${m[0]}-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}`,v);
- // derived surfaces for the mock chrome
- root.setProperty('--d-border','var(--uto-color-line)');root.setProperty('--l-border','var(--uto-color-line)');
- root.setProperty('--d-surface2','var(--d-subtle)');root.setProperty('--l-surface2','var(--l-subtle)');
- const L=(v)=>`<h3>${v.name}<span class="id">say "${v.say}"</span></h3>`;
- $('#cards').innerHTML=V.map(v=>`<article class="card" id="${v.id}"><div class="hero"><img src="${v.files['icon-192']}" alt="${v.name} app icon">${L(v)}</div>
-  <p>${v.what}</p><p><b>Falcon element:</b> ${v.falcon}</p><p><b>Copied from:</b> <a href="${v.prior_art.link}">${v.prior_art.name}</a>: ${v.prior_art.copy}.</p></article>`).join('');
- $('#i512').innerHTML=V.map(v=>`<div class="fig"><img class="real" src="${v.files['icon-512']}" width="512" height="512" alt="${v.name} 512">${v.name}</div>`).join('');
- $('#i192').innerHTML=V.map(v=>`<div class="fig"><img class="real" src="${v.files['icon-192']}" width="192" height="192" alt="${v.name} 192">${v.name}</div>`).join('');
- $('#fav').innerHTML=V.map(v=>`<div class="card">${L(v)}<div class="row">
-  <div class="fig"><img src="${v.files['favicon-32']}" width="32" height="32" alt="">32</div><div class="fig"><img src="${v.files['favicon-16']}" width="16" height="16" alt="">16</div>
-  <div class="fig"><img class="zoom" src="${v.files['favicon-32']}" width="128" height="128" alt="">32 at 4×</div><div class="fig"><img class="zoom" src="${v.files['favicon-16']}" width="128" height="128" alt="">16 at 8×</div></div></div>`).join('');
- const tab=(v,cls)=>`<div class="br ${cls}"><div class="tabs"><div class="tab on"><img src="${v.files['favicon-16']}" alt="">Leads · Eagle Eye</div><div class="tab">Inbox</div><div class="tab">Docs</div></div><p class="url">eagleeye.sh/leads</p></div>`;
- $('#tabs').innerHTML=V.map(v=>`<div class="card">${L(v)}${tab(v,'')}${tab(v,'l')}</div>`).join('');
- const home=(v,cls)=>`<div class="home ${cls}"><div class="app"><i></i>Phone</div><div class="app"><i></i>Messages</div><div class="app"><img src="${v.files['icon-192']}" alt="">Eagle Eye</div><div class="app"><i></i>Camera</div><div class="app"><i></i>Photos</div></div>`;
- $('#home').innerHTML=V.map(v=>`<div class="card">${L(v)}${home(v,'')}${home(v,'sq')}</div>`).join('');
- $('#lock').innerHTML=V.map(v=>`<div class="card">${L(v)}<div class="bar d"><img src="${v.files['lockup-dark']}" alt="${v.name} lockup on dark"><nav><span>Leads</span><span>Pricing</span></nav></div>
-  <div class="bar l"><img src="${v.files['lockup-light']}" alt="${v.name} lockup on light"><nav><span>Docs</span><span>Demo</span></nav></div></div>`).join('');
- $('#mono').innerHTML=V.map(v=>{const s=v.svg.mono.replace('<svg ','<svg aria-hidden="true" ');return `<div class="card">${L(v)}<div class="mono">
-  <div class="pane d"><span style="color:var(--d-text)">${s}</span></div><div class="pane l"><span style="color:var(--l-text)">${s}</span></div><div class="pane d"><span style="color:var(--d-accent)">${s}</span></div></div></div>`}).join('');
- $('#prior').innerHTML=V.map(v=>`<tr><td><b>${v.name}</b></td><td><a href="${v.prior_art.link}">${v.prior_art.name}</a></td><td>${v.prior_art.copy}</td><td>${v.falcon}</td></tr>`).join('');
+ const M=await (await fetch('marks.json')).json();const st=document.documentElement.style;
+ for(const m of ['dark','light'])for(const [k,v] of Object.entries(M.palette[m]))st.setProperty(`--${m[0]}-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}`,v);
+ $('#grid').innerHTML=`Grid: <a href="${M.grid.link}">${M.grid.name}</a>: ${M.grid.spec}.`;
+ $('#checks').innerHTML=M.checks.map(c=>`<li>${c}</li>`).join('');
+ $('#root').innerHTML=M.weights.map(w=>{const F=w.members,e=F[0];
+  return `<h2>${w.name}${w.base?' (base)':' (second option)'}<span class="id">say "${w.say}"</span></h2><p class="sub">${w.what}</p>
+  <div class="card"><h3>App icon at 512 and 192 px, favicon at 32 and 16 px (real size, then enlarged)</h3><div class="hero">
+   <img src="${e.files['icon-512']}" width="512" height="512" alt="${w.name} 512"><img src="${e.files['icon-192']}" width="192" height="192" alt="">
+   <div class="sizes"><div><img src="${e.files['favicon-32']}" width="32" height="32" alt="">32</div><div><img src="${e.files['favicon-16']}" width="16" height="16" alt="">16</div>
+   <div><img class="zoom" src="${e.files['favicon-32']}" width="128" height="128" alt="">32 ×4</div><div><img class="zoom" src="${e.files['favicon-16']}" width="128" height="128" alt="">16 ×8</div></div></div></div>
+  <h3 style="margin-top:18px">The family</h3><div class="fam">${F.map(m=>`<div class="card m"><h3>${m.name}</h3><p>Badge: ${m.badge}</p>
+   <img class="big" src="${m.files['icon-192']}" width="192" height="192" alt="${m.name} app icon">
+   <div class="sizes"><div><img src="${m.files['favicon-32']}" width="32" height="32" alt="">32</div><div><img src="${m.files['favicon-16']}" width="16" height="16" alt="">16</div><div><img class="zoom" src="${m.files['favicon-16']}" width="64" height="64" alt="">16 ×4</div></div>
+   <div class="lk d"><img src="${m.files['lockup-dark']}" alt="${m.name} lockup on dark"></div><div class="lk l"><img src="${m.files['lockup-light']}" alt="${m.name} lockup on light"></div>
+   <div class="mono"><span class="d">${m.svg.mono}</span><span class="l">${m.svg.mono}</span></div></div>`).join('')}</div>
+  <div class="two" style="margin-top:14px"><div class="card"><h3>Android home screen (56 px, circle mask)</h3><div class="home">${F.map(m=>`<div class="app"><img src="${m.files['icon-192']}" alt="">${m.name}</div>`).join('')}</div></div>
+   <div class="card"><h3>Browser tabs (16 px favicons)</h3><div class="br"><div class="tabs">${F.map((m,i)=>`<div class="tab ${i?'':'on'}"><img src="${m.files['favicon-16']}" alt="">${m.name}</div>`).join('')}</div></div></div></div>`}).join('');
  document.body.dataset.ready='1';
 })();
 </script></body></html>
