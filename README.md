@@ -4,6 +4,7 @@ The one source of how every Utopia surface looks: **Vercel Geist** (palette, typ
 
 - Storybook (every part, live): https://brand.utopiamodels.ai
 - Static bundle for plain HTML pages: `https://brand.utopiamodels.ai/v1/{tokens.css,sand.js}`
+- Eagle products (Eagle Eye, Eagle Live, Agent Eagle): add `https://brand.utopiamodels.ai/v1/eagle-tokens.css` after tokens.css: the Clear sky palette (Radix slate + cyan, light and dark)
 - The written standard: https://github.com/utopia-models/fleet/blob/main/catalog/techdocs/utopia-brand/docs/standard.md
 - Catalog entity: `component:default/utopia-brand-kit` (System `utopia-brand`, Group `brand`)
 

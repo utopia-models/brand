@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build:tokens": "npm run build -w @utopia-models/tokens",
+    "build:tokens": "npm run build -w @utopia-models/tokens && npm test -w @utopia-models/tokens",
     "build:cdn": "vite build",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o dist/site",

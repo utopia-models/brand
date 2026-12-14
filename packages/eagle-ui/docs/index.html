@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eagle UI</title>
-<meta name="description" content="Eagle UI: the components every Eagle surface uses, on the Utopia brand tokens (Vercel Geist dark).">
+<meta name="description" content="Eagle UI: the components every Eagle surface uses, on the Utopia brand tokens with the Clear sky palette (Radix slate + cyan, light and dark).">
 <link rel="stylesheet" href="/v1/tokens.css">
+<link rel="stylesheet" href="/v1/eagle-tokens.css">
 <link rel="stylesheet" href="/v1/eagle-ui.css">
 <style>
   /* docs chrome only (Geist docs layout: a 240 px side index, content up to 880 px); components come from eagle-ui.css */
@@ -46,25 +47,26 @@
   <main class="doc-main" id="main">
     <header class="eui-page-header eui-page-header--plain">
       <div class="eui-page-header__text">
-        <p class="eui-page-header__eyebrow">@utopia-models/eagle-ui 1.0.2</p>
+        <p class="eui-page-header__eyebrow">@utopia-models/eagle-ui 1.3.0</p>
         <h1 class="eui-page-header__title">Eagle UI</h1>
-        <p class="eui-page-header__desc">The components every Eagle surface uses: Eagle Eye on the web and the phone, Eagle Live, Agent Eagle and Eagle services. Copied from Vercel Geist, drawn only with the Utopia brand tokens. No colour of its own.</p>
+        <p class="eui-page-header__desc">The components every Eagle surface uses: Eagle Eye on the web and the phone, Eagle Live, Agent Eagle and Eagle services. Copied from Vercel Geist, drawn in Clear sky (Radix Colors slate + cyan, 12 steps, light and dark, WCAG AA in CI). No colour of its own. <button class="eui-btn eui-btn--secondary eui-btn--sm" type="button" id="theme-toggle" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'">Light / dark</button></p>
       </div>
     </header>
     <section class="ex" id="install">
       <h2>Install</h2>
-      <p>Web: load the brand tokens, then the sheet, and use the <code>eui-</code> classes or the React components. Native (React Native): add the package and import from <code>/native</code>. Every screen imports components; the lint fails a screen that styles colour by hand.</p>
+      <p>Web: load the brand tokens, the Clear sky tokens, then the sheet, and use the <code>eui-</code> classes or the React components. Native (React Native): add the package and import from <code>/native</code>. Every screen imports components; the lint fails a screen that styles colour by hand.</p>
       <pre class="code"><b>HTML</b>&lt;link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css"&gt;
+&lt;link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/eagle-tokens.css"&gt;   &lt;!-- Clear sky; &lt;html data-theme="light"&gt; for light --&gt;
 &lt;link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/eagle-ui.css"&gt;
 &lt;body class="eui-root"&gt;
-<b>npm (React, React Native)</b>npm i https://brand.utopiamodels.ai/v1/eagle-ui/eagle-ui-1.0.2.tgz
+<b>npm (React, React Native)</b>npm i https://brand.utopiamodels.ai/v1/eagle-ui/eagle-ui-1.3.0.tgz
 import { Button, ListRow } from "@utopia-models/eagle-ui/react";     // web
 import { Button, ListRow } from "@utopia-models/eagle-ui/native";    // React Native
 <b>Lint (CI)</b>npx eagle-ui-lint          # reads eagle-ui.lint.json { "include": [...], "bannedImports": ["@/theme"] }</pre>
     </section>
     <section class="ex" id="rules">
       <h2>Rules</h2>
-      <p>1. A screen imports components and never sets a colour. 2. A new look is a change to the component here, never to one page. 3. Colours come from the brand tokens (Geist dark neutrals; blue, green, amber and red only for state). 4. No gold: gold lives only in the sand on the utopiamodels.ai front page. 5. Before a UI job, read the rejected-designs register and start from a named real site.</p>
+      <p>1. A screen imports components and never sets a colour. 2. A new look is a change to the component here, never to one page. 3. Colours come from the Clear sky tokens (Radix slate neutrals, cyan accent; grass, orange and red only for state). 4. No gold: gold lives only in the sand on the utopiamodels.ai front page. 5. Before a UI job, read the rejected-designs register and start from a named real site.</p>
     </section>
     <div id="examples"></div>
   </main>
