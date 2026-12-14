@@ -1,4 +1,4 @@
-/* Eagle UI 1.3.0 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Eagle Clear sky tokens (--uto-color-eagle-*: Radix slate + cyan; bead fleet-v2z4w).
+/* Eagle UI 1.4.0 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Eagle Clear sky tokens (--uto-color-eagle-*: Radix slate + cyan; bead fleet-v2z4w).
    Load https://brand.utopiamodels.ai/v1/tokens.css, then https://brand.utopiamodels.ai/v1/eagle-tokens.css (Clear sky on the Geist
    --ds-* and --uto-color-* names too, so page CSS built on tokens.css matches), then this sheet (https://brand.utopiamodels.ai/v1/eagle-ui.css).
    Copied from Vercel Geist (https://vercel.com/geist): Button, Badge, Input, Select, Table, Tabs, Sheet/Drawer, Empty State,
@@ -6,7 +6,7 @@
    (lint/eagle-ui-lint.mjs --self proves it). Class prefix eui-; state with aria-* or data-* attributes, never extra colours. */
 
 :root, .eui, .eui-root {
-  /* Clear sky (fleet-v2z4w; replaced Pearl, UTO-19676): every colour is a --uto-color-eagle-* token (Radix slate neutrals + cyan, grass success, orange warning, red error).
+  /* Clear sky (fleet-v2z4w; replaced Pearl, UTO-19676): every colour is a --uto-color-eagle-* token (Radix slate neutrals + cyan, jade success, orange warning, ruby error).
      Dark is the default; light follows prefers-color-scheme, and [data-theme=light|dark] forces one. */
   --eui-bg: var(--uto-color-eagle-dark-neutral-1); --eui-bg-deep: var(--uto-color-eagle-dark-neutral-1);
   --eui-surface: var(--uto-color-eagle-dark-neutral-2); --eui-surface-hover: var(--uto-color-eagle-dark-neutral-3); --eui-surface-active: var(--uto-color-eagle-dark-neutral-4);
