@@ -1,0 +1,11 @@
+{
+  "allow": [
+    "packages/tokens/**",
+    "packages/sand-engine/**",
+    "packages/scenes/**",
+    "stories/Scenes.stories.js",
+    "stories/Tokens.stories.js",
+    "pages/preview/utopiamodels/index.html"
+  ],
+  "ignore": []
+}

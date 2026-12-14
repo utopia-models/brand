@@ -1,0 +1,24 @@
+# brand-lint: the one colour gate for every repo that ships a Utopia surface (fleet-zzuz9).
+# Callers add one job:  uses: utopia-models/brand/.github/workflows/brand-lint.yml@main
+# Fails on any yellow/gold/amber colour outside the repo's .brand-lint.json allowlist, and on any colour literal over the
+# committed baseline (.brand-lint-baseline.json; it only goes down). Colours come from https://brand.utopiamodels.ai/v1/tokens.css.
+# Prior art: GitHub reusable workflows (https://docs.github.com/en/actions/sharing-automations/reusing-workflows),
+# Stylelint declaration-strict-value, betterer ratchet baselines.
+name: brand-lint
+on:
+  workflow_call: {}
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  brand-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fetch the lint from the brand library
+        run: |
+          if [ "$GITHUB_REPOSITORY" = utopia-models/brand ]; then cp scripts/brand-lint.mjs "$RUNNER_TEMP/brand-lint.mjs"
+          else curl -fsSL https://raw.githubusercontent.com/utopia-models/brand/main/scripts/brand-lint.mjs -o "$RUNNER_TEMP/brand-lint.mjs"; fi
+      - name: No gold, no local colours
+        run: node "$RUNNER_TEMP/brand-lint.mjs" --root .
