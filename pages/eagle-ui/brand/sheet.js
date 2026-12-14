@@ -1,4 +1,4 @@
-// Eagle brand sheet (UTO-19710): the working mark, every logo round, the palette with AA contrast, the product screens and the
+// Eagle brand sheet (UTO-19710): the chosen mark (#46, 12-14), every logo round, the palette with AA contrast, the product screens and the
 // logo inventory. Rendered into /eagle-ui/ (packages/eagle-ui/docs/index.html) and /eagle-ui/brand/. Every colour is a token: hex labels
 // and contrast ratios are read from the live tokens (/v1/eagle-tokens.css) with getComputedStyle, as /eagle-ui/palette/ does.
 const B = "/eagle-ui/brand/";
@@ -8,7 +8,7 @@ const PRODUCTS = [
   { id: "agent", name: "Agent Eagle", note: "The agent that drives the session" },
   { id: "kit", name: "Resource kit", note: "The open-source research and prior-art kit" },
 ];
-const KEPT = [["v01", 1, "Classic twin"], ["v10", 10, "Crafted depth"], ["v12", 12, "Horizon"], ["n20", 20, "Depth, sphere eye"], ["n21", 21, "Depth, ground plane"], ["n28", 28, "Faceted glass"], ["n30", 30, "Layered paper"], ["n35", 35, "Crafted depth, ocean blue"], ["n36", 36, "Crafted depth, two-tone blue"]];
+const KEPT = [["n39", 39, "Horizon, two-tone blue (parent of #46)"], ["v01", 1, "Classic twin"], ["v10", 10, "Crafted depth"], ["v12", 12, "Horizon"], ["n20", 20, "Depth, sphere eye"], ["n21", 21, "Depth, ground plane"], ["n28", 28, "Faceted glass"], ["n30", 30, "Layered paper"], ["n35", 35, "Crafted depth, ocean blue"], ["n36", 36, "Crafted depth, two-tone blue"]];
 const SHOTS = [
   { t: "app.eagleeye.sh sign-in, dark", used: "Eagle Eye", ph: "app-eagleeye-dark-phone", dk: "app-eagleeye-dark-desktop", url: "https://app.eagleeye.sh/" },
   { t: "app.eagleeye.sh sign-in, light", used: "Eagle Eye", ph: "app-eagleeye-light-phone", dk: "app-eagleeye-light-desktop", url: "https://app.eagleeye.sh/" },
@@ -24,7 +24,7 @@ const fam = (dir, ids) => ids.map(([id, n]) => ({ n, src: `${dir}/${id}` }));
 const ROUNDS = [
   { t: "Round 0: first true-eagle options", s: "archived", link: "/eagle-ui/logos/", items: [{ n: "Falcon (current Eagle Eye)", src: "/eagle-ui/logos/falcon-current.svg" }] },
   { t: "Falcon round 1: eagles in the falcon's style", s: "archived", link: "/eagle-ui/falcon/", items: [{ n: "Falcon (current)", src: "/eagle-ui/falcon/falcon-current.svg" }, { n: "E1 Classic", src: "/eagle-ui/falcon/eagle-1.svg" }, { n: "E2 Brow", src: "/eagle-ui/falcon/eagle-2.svg" }, { n: "E3 Compact", src: "/eagle-ui/falcon/eagle-3.svg" }] },
-  { t: "Explore: 14 directions", s: "c05 Akhet eye chosen (card fb1ee35b)", link: "/eagle-ui/explore/", items: ["Falcon-style eagle", "Aperture eye", "Wing E", "Faceted eagle", "Akhet eye", "Sand eagle", "Rising sun", "Radar", "Shield", "Chevron wings", "Dot matrix", "Monoline", "Eagle pin", "Strata eagle"].map((n, i) => { const c = "c" + String(i + 1).padStart(2, "0"); return { n: `${c.toUpperCase()} ${n}`, src: `/eagle-ui/explore/marks/${c}-eye.svg`, work: c === "c05" }; }) },
+  { t: "Explore: 14 directions", s: "c05 Akhet eye chosen (card fb1ee35b)", link: "/eagle-ui/explore/", items: ["Falcon-style eagle", "Aperture eye", "Wing E", "Faceted eagle", "Akhet eye", "Sand eagle", "Rising sun", "Radar", "Shield", "Chevron wings", "Dot matrix", "Monoline", "Eagle pin", "Strata eagle"].map((n, i) => { const c = "c" + String(i + 1).padStart(2, "0"); return { n: `${c.toUpperCase()} ${n}`, src: `/eagle-ui/explore/marks/${c}-eye.svg`}; }) },
   { t: "Akhet final, round 1", s: "archived", link: "/eagle-ui/mark/", items: [{ n: "Akhet eye (chosen)", src: "/eagle-ui/mark/eye.svg" }, ...fam(B + "history", [["akhet1-a.svg", "A Flat Akhet"], ["akhet1-b.svg", "B Falcon eye"], ["akhet1-c.svg", "C Bold Akhet"]])] },
   { t: "Akhet final, round 2: whole pyramids", s: "archived", link: "/eagle-ui/final/", items: fam(B + "history", [["akhet2-a.svg", "A Flat Akhet"], ["akhet2-b.svg", "B Falcon eye"], ["akhet2-c.svg", "C Bold Akhet"]]) },
   { t: "Akhet final, round 3: the family on Flat Akhet", s: "archived", link: "/eagle-ui/final/r3/", items: ["flat", "bold"].flatMap((w) => PRODUCTS.map((p) => ({ n: `${w === "flat" ? "Flat" : "Bold"} ${p.name}`, src: `/eagle-ui/final/r3/${w}-${p.id}/icon.svg` }))) },
@@ -37,22 +37,22 @@ const fig = (it, cls = "") => `<figure class="${cls}${it.work ? " work" : ""}"><
 
 export function logo() {
   return `<div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-  <div class="card hero"><img src="${B}marks/n39-eye/icon.svg" alt="Eagle mark #39 Horizon two-tone blue" width="240" height="240">
-    <div><p class="lab">Chosen 12-14</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">#39 Horizon, two-tone blue</p>
-    <p class="eui-muted" style="margin:6px 0 0">The #12 Horizon twin (two Giza pyramids mirrored on one horizon line) with the eye in two tones of the Eagle cyan: <b>horizon-light</b> at the top of the eye, <b>horizon-deep</b> at its base. Eye contrast against the tile 6.28:1 (WCAG 1.4.11 needs 3:1). Copies <a class="eui-link" href="https://stripe.com/newsroom/brand-assets">Stripe brand assets</a> (a small confident mark with space around it); the family follows <a class="eui-link" href="https://atlassian.design/foundations/logos">Atlassian's product family</a> (one shape, one tile per product). Chosen as the Eagle mark on 12-14; every earlier round stays saved below.</p>
-    <p class="eui-muted" style="margin:8px 0 0">Iterations of #39: <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p></div></div>
+  <div class="card hero"><img src="${B}marks/n46-eye/icon.svg" alt="Eagle mark #46, 39 engraved" width="240" height="240">
+    <div><p class="lab">Chosen 12-14</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">#46 39 engraved</p>
+    <p class="eui-muted" style="margin:6px 0 0">Parent: <b>#39 Horizon, two-tone blue</b> (the #12 Horizon twin, two Giza pyramids mirrored on one horizon, with a two-tone cyan eye). #46 adds fine engraved lines on the shadow faces and a triple horizon, like a banknote vignette. Eye contrast against the tile 6.28:1 (WCAG 1.4.11 needs 3:1). Copies <a class="eui-link" href="https://stripe.com/newsroom/brand-assets">Stripe brand assets</a> (a small confident mark with space around it) and <a class="eui-link" href="https://en.wikipedia.org/wiki/Guilloch%C3%A9">banknote engraving</a>; the family follows <a class="eui-link" href="https://atlassian.design/foundations/logos">Atlassian's product family</a> (one shape, one tile per product). Every earlier round stays saved below.</p>
+    <p class="eui-muted" style="margin:8px 0 0">All #39 iterations: <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p></div></div>
   <h3>The four product marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Each: the 512 app tile, the 192 icon, and the favicons at real 32 and 16 px (and zoomed).</p>
   <div class="products">${PRODUCTS.map((p) => `<div class="card prod"><h4>${p.name}</h4><div class="used">${badges(p.name)}</div>
     <p class="eui-muted" style="margin:0;font-size:12px">${p.note}</p>
-    <img class="tile" src="${B}marks/n39-${p.id}/icon.svg" width="256" height="256" alt="${p.name} app icon, 512 tile" loading="lazy">
-    <div class="sizes"><figure><img src="${B}marks/n39-${p.id}/icon-192.png" width="72" height="72" alt="">192</figure>
-      <figure><img src="${B}marks/n39-${p.id}/favicon-32.png" width="32" height="32" alt="">32</figure>
-      <figure><img src="${B}marks/n39-${p.id}/favicon-16.png" width="16" height="16" alt="">16</figure>
-      <figure><img class="px" src="${B}marks/n39-${p.id}/favicon-32.png" width="64" height="64" alt="">32 zoom</figure>
-      <figure><img class="px" src="${B}marks/n39-${p.id}/favicon-16.png" width="48" height="48" alt="">16 zoom</figure></div></div>`).join("")}</div>
+    <img class="tile" src="${B}marks/n46-${p.id}/icon.svg" width="256" height="256" alt="${p.name} app icon, 512 tile" loading="lazy">
+    <div class="sizes"><figure><img src="${B}marks/n46-${p.id}/icon-192.png" width="72" height="72" alt="">192</figure>
+      <figure><img src="${B}marks/n46-${p.id}/favicon-32.png" width="32" height="32" alt="">32</figure>
+      <figure><img src="${B}marks/n46-${p.id}/favicon-16.png" width="16" height="16" alt="">16</figure>
+      <figure><img class="px" src="${B}marks/n46-${p.id}/favicon-32.png" width="64" height="64" alt="">32 zoom</figure>
+      <figure><img class="px" src="${B}marks/n46-${p.id}/favicon-16.png" width="48" height="48" alt="">16 zoom</figure></div></div>`).join("")}</div>
   <h3>On an Android home screen</h3><div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-  <div class="home"><p class="clock">9:41</p><div class="row4">${PRODUCTS.map((p) => `<figure><img src="${B}marks/n39-${p.id}/icon-192.png" alt="">${p.name}</figure>`).join("")}</div></div>
+  <div class="home"><p class="clock">9:41</p><div class="row4">${PRODUCTS.map((p) => `<figure><img src="${B}marks/n46-${p.id}/icon-192.png" alt="">${p.name}</figure>`).join("")}</div></div>
   <h3>Kept marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Still in the running, small, for Eye, Live, Agent and Kit. Full size and favicons on <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p>
   <div class="kept">${KEPT.map(([id, n, name]) => `<a class="card" href="/eagle-ui/twin/"><span class="num">#${n}</span><span class="nm">${name}</span>${PRODUCTS.map((p) => `<img src="${B}marks/${id}-${p.id}/icon-192.png" alt="#${n} ${p.name}">`).join("")}</a>`).join("")}</div>`;
@@ -61,17 +61,17 @@ export function logo() {
 export async function logos(el) {
   const round = (r, open) => `<details class="round"${open ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
     <div class="grid">${r.items.map((it) => fig(it, r.dim ? "dim" : "")).join("")}</div></details>`;
-  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen mark (#39, chosen 12-14) has a blue ring. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
+  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen mark, #46 (chosen 12-14), has a blue ring; #39 is its parent. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
   try {
     const M = await (await fetch("/eagle-ui/twin/variants.json")).json();
-    const it = (v) => ({ k: "#" + v.num, n: v.name, src: `/eagle-ui/twin/${v.members[0].files["icon-192"]}`, work: String(v.num) === "39" });
+    const it = (v) => ({ k: "#" + v.num, n: v.name, src: `/eagle-ui/twin/${v.members[0].files["icon-192"]}`, work: String(v.num) === "46" });
     const r1 = M.variants.filter((v) => +v.num <= 14), r2 = M.variants.filter((v) => +v.num >= 15 && +v.num <= 39), r3 = M.variants.filter((v) => +v.num > 39);
     const twin = [
       { t: "Twin round 1: 14 variations", s: "#1, #10, #12 kept; the rest removed", link: "/eagle-ui/twin/", items: r1.map((v) => ({ ...it(v), dimmed: v.group === "removed" })) },
-      { t: "Twin round 2: iterations, museum ideas, blue shades", s: "#39 chosen 12-14", link: "/eagle-ui/twin/#shades", items: r2.map(it) },
+      { t: "Twin round 2: iterations, museum ideas, blue shades", s: "#39 is the parent of the chosen #46", link: "/eagle-ui/twin/#shades", items: r2.map(it) },
     ];
-    if (r3.length) twin.push({ t: "Twin round 3: iterations of #39", s: "in review", link: "/eagle-ui/twin/", items: r3.map(it) });
-    el.querySelector("#bs-twin").innerHTML = twin.map((r, i) => `<details class="round"${i === 1 ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
+    if (r3.length) twin.push({ t: "Twin round 3: iterations of #39 and the kept marks", s: "#46 chosen 12-14", link: "/eagle-ui/twin/", items: r3.map(it) });
+    el.querySelector("#bs-twin").innerHTML = twin.map((r, i) => `<details class="round"${i === twin.length - 1 ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
       <div class="grid">${r.items.map((x) => fig(x, x.dimmed ? "dim" : "")).join("")}</div></details>`).join("") + (r3.length ? "" : `<p class="eui-muted" style="margin-top:8px">Twin round 3 (iterations of #39) is in progress on <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>; it appears here when published.</p>`);
   } catch { el.querySelector("#bs-twin").innerHTML = `<p class="eui-muted">Twin rounds: <a class="eui-link" href="/eagle-ui/twin/">open the Twin sheet</a>.</p>`; }
 }
@@ -103,7 +103,7 @@ export function palette(el) {
   el.style.setProperty("--hz-light", cs.getPropertyValue("--eagle-cyan-11").trim());
   el.style.setProperty("--hz-deep", cs.getPropertyValue("--eagle-cyan-8").trim());
   el.insertAdjacentHTML("beforeend", `<div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-    <p class="lead">Clear sky, read live from <a class="eui-link" href="/v1/eagle-tokens.css">/v1/eagle-tokens.css</a> (Radix Colors slate and cyan, jade, ruby). The official accent stays <b>cyan 9</b>. The two Horizon blues of mark #39 are proposed as tokens; they are not in the token package yet. <a class="eui-link" href="/eagle-ui/palette/">Palette card</a></p>
+    <p class="lead">Clear sky, read live from <a class="eui-link" href="/v1/eagle-tokens.css">/v1/eagle-tokens.css</a> (Radix Colors slate and cyan, jade, ruby). The official accent stays <b>cyan 9</b>. The two Horizon blues of #39 (parent of the chosen #46) are proposed as tokens; they are not in the token package yet. #46 keeps the cyan eye: a cyan 12 to cyan 7 gradient with a cyan 11 ring. <a class="eui-link" href="/eagle-ui/palette/">Palette card</a></p>
     <div class="modes" data-pal></div>
     <h3>Proposed tokens</h3>
     <div class="card tbl"><table class="aa"><thead><tr><th>Token</th><th>Hex</th><th>Radix step</th><th>Role</th></tr></thead><tbody>
@@ -155,7 +155,7 @@ export function designs() {
 }
 
 export async function inventory(el) {
-  el.innerHTML = `<p class="lead">Every place an Eagle logo, favicon or app icon lives. With #39 chosen (12-14), each row gets the new mark and is read back live. Source: <code>eagle-ui-work/logo-design/inventory.yaml</code>.</p><div class="card tbl"><p class="eui-muted">Loading…</p></div>`;
+  el.innerHTML = `<p class="lead">Every place an Eagle logo, favicon or app icon lives. With #46 chosen (12-14), each row gets the new mark and is read back live. Source: <code>eagle-ui-work/logo-design/inventory.yaml</code>.</p><div class="card tbl"><p class="eui-muted">Loading…</p></div>`;
   try {
     const d = await (await fetch(B + "inventory.json")).json();
     el.querySelector(".tbl").innerHTML = `<table class="aa inv"><thead><tr><th>Place</th><th>File or URL</th><th>Current mark</th><th class="hide-sm">Repo</th><th>After pick</th></tr></thead><tbody>${d.places.map((p) => `<tr><td>${esc(p.place)}<div class="used">${badges(p.product)}</div></td><td><code>${esc(p.path)}</code>${p.url ? `<br><a class="eui-link" href="${p.url}">${esc(p.url.replace("https://", ""))}</a>` : ""}${p.note ? `<br><span class="eui-muted">${esc(p.note)}</span>` : ""}</td><td>${esc(p.current)}</td><td class="hide-sm"><code>${esc(p.repo)}</code></td><td>${p.update_after_pick ? `<span class="eui-badge eui-badge--blue">update after pick</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
