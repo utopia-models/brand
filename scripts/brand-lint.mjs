@@ -2,7 +2,7 @@
 /* brand-lint: the one colour gate for every repo that ships a Utopia surface (fleet-zzuz9, Tyler 12-14).
  *
  * Rule G (gold, hard fail everywhere): no yellow/gold/amber colour outside the allowlist. A colour literal (hex, 0xAARRGGBB,
- *   rgb[a], hsl[a], oklch) whose hue is 35-62 deg with saturation > 35%, a named colour (gold, goldenrod, yellow, amber, khaki,
+ *   rgb[a], hsl[a], oklch, a bare `--x: R G B;` triple) whose hue is 35-62 deg with saturation > 35%, a named colour (gold, goldenrod, yellow, amber, khaki,
  *   orange), a Tailwind class (amber-*, yellow-*), or a reference to a gold/amber/yellow/sand token fails.
  * Rule L (literals, ratchet): every colour comes from the brand library (https://brand.utopiamodels.ai/v1/tokens.css,
  *   var(--uto-color-*)). A colour literal outside the allowlist fails when its file has more literals than the committed
@@ -84,6 +84,7 @@ const HEX = /(?<![\w&#/-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-f
 const ARGB = /\b0x([0-9a-fA-F]{2})([0-9a-fA-F]{6})\b/g; // Compose Color(0xFFRRGGBB)
 const RGB = /\brgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)/g;
 const HSL = /\bhsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%?[\s,]+([\d.]+)%?/g;
+const RGB_TRIPLE = /--[\w-]+\s*:\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*[;}]/g; // `--orange: 235 157 42;` read as rgb(var(--orange)) (Tailwind/PostHog style)
 const OKLCH = /\boklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)/g;
 const NAMED_GOLD = /(?<![\w$.-])(gold|goldenrod|darkgoldenrod|palegoldenrod|lightgoldenrodyellow|yellow|yellowgreen|greenyellow|amber|khaki|darkkhaki|orange|darkorange)(?![\w-])/gi;
 const TW_GOLD = /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|from|via|to|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder)-(?:amber|yellow|orange)-\d{2,3}\b/g;
@@ -118,6 +119,11 @@ function scan(src, file) {
     const v = [m[1], m[2], m[3]].map((x) => x.endsWith('%') ? parseFloat(x) * 2.55 : parseFloat(x));
     const [h, s, l] = rgbToHsl(...v);
     hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+  }
+  for (const m of src.matchAll(RGB_TRIPLE)) {
+    const v = [+m[1], +m[2], +m[3]]; if (v.some((x) => x > 255)) continue;
+    const [h, s, l] = rgbToHsl(...v);
+    if (isGoldHsl(h, s, l)) hits.push({ index: m.index, text: m[0], gold: true, named: true }); // rule G only: no new literal count
   }
   for (const m of src.matchAll(HSL)) {
     hits.push({ index: m.index, text: m[0], gold: isGoldHsl(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])) });
