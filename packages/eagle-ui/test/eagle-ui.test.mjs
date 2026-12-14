@@ -34,6 +34,7 @@ test("the lint flags hand-styled screens and passes component screens", () => {
   assert.deepEqual(rules, ["EUI001", "EUI002", "EUI003", "EUI004"]);
   const good = `import { Body, ListRow } from "@utopia-models/eagle-ui/native";\n// fleet#9142 is not a colour\nexport const X = () => <Body>x</Body>;\n`;
   assert.deepEqual(lintText("b.tsx", good), []);
+  assert.deepEqual(lintText("d.tsx", `import { theme } from "@utopia-models/eagle-ui/native";\nconst s = { backgroundColor: theme.color.bg, colors: 1 }; <R tintColor={theme.color.ink} />\n`), []);
   assert.deepEqual(lintText("c.tsx", `import { Body } from "@utopia-models/eagle-ui/native";\nconst a = { color: "#fff" }; // eagle-ui-lint: allow brand-approved exception\n`), []);
 });
 

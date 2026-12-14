@@ -1,4 +1,4 @@
-/* Eagle UI 1.0.1 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Utopia brand tokens.
+/* Eagle UI 1.0.2 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Utopia brand tokens.
    Load https://brand.utopiamodels.ai/v1/tokens.css first, then this sheet (https://brand.utopiamodels.ai/v1/eagle-ui.css).
    Copied from Vercel Geist (https://vercel.com/geist): Button, Badge, Input, Select, Table, Tabs, Sheet/Drawer, Empty State,
    Note, Entity rows, with Geist dark values. Every colour is a var() from tokens.css: this sheet holds no colour of its own

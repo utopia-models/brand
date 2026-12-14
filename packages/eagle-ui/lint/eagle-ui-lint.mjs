@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/;
 const QUOTED_COLOUR = /(["'`])\s*(#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})|rgba?\(|hsla?\()[^"'`]*\1/;
-const COLOUR_KEY = /\b(color|backgroundColor|borderColor|border(?:Top|Bottom|Left|Right)Color|tintColor|placeholderTextColor|shadowColor|progressBackgroundColor|textDecorationColor)\s*:\s*(?!theme\.)/;
+const COLOUR_KEY = /\b(color|backgroundColor|borderColor|border(?:Top|Bottom|Left|Right)Color|tintColor|placeholderTextColor|shadowColor|progressBackgroundColor|textDecorationColor)\s*:(?!\s*\[?\s*theme\.)/;
 const ALLOW = /eagle-ui-lint:\s*allow\b/;
 const SCRIPT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs"]);
 
