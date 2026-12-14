@@ -25,3 +25,11 @@ Run 2, 2026-12-14 wide exploration (UTO-19586, https://brand.utopiamodels.ai/eag
 `npm pack @radix-ui/colors@3 && tar xzf radix-ui-colors-3.0.0.tgz && node eagle-ui-work/logo-design/gen-marks.mjs $PWD/package/index.js eagle-ui-work/logo-design/eagles.json pages/eagle-ui/explore`.
 Family system: base tile = Eagle Eye; live dot = Eagle Live; prompt badge = Agent Eagle; plus badge = Eagle services.
 Raster AI tools held by the fleet had no image credit (Gemini free tier, OpenRouter, Higgsfield); Recraft key job fleet-481k2 ($20 cap, card 7800).
+
+Run 3, 2026-12-14 final round (fleet-lu335, https://brand.utopiamodels.ai/eagle-ui/final/): Tyler moved c05 "Akhet eye" to the final.
+Three refinements in the Clear sky palette (Radix slate + cyan), each copied from a named system: A Flat Akhet (Material Design product
+icon keylines), B Falcon eye (Twitter bird circle construction; keeps the falcon's lens eye and tear-line stripe), C Bold Akhet (Paul Rand
+simplification, 16 px first). Lockups copy Linear's mark + sentence-case wordmark; the wordmark is outlined from Geist SemiBold. The 16 px
+favicons are hand-drawn pixel grids (`PIX` in the generator), not downscales. Regenerate:
+`mkdir -p /tmp/mt && (cd /tmp/mt && npm i fontkit@2 sharp@0.33 @radix-ui/colors@3 geist@1) && node eagle-ui-work/logo-design/gen-final.mjs /tmp/mt .`
+Writes `pages/eagle-ui/final/` (marks.json, per-variant SVG + 512/192/32/16 PNG) and drafts in `packages/eagle-ui/logo/final/`.
