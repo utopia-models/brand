@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "iris",
+  "name": "Iris",
+  "neutral": "slate",
+  "accent": "iris",
+  "success": "jade",
+  "why": "Blue-violet: where Linear indigo, Stripe blurple and Vercel's AI surfaces converge; reads \"intelligent\", strongest on dark, P3-ready.",
+  "risk": "The most common AI-product hue in 2026; less distinctive.",
+  "source": "Radix Colors slate + iris",
+  "link": "https://www.radix-ui.com/colors",
+  "modes": {
+   "light": {
+    "t": {
+     "bg": "#fcfcfd",
+     "surface": "#f9f9fb",
+     "surface-2": "#f0f0f3",
+     "border": "#d9d9e0",
+     "border-strong": "#8b8d98",
+     "text": "#1c2024",
+     "muted": "#60646c",
+     "accent": "#5b5bd6",
+     "accent-hover": "#5151cd",
+     "accent-ink": "#ffffff",
+     "accent-text": "#5753c6",
+     "accent-subtle": "#f0f1fe",
+     "badge-text": "#272962",
+     "success": "#208368",
+     "warning": "#582d1d",
+     "error": "#ce2c31"
+    },
+    "neutral": [
+     "#fcfcfd",
+     "#f9f9fb",
+     "#f0f0f3",
+     "#e8e8ec",
+     "#e0e1e6",
+     "#d9d9e0",
+     "#cdced6",
+     "#b9bbc6",
+     "#8b8d98",
+     "#80838d",
+     "#60646c",
+     "#1c2024"
+    ],
+    "accent": [
+     "#fdfdff",
+     "#f8f8ff",
+     "#f0f1fe",
+     "#e6e7ff",
+     "#dadcff",
+     "#cbcdff",
+     "#b8baf8",
+     "#9b9ef0",
+     "#5b5bd6",
+     "#5151cd",
+     "#5753c6",
+     "#272962"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 15.98,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.58,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 5.79,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 5.65,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.37,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 5.92,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 11.85,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 4.54,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 11.33,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 5.08,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.22,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   },
+   "dark": {
+    "t": {
+     "bg": "#111113",
+     "surface": "#18191b",
+     "surface-2": "#212225",
+     "border": "#363a3f",
+     "border-strong": "#696e77",
+     "text": "#edeef0",
+     "muted": "#b0b4ba",
+     "accent": "#5b5bd6",
+     "accent-hover": "#6e6ade",
+     "accent-ink": "#ffffff",
+     "accent-text": "#b1a9ff",
+     "accent-subtle": "#202248",
+     "badge-text": "#b1a9ff",
+     "success": "#1fd8a4",
+     "warning": "#ffa057",
+     "error": "#ff9592"
+    },
+    "neutral": [
+     "#111113",
+     "#18191b",
+     "#212225",
+     "#272a2d",
+     "#2e3135",
+     "#363a3f",
+     "#43484e",
+     "#5a6169",
+     "#696e77",
+     "#777b84",
+     "#b0b4ba",
+     "#edeef0"
+    ],
+    "accent": [
+     "#13131e",
+     "#171625",
+     "#202248",
+     "#262a65",
+     "#303374",
+     "#3d3e82",
+     "#4a4a95",
+     "#5958b1",
+     "#5b5bd6",
+     "#6e6ade",
+     "#b1a9ff",
+     "#e0dffe"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.25,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.15,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 9.06,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 8.45,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.37,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 8.97,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 7.22,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 10.25,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 9.36,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 8.95,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.68,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cyan",
+  "name": "Clear sky",
+  "neutral": "slate",
+  "accent": "cyan",
+  "success": "grass",
+  "why": "Cyan: the colour of clear vision and of an eye; few AI brands own it (Arc and Raycast use it only in gradients). Bright on dark, ownable.",
+  "risk": "Needs dark text on the button (white fails on cyan 9).",
+  "source": "Radix Colors slate + cyan",
+  "link": "https://www.radix-ui.com/colors",
+  "modes": {
+   "light": {
+    "t": {
+     "bg": "#fcfcfd",
+     "surface": "#f9f9fb",
+     "surface-2": "#f0f0f3",
+     "border": "#d9d9e0",
+     "border-strong": "#8b8d98",
+     "text": "#1c2024",
+     "muted": "#60646c",
+     "accent": "#00a2c7",
+     "accent-hover": "#0797b9",
+     "accent-ink": "#111113",
+     "accent-text": "#107d98",
+     "accent-subtle": "#def7f9",
+     "badge-text": "#0d3c48",
+     "success": "#2a7e3b",
+     "warning": "#582d1d",
+     "error": "#ce2c31"
+    },
+    "neutral": [
+     "#fcfcfd",
+     "#f9f9fb",
+     "#f0f0f3",
+     "#e8e8ec",
+     "#e0e1e6",
+     "#d9d9e0",
+     "#cdced6",
+     "#b9bbc6",
+     "#8b8d98",
+     "#80838d",
+     "#60646c",
+     "#1c2024"
+    ],
+    "accent": [
+     "#fafdfe",
+     "#f2fafb",
+     "#def7f9",
+     "#caf1f6",
+     "#b5e9f0",
+     "#9ddde7",
+     "#7dcedc",
+     "#3db9cf",
+     "#00a2c7",
+     "#0797b9",
+     "#107d98",
+     "#0d3c48"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 15.98,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.58,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 5.79,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 5.65,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 6.28,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 4.65,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 10.69,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 4.94,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 11.33,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 5.08,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.22,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   },
+   "dark": {
+    "t": {
+     "bg": "#111113",
+     "surface": "#18191b",
+     "surface-2": "#212225",
+     "border": "#363a3f",
+     "border-strong": "#696e77",
+     "text": "#edeef0",
+     "muted": "#b0b4ba",
+     "accent": "#00a2c7",
+     "accent-hover": "#23afd0",
+     "accent-ink": "#111113",
+     "accent-text": "#4ccce6",
+     "accent-subtle": "#082c36",
+     "badge-text": "#4ccce6",
+     "success": "#71d083",
+     "warning": "#ffa057",
+     "error": "#ff9592"
+    },
+    "neutral": [
+     "#111113",
+     "#18191b",
+     "#212225",
+     "#272a2d",
+     "#2e3135",
+     "#363a3f",
+     "#43484e",
+     "#5a6169",
+     "#696e77",
+     "#777b84",
+     "#b0b4ba",
+     "#edeef0"
+    ],
+    "accent": [
+     "#0b161a",
+     "#101b20",
+     "#082c36",
+     "#003848",
+     "#004558",
+     "#045468",
+     "#12677e",
+     "#11809c",
+     "#00a2c7",
+     "#23afd0",
+     "#4ccce6",
+     "#b6ecf7"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.25,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.15,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 9.06,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 8.45,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 6.28,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 9.96,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 7.79,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 9.93,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 9.36,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 8.95,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.68,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "jade",
+  "name": "Jade",
+  "neutral": "sage",
+  "accent": "jade",
+  "success": "grass",
+  "why": "Green-teal: growth, money landed, \"go\" (Robinhood, Spotify, Supabase live here). Ties Eagle Eye to finding paying leads.",
+  "risk": "Success and accent sit close; status uses grass to keep them apart.",
+  "source": "Radix Colors sage + jade",
+  "link": "https://www.radix-ui.com/colors",
+  "modes": {
+   "light": {
+    "t": {
+     "bg": "#fbfdfc",
+     "surface": "#f7f9f8",
+     "surface-2": "#eef1f0",
+     "border": "#d7dad9",
+     "border-strong": "#868e8b",
+     "text": "#1a211e",
+     "muted": "#5f6563",
+     "accent": "#29a383",
+     "accent-hover": "#26997b",
+     "accent-ink": "#101211",
+     "accent-text": "#208368",
+     "accent-subtle": "#e6f7ed",
+     "badge-text": "#1d3b31",
+     "success": "#2a7e3b",
+     "warning": "#582d1d",
+     "error": "#ce2c31"
+    },
+    "neutral": [
+     "#fbfdfc",
+     "#f7f9f8",
+     "#eef1f0",
+     "#e6e9e8",
+     "#dfe2e0",
+     "#d7dad9",
+     "#cbcfcd",
+     "#b8bcba",
+     "#868e8b",
+     "#7c8481",
+     "#5f6563",
+     "#1a211e"
+    ],
+    "accent": [
+     "#fbfefd",
+     "#f4fbf7",
+     "#e6f7ed",
+     "#d6f1e3",
+     "#c3e9d7",
+     "#acdec8",
+     "#8bceb6",
+     "#56ba9f",
+     "#29a383",
+     "#26997b",
+     "#208368",
+     "#1d3b31"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.06,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.51,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 5.83,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 5.63,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.97,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 4.56,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 10.97,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 4.96,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 11.37,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 5.1,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.29,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   },
+   "dark": {
+    "t": {
+     "bg": "#101211",
+     "surface": "#171918",
+     "surface-2": "#202221",
+     "border": "#373b39",
+     "border-strong": "#63706b",
+     "text": "#eceeed",
+     "muted": "#adb5b2",
+     "accent": "#29a383",
+     "accent-hover": "#27b08b",
+     "accent-ink": "#101211",
+     "accent-text": "#1fd8a4",
+     "accent-subtle": "#0f2e22",
+     "badge-text": "#1fd8a4",
+     "success": "#71d083",
+     "warning": "#ffa057",
+     "error": "#ff9592"
+    },
+    "neutral": [
+     "#101211",
+     "#171918",
+     "#202221",
+     "#272a29",
+     "#2e3130",
+     "#373b39",
+     "#444947",
+     "#5b625f",
+     "#63706b",
+     "#717d79",
+     "#adb5b2",
+     "#eceeed"
+    ],
+    "accent": [
+     "#0d1512",
+     "#121c18",
+     "#0f2e22",
+     "#0b3b2c",
+     "#114837",
+     "#1b5745",
+     "#246854",
+     "#2a7e68",
+     "#29a383",
+     "#27b08b",
+     "#1fd8a4",
+     "#adf0d4"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.14,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.16,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 8.98,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 8.44,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.97,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 10.22,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 7.96,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 9.9,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 9.33,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 8.92,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.64,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "pearl",
+  "name": "Pearl",
+  "neutral": "sand",
+  "accent": "violet",
+  "success": "jade",
+  "why": "Warm sand-grey neutrals plus violet and a pearl iridescent gradient (blue, lilac) for icons only: the Utopia sand-and-light motif carried into product UI without any flat gold.",
+  "risk": "FLAG: sand tie-in. Sand neutrals are warm greys (saturation under 10%), never yellow; the iridescent gradient is for marks and hero light only, never a component fill.",
+  "source": "Radix Colors sand + violet",
+  "link": "https://www.radix-ui.com/colors",
+  "modes": {
+   "light": {
+    "t": {
+     "bg": "#fdfdfc",
+     "surface": "#f9f9f8",
+     "surface-2": "#f1f0ef",
+     "border": "#dad9d6",
+     "border-strong": "#8d8d86",
+     "text": "#21201c",
+     "muted": "#63635e",
+     "accent": "#6e56cf",
+     "accent-hover": "#654dc4",
+     "accent-ink": "#ffffff",
+     "accent-text": "#6550b9",
+     "accent-subtle": "#f4f0fe",
+     "badge-text": "#2f265f",
+     "success": "#208368",
+     "warning": "#582d1d",
+     "error": "#ce2c31"
+    },
+    "neutral": [
+     "#fdfdfc",
+     "#f9f9f8",
+     "#f1f0ef",
+     "#e9e8e6",
+     "#e2e1de",
+     "#dad9d6",
+     "#cfceca",
+     "#bcbbb5",
+     "#8d8d86",
+     "#82827c",
+     "#63635e",
+     "#21201c"
+    ],
+    "accent": [
+     "#fdfcfe",
+     "#faf8ff",
+     "#f4f0fe",
+     "#ebe4ff",
+     "#e1d9ff",
+     "#d4cafe",
+     "#c2b5f5",
+     "#aa99ec",
+     "#6e56cf",
+     "#654dc4",
+     "#6550b9",
+     "#2f265f"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.02,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.48,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 5.93,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 5.73,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.39,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 6.07,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 11.99,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 4.58,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 11.41,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 5.12,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.28,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   },
+   "dark": {
+    "t": {
+     "bg": "#111110",
+     "surface": "#191918",
+     "surface-2": "#222221",
+     "border": "#3b3a37",
+     "border-strong": "#6f6d66",
+     "text": "#eeeeec",
+     "muted": "#b5b3ad",
+     "accent": "#6e56cf",
+     "accent-hover": "#7d66d9",
+     "accent-ink": "#ffffff",
+     "accent-text": "#baa7ff",
+     "accent-subtle": "#291f43",
+     "badge-text": "#baa7ff",
+     "success": "#1fd8a4",
+     "warning": "#ffa057",
+     "error": "#ff9592"
+    },
+    "neutral": [
+     "#111110",
+     "#191918",
+     "#222221",
+     "#2a2a28",
+     "#31312e",
+     "#3b3a37",
+     "#494844",
+     "#62605b",
+     "#6f6d66",
+     "#7c7b74",
+     "#b5b3ad",
+     "#eeeeec"
+    ],
+    "accent": [
+     "#14121f",
+     "#1b1525",
+     "#291f43",
+     "#33255b",
+     "#3c2e69",
+     "#473876",
+     "#56468b",
+     "#6958ad",
+     "#6e56cf",
+     "#7d66d9",
+     "#baa7ff",
+     "#e2ddfe"
+    ],
+    "checks": [
+     {
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.26,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.14,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "bg",
+      "ratio": 9.01,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "muted",
+      "bg": "surface",
+      "ratio": 8.39,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-ink",
+      "bg": "accent",
+      "ratio": 5.39,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "accent-text",
+      "bg": "bg",
+      "ratio": 9.05,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "badge-text",
+      "bg": "accent-subtle",
+      "ratio": 7.34,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 10.27,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 9.37,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "error",
+      "bg": "bg",
+      "ratio": 8.97,
+      "min": 4.5,
+      "pass": true
+     },
+     {
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.65,
+      "min": 3,
+      "pass": true
+     }
+    ]
+   }
+  }
+ }
+]

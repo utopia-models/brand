@@ -2,6 +2,121 @@
   "about": "Every Eagle mark round, frozen. Each entry points at a frozen folder served at brand.utopiamodels.ai/eagle-ui/archive/<id>/ and a git tag. Never overwritten; new rounds get new ids.",
   "rounds": [
     {
+      "id": "logos-r0",
+      "title": "First true-eagle logo options (draft, with the Eagle UI design system)",
+      "commit": "09dfe78",
+      "git_tag": "eagle-mark-logos-r0",
+      "folder": "pages/eagle-ui/archive/logos-r0/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/logos-r0/",
+      "source_dir": "pages/eagle-ui/logos/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "verdict": null
+    },
+    {
+      "id": "falcon-r1",
+      "title": "Falcon to eagle: three eagle marks in the style of the Eagle Eye falcon",
+      "commit": "4078d60",
+      "git_tag": "eagle-mark-falcon-r1",
+      "folder": "pages/eagle-ui/archive/falcon-r1/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/falcon-r1/",
+      "source_dir": "pages/eagle-ui/falcon/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "verdict": null
+    },
+    {
+      "id": "explore-r2",
+      "title": "Wide exploration: 14 colour mark directions (c01-c14) with families, 4 Radix palettes",
+      "commit": "31ab7a9",
+      "git_tag": "eagle-mark-explore-r2",
+      "folder": "pages/eagle-ui/archive/explore-r2/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/explore-r2/",
+      "source_dir": "pages/eagle-ui/explore/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/explore-r2/gen-marks.mjs",
+      "verdict": "Tyler 12-14: \"when you gave the 14 directions, the SVG made from code, they actually look really good. The 14 suggestions actually were really, really good.\""
+    },
+    {
+      "id": "final-r3",
+      "title": "Final round: three Akhet eye refinements (A Flat, B Falcon, C Bold) in Clear sky",
+      "commit": "2f13191",
+      "git_tag": "eagle-mark-final-r3",
+      "folder": "pages/eagle-ui/archive/final-r3/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/final-r3/",
+      "source_dir": "pages/eagle-ui/final/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/final-r3/gen-final.mjs",
+      "verdict": "Tyler 12-14: \"having like the pyramids, like there's like a little indent with the pyramids. I think it's a little disrespectful to have indents within the pyramids\""
+    },
+    {
+      "id": "final-r3v2",
+      "title": "Final round v2: whole pyramids (no indent, R-07)",
+      "commit": "d776ab3",
+      "git_tag": "eagle-mark-final-r3v2",
+      "folder": "pages/eagle-ui/archive/final-r3v2/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/final-r3v2/",
+      "source_dir": "pages/eagle-ui/final/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/final-r3v2/gen-final.mjs",
+      "verdict": "Tyler 12-14: \"in the new ones... the pyramid alignment with the actual blue logo, like they don't align well at all... I do like the concept of the flat\""
+    },
+    {
+      "id": "family-r3",
+      "title": "Family round 3: Flat Akhet aligned on Material keylines, Eagle family badges",
+      "commit": "c18366f",
+      "git_tag": "eagle-mark-family-r3",
+      "folder": "pages/eagle-ui/archive/family-r3/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/family-r3/",
+      "source_dir": "pages/eagle-ui/final/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/family-r3/gen-final.mjs",
+      "verdict": "Tyler 12-14: \"the pyramids aren't symmetrical... right now it's way too tall... it's very basic\""
+    },
+    {
+      "id": "family-r4",
+      "title": "Family round 4: Giza pyramids at sunrise, three directions x four products",
+      "commit": "ce5dee3",
+      "git_tag": "eagle-mark-family-r4",
+      "folder": "pages/eagle-ui/archive/family-r4/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/family-r4/",
+      "source_dir": "pages/eagle-ui/final/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/family-r4/gen-final.mjs",
+      "verdict": "Tyler 12-14: \"I don't like the glow from it... it looks very amateur... just static beams coming out of it... let's just do twin\""
+    },
+    {
+      "id": "twin-r1",
+      "title": "Twin variations: 14 x 4 products with references",
+      "commit": "82b0bfb",
+      "git_tag": "eagle-mark-twin-r1",
+      "folder": "pages/eagle-ui/archive/twin-r1/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/twin-r1/",
+      "source_dir": "pages/eagle-ui/twin/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/twin-r1/gen-twin.mjs",
+      "verdict": "Tyler 12-14: \"10, 1, and 12, those we can keep. Let's do iterations on the rest.\""
+    },
+    {
+      "id": "twin-r2",
+      "title": "Twin round 2: keep #1/#10/#12, iterations, museum ideas, blue shades",
+      "commit": "9528f45",
+      "git_tag": "eagle-mark-twin-r2",
+      "folder": "pages/eagle-ui/archive/twin-r2/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/twin-r2/",
+      "source_dir": "pages/eagle-ui/twin/",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "generator": "pages/eagle-ui/archive/twin-r2/gen-twin.mjs",
+      "verdict": "Tyler 12-14: \"I really, really like 39 two-tone blue. Could we do iterations on that to make it pop\""
+    },
+    {
       "id": "twin-r3",
       "title": "Eagle Mark Twin round 3 (#39 two-tone blue leads, 8 iterations, eye study, layered paper)",
       "commit": "43cb5e9",
@@ -12,7 +127,8 @@
       "generator": "pages/eagle-ui/archive/twin-r3/gen-twin.mjs",
       "saved": "2026-12-14",
       "saved_by": "travis",
-      "why": "Tyler 12-14: \"is there any way that we can save Eagle Mark Twin round 3... the option that I pick right now, I may want to change later.\""
+      "why": "Tyler 12-14: \"is there any way that we can save Eagle Mark Twin round 3... the option that I pick right now, I may want to change later.\"",
+      "verdict": "Tyler 12-14: \"Let's go with 39 Horizon two-tone blue, but I want everything saved\" then \"iterations of 4639 engraved ... let's go with 4639\" (#46, #39 engraved)"
     }
   ]
 }

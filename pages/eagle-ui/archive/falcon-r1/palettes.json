@@ -1,0 +1,305 @@
+[
+ {
+  "id": "geist-blue",
+  "name": "Geist + blue",
+  "source": "Vercel Geist (dark): grays, blue, green, red",
+  "link": "https://vercel.com/geist/colors",
+  "prov": "All values are Geist dark tokens already in brand.utopiamodels.ai/v1/tokens.css (button blue is blue-800 so white text passes AA). Warning is Radix orange-10 dark (https://www.radix-ui.com/colors): Geist amber sits in the banned gold hue band.",
+  "note": "Today's brand library (brand.utopiamodels.ai/v1/tokens.css) with Geist blue as the one accent. Closest to what ships now.",
+  "t": {
+   "bg": "#0a0a0a",
+   "surface": "#1a1a1a",
+   "surface-2": "#1f1f1f",
+   "border": "#2e2e2e",
+   "text": "#ededed",
+   "muted": "#a1a1a1",
+   "accent": "#0062d1",
+   "accent-ink": "#ffffff",
+   "accent-text": "#52a8ff",
+   "success": "#62c073",
+   "warning": "#ff801f",
+   "error": "#ff6166"
+  },
+  "checks": [
+   {
+    "fg": "text",
+    "bg": "bg",
+    "ratio": 16.91,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "text",
+    "bg": "surface",
+    "ratio": 14.87,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "bg",
+    "ratio": 7.66,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "surface",
+    "ratio": 6.74,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-ink",
+    "bg": "accent",
+    "ratio": 5.73,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "bg",
+    "ratio": 7.92,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "surface",
+    "ratio": 6.96,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "success",
+    "bg": "bg",
+    "ratio": 8.77,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "warning",
+    "bg": "bg",
+    "ratio": 7.88,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "error",
+    "bg": "bg",
+    "ratio": 6.74,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "border",
+    "bg": "bg",
+    "ratio": 1.46,
+    "min": 1.3,
+    "pass": true
+   }
+  ]
+ },
+ {
+  "id": "linear-indigo",
+  "name": "Linear indigo",
+  "source": "Linear (dark app theme, brand indigo #5E6AD2)",
+  "link": "https://linear.app/brand",
+  "prov": "#5E6AD2 is Linear's published brand indigo; bg #08090A, text #F7F8F8 from Linear's app theme as catalogued by third parties (mobbin, shadcn.io); surfaces, border, status colors are unverified readings, checked here only for contrast.",
+  "note": "Near-black with a cool cast and a desaturated indigo accent. Calm, premium dev-tool feel.",
+  "t": {
+   "bg": "#08090a",
+   "surface": "#0f1011",
+   "surface-2": "#1c1c1f",
+   "border": "#23252a",
+   "text": "#f7f8f8",
+   "muted": "#8a8f98",
+   "accent": "#5e6ad2",
+   "accent-ink": "#ffffff",
+   "accent-text": "#8b93ff",
+   "success": "#4cb782",
+   "warning": "#f2783b",
+   "error": "#eb5757"
+  },
+  "checks": [
+   {
+    "fg": "text",
+    "bg": "bg",
+    "ratio": 18.73,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "text",
+    "bg": "surface",
+    "ratio": 17.9,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "bg",
+    "ratio": 6.13,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "surface",
+    "ratio": 5.86,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-ink",
+    "bg": "accent",
+    "ratio": 4.7,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "bg",
+    "ratio": 7.32,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "surface",
+    "ratio": 7.0,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "success",
+    "bg": "bg",
+    "ratio": 7.97,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "warning",
+    "bg": "bg",
+    "ratio": 7.14,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "error",
+    "bg": "bg",
+    "ratio": 5.73,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "border",
+    "bg": "bg",
+    "ratio": 1.3,
+    "min": 1.3,
+    "pass": true
+   }
+  ]
+ },
+ {
+  "id": "stripe-blurple",
+  "name": "Stripe navy + blurple",
+  "source": "Stripe (navy #0A2540, blurple #635BFF)",
+  "link": "https://stripe.com/newsroom/brand-assets",
+  "prov": "#0A2540 and #635BFF are Stripe's brand navy and blurple (third-party catalogued, mobbin); surface steps are navy tints made here; status colors unverified.",
+  "note": "Deep navy instead of black, violet-blue accent. Most colorful of the three; moves furthest from today's Geist look.",
+  "t": {
+   "bg": "#0a2540",
+   "surface": "#0f2d4d",
+   "surface-2": "#16375a",
+   "border": "#24476d",
+   "text": "#ffffff",
+   "muted": "#adbdcc",
+   "accent": "#635bff",
+   "accent-ink": "#ffffff",
+   "accent-text": "#a5a1ff",
+   "success": "#3ecf8e",
+   "warning": "#ff8f4d",
+   "error": "#ff6b8a"
+  },
+  "checks": [
+   {
+    "fg": "text",
+    "bg": "bg",
+    "ratio": 15.54,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "text",
+    "bg": "surface",
+    "ratio": 13.97,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "bg",
+    "ratio": 8.09,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "muted",
+    "bg": "surface",
+    "ratio": 7.27,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-ink",
+    "bg": "accent",
+    "ratio": 4.7,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "bg",
+    "ratio": 6.76,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "accent-text",
+    "bg": "surface",
+    "ratio": 6.08,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "success",
+    "bg": "bg",
+    "ratio": 7.78,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "warning",
+    "bg": "bg",
+    "ratio": 6.87,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "error",
+    "bg": "bg",
+    "ratio": 5.71,
+    "min": 4.5,
+    "pass": true
+   },
+   {
+    "fg": "border",
+    "bg": "bg",
+    "ratio": 1.63,
+    "min": 1.3,
+    "pass": true
+   }
+  ]
+ }
+]

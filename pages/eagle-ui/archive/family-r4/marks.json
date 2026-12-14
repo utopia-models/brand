@@ -1,0 +1,418 @@
+{
+ "run": "fleet-lu335 final round 4 (UTO-19728): Giza pyramids, sunrise light, Eagle family",
+ "concept": "c05 Akhet eye",
+ "grid": {
+  "name": "Apple app icon grid and Material product icon keylines",
+  "link": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+  "spec": "64-unit box (Material 192 dp / 3); live area 8 to 56; every pyramid at the Great Pyramid face slope 51.84 deg (base:height 1.57:1), symmetric about its own axis, all on one horizon; the eye at least 4 units from every pyramid; composition centred vertically"
+ },
+ "checks": [
+  "every pyramid at the Giza face slope 51.84 +/- 1 deg (base:height about 1.57:1), symmetric about its own axis",
+  "R-07: silhouettes whole; lit and shadow faces are fills inside them; ridge ends on the base inside; no clip-path or mask",
+  "all pyramids on one horizon, never touching or overlapping each other",
+  "the eye at least 4 units from every pyramid; composition centred vertically",
+  "badge at least 2 units from the pyramids and the eye; Eagle Live broadcast arcs at least 2 from every pyramid; no product element is red or ruby (hue 330-20 deg)",
+  "gradients, glow, rays and coursing only in the 512/192 hero; 32 px, mono and lockups are flat",
+  "16 px: hand-drawn pixel pyramids symmetric about their own axis, whole, one horizon, Giza-like widening; eye and badge touch nothing"
+ ],
+ "references": [
+  {
+   "name": "Apple app icons (Human Interface Guidelines)",
+   "link": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+  },
+  {
+   "name": "Stripe Press covers",
+   "link": "https://press.stripe.com/"
+  },
+  {
+   "name": "Raycast press kit icons",
+   "link": "https://www.raycast.com/press"
+  },
+  {
+   "name": "Arc browser icon",
+   "link": "https://arc.net/"
+  },
+  {
+   "name": "Linear brand",
+   "link": "https://linear.app/brand"
+  },
+  {
+   "name": "Top app icons on Dribbble",
+   "link": "https://dribbble.com/tags/app_icon"
+  },
+  {
+   "name": "utopiamodels.ai sand particles (front page)",
+   "link": "https://utopiamodels.ai/"
+  },
+  {
+   "name": "The Great Pyramid face angle 51.84 deg",
+   "link": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  }
+ ],
+ "tools": "Recraft vector pass not run: no Recraft key in the vault (cred find recraft: no row; no RECRAFT key under fleet-infra, fleet-apps or fleet; key job fleet-481k2 still open). Hand-built SVG in code.",
+ "lockup_prior_art": {
+  "name": "Linear mark + sentence-case wordmark lockup",
+  "link": "https://linear.app/brand"
+ },
+ "palette": {
+  "id": "cyan",
+  "name": "Clear sky",
+  "source": "Radix Colors slate + cyan (no red: Eagle Live uses broadcast arcs)",
+  "link": "https://www.radix-ui.com/colors",
+  "dark": {
+   "bg": "#111113",
+   "surface": "#18191b",
+   "text": "#edeef0",
+   "muted": "#b0b4ba",
+   "accent": "#00a2c7",
+   "accentText": "#4ccce6",
+   "hi": "#b6ecf7",
+   "subtle": "#082c36"
+  },
+  "light": {
+   "bg": "#fcfcfd",
+   "surface": "#f9f9fb",
+   "text": "#1c2024",
+   "muted": "#60646c",
+   "accent": "#00a2c7",
+   "accentText": "#107d98",
+   "hi": "#0d3c48",
+   "subtle": "#def7f9"
+  }
+ },
+ "weights": [
+  {
+   "id": "twin",
+   "name": "Twin Akhet",
+   "say": "Twin",
+   "what": "Two Giza pyramids, mirror images on one horizon, the eagle eye rising between them at sunrise. Rays and a soft blue glow spill over the lit inner faces; the outer faces fall into shadow.",
+   "prior_art": {
+    "name": "Apple app icon lighting (macOS Big Sur onward): one light source, dimensional faces, a flat glyph at small sizes",
+    "link": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   },
+   "base": false,
+   "geometry": {
+    "pyramids": [
+     {
+      "base": 24,
+      "height": 15.27,
+      "slope_deg": 51.84
+     },
+     {
+      "base": 24,
+      "height": 15.27,
+      "slope_deg": 51.84
+     }
+    ],
+    "sun": {
+     "c": [
+      32,
+      27.56
+     ],
+     "r": 8
+    },
+    "horizon": 44.44
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "badge": "none (the base mark)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M6 44.44L18 29.17L30 44.44ZM34 44.44L46 29.17L58 44.44ZM24 27.56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 26.56L38.33 24.89C38 29.56 35.33 31.89 32 31.89C28.67 31.89 26 29.89 25.67 26.56ZM31.47 28.23a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "twin-eye/icon-512.png",
+      "icon-192": "twin-eye/icon-192.png",
+      "favicon-32": "twin-eye/favicon-32.png",
+      "favicon-16": "twin-eye/favicon-16.png",
+      "hero": "twin-eye/hero.svg",
+      "icon": "twin-eye/icon.svg",
+      "mono": "twin-eye/mono.svg",
+      "lockup-dark": "twin-eye/lockup-dark.svg",
+      "lockup-light": "twin-eye/lockup-light.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "badge": "broadcast arcs from the eye (official blue, no red)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M6 44.44L18 29.17L30 44.44ZM34 44.44L46 29.17L58 44.44ZM24 27.56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 26.56L38.33 24.89C38 29.56 35.33 31.89 32 31.89C28.67 31.89 26 29.89 25.67 26.56ZM31.47 28.23a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM21.24 23.22A11.6 11.6 0 0 1 25.85 17.72L26.59 18.91A10.2 10.2 0 0 0 22.54 23.74ZM38.15 17.72A11.6 11.6 0 0 1 42.76 23.22L41.46 23.74A10.2 10.2 0 0 0 37.41 18.91ZM18.65 22.17A14.4 14.4 0 0 1 24.37 15.35L25.11 16.54A13 13 0 0 0 19.95 22.69ZM39.63 15.35A14.4 14.4 0 0 1 45.35 22.17L44.05 22.69A13 13 0 0 0 38.89 16.54Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "twin-live/icon-512.png",
+      "icon-192": "twin-live/icon-192.png",
+      "favicon-32": "twin-live/favicon-32.png",
+      "favicon-16": "twin-live/favicon-16.png",
+      "hero": "twin-live/hero.svg",
+      "icon": "twin-live/icon.svg",
+      "mono": "twin-live/mono.svg",
+      "lockup-dark": "twin-live/lockup-dark.svg",
+      "lockup-light": "twin-live/lockup-light.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "badge": "prompt badge (> and _ cut from a white disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M6 44.44L18 29.17L30 44.44ZM34 44.44L46 29.17L58 44.44ZM24 27.56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 26.56L38.33 24.89C38 29.56 35.33 31.89 32 31.89C28.67 31.89 26 29.89 25.67 26.56ZM31.47 28.23a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.4 8.1L52.4 11L49.4 13.9L49.4 12.3L50.7 11L49.4 9.7ZM53.2 12.8h3.6v1.3h-3.6Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "twin-agent/icon-512.png",
+      "icon-192": "twin-agent/icon-192.png",
+      "favicon-32": "twin-agent/favicon-32.png",
+      "favicon-16": "twin-agent/favicon-16.png",
+      "hero": "twin-agent/hero.svg",
+      "icon": "twin-agent/icon.svg",
+      "mono": "twin-agent/mono.svg",
+      "lockup-dark": "twin-agent/lockup-dark.svg",
+      "lockup-light": "twin-agent/lockup-light.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "badge": "stack badge (three sheets cut from a cyan disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M6 44.44L18 29.17L30 44.44ZM34 44.44L46 29.17L58 44.44ZM24 27.56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 26.56L38.33 24.89C38 29.56 35.33 31.89 32 31.89C28.67 31.89 26 29.89 25.67 26.56ZM31.47 28.23a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.8 7.6000000000000005h6.4v1.4h-6.4ZM49.8 10.3h6.4v1.4h-6.4ZM49.8 13h6.4v1.4h-6.4Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "twin-kit/icon-512.png",
+      "icon-192": "twin-kit/icon-192.png",
+      "favicon-32": "twin-kit/favicon-32.png",
+      "favicon-16": "twin-kit/favicon-16.png",
+      "hero": "twin-kit/hero.svg",
+      "icon": "twin-kit/icon.svg",
+      "mono": "twin-kit/mono.svg",
+      "lockup-dark": "twin-kit/lockup-dark.svg",
+      "lockup-light": "twin-kit/lockup-light.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "giza",
+   "name": "Giza dawn",
+   "say": "Giza",
+   "what": "The three pyramids of Giza (great, middle, small) on one horizon, the eye rising behind the gap at dawn, light raking across the faces that turn toward it.",
+   "prior_art": {
+    "name": "Stripe Press covers: layered geometric landscapes under one light source",
+    "link": "https://press.stripe.com/"
+   },
+   "base": false,
+   "geometry": {
+    "pyramids": [
+     {
+      "base": 23,
+      "height": 14.63,
+      "slope_deg": 51.84
+     },
+     {
+      "base": 16,
+      "height": 10.18,
+      "slope_deg": 51.84
+     },
+     {
+      "base": 10,
+      "height": 6.36,
+      "slope_deg": 51.84
+     }
+    ],
+    "sun": {
+     "c": [
+      29,
+      27.08
+     ],
+     "r": 7.5
+    },
+    "horizon": 44.42
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "badge": "none (the base mark)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.5 44.42L16 29.78L27.5 44.42ZM30 44.42L38 34.24L46 44.42ZM48.5 44.42L53.5 38.06L58.5 44.42ZM21.5 27.08a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM23.06 26.14L34.94 24.58C34.63 28.96 32.13 31.14 29 31.14C25.88 31.14 23.38 29.27 23.06 26.14ZM28.5 27.71a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "giza-eye/icon-512.png",
+      "icon-192": "giza-eye/icon-192.png",
+      "favicon-32": "giza-eye/favicon-32.png",
+      "favicon-16": "giza-eye/favicon-16.png",
+      "hero": "giza-eye/hero.svg",
+      "icon": "giza-eye/icon.svg",
+      "mono": "giza-eye/mono.svg",
+      "lockup-dark": "giza-eye/lockup-dark.svg",
+      "lockup-light": "giza-eye/lockup-light.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "badge": "broadcast arcs from the eye (official blue, no red)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.5 44.42L16 29.78L27.5 44.42ZM30 44.42L38 34.24L46 44.42ZM48.5 44.42L53.5 38.06L58.5 44.42ZM21.5 27.08a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM23.06 26.14L34.94 24.58C34.63 28.96 32.13 31.14 29 31.14C25.88 31.14 23.38 29.27 23.06 26.14ZM28.5 27.71a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM18.71 22.92A11.1 11.1 0 0 1 23.12 17.67L23.86 18.85A9.7 9.7 0 0 0 20.01 23.45ZM34.88 17.67A11.1 11.1 0 0 1 39.29 22.92L37.99 23.45A9.7 9.7 0 0 0 34.14 18.85ZM16.11 21.87A13.9 13.9 0 0 1 21.63 15.29L22.38 16.48A12.5 12.5 0 0 0 17.41 22.4ZM36.37 15.29A13.9 13.9 0 0 1 41.89 21.87L40.59 22.4A12.5 12.5 0 0 0 35.62 16.48Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "giza-live/icon-512.png",
+      "icon-192": "giza-live/icon-192.png",
+      "favicon-32": "giza-live/favicon-32.png",
+      "favicon-16": "giza-live/favicon-16.png",
+      "hero": "giza-live/hero.svg",
+      "icon": "giza-live/icon.svg",
+      "mono": "giza-live/mono.svg",
+      "lockup-dark": "giza-live/lockup-dark.svg",
+      "lockup-light": "giza-live/lockup-light.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "badge": "prompt badge (> and _ cut from a white disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.5 44.42L16 29.78L27.5 44.42ZM30 44.42L38 34.24L46 44.42ZM48.5 44.42L53.5 38.06L58.5 44.42ZM21.5 27.08a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM23.06 26.14L34.94 24.58C34.63 28.96 32.13 31.14 29 31.14C25.88 31.14 23.38 29.27 23.06 26.14ZM28.5 27.71a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.4 8.1L52.4 11L49.4 13.9L49.4 12.3L50.7 11L49.4 9.7ZM53.2 12.8h3.6v1.3h-3.6Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "giza-agent/icon-512.png",
+      "icon-192": "giza-agent/icon-192.png",
+      "favicon-32": "giza-agent/favicon-32.png",
+      "favicon-16": "giza-agent/favicon-16.png",
+      "hero": "giza-agent/hero.svg",
+      "icon": "giza-agent/icon.svg",
+      "mono": "giza-agent/mono.svg",
+      "lockup-dark": "giza-agent/lockup-dark.svg",
+      "lockup-light": "giza-agent/lockup-light.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "badge": "stack badge (three sheets cut from a cyan disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.5 44.42L16 29.78L27.5 44.42ZM30 44.42L38 34.24L46 44.42ZM48.5 44.42L53.5 38.06L58.5 44.42ZM21.5 27.08a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM23.06 26.14L34.94 24.58C34.63 28.96 32.13 31.14 29 31.14C25.88 31.14 23.38 29.27 23.06 26.14ZM28.5 27.71a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.8 7.6000000000000005h6.4v1.4h-6.4ZM49.8 10.3h6.4v1.4h-6.4ZM49.8 13h6.4v1.4h-6.4Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "giza-kit/icon-512.png",
+      "icon-192": "giza-kit/icon-192.png",
+      "favicon-32": "giza-kit/favicon-32.png",
+      "favicon-16": "giza-kit/favicon-16.png",
+      "hero": "giza-kit/hero.svg",
+      "icon": "giza-kit/icon.svg",
+      "mono": "giza-kit/mono.svg",
+      "lockup-dark": "giza-kit/lockup-dark.svg",
+      "lockup-light": "giza-kit/lockup-light.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "capstone",
+   "name": "Rising capstone",
+   "say": "Capstone",
+   "what": "One great pyramid with the eagle eye rising above its apex like a capstone of light; rays fan out and blue sand-light particles drift around the eye. Note: an eye above a single pyramid reads close to the Eye of Providence on the US dollar bill.",
+   "prior_art": {
+    "name": "Raycast and Arc app icons (glow and depth in a simple glyph) plus the utopiamodels.ai sand particles redrawn in Clear sky light",
+    "link": "https://www.raycast.com/press"
+   },
+   "base": false,
+   "geometry": {
+    "pyramids": [
+     {
+      "base": 44,
+      "height": 28,
+      "slope_deg": 51.84
+     }
+    ],
+    "sun": {
+     "c": [
+      32,
+      16
+     ],
+     "r": 8
+    },
+    "horizon": 56
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "badge": "none (the base mark)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10 56L32 28L54 56ZM24 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 15L38.33 13.33C38 18 35.33 20.33 32 20.33C28.67 20.33 26 18.33 25.67 15ZM31.47 16.67a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "capstone-eye/icon-512.png",
+      "icon-192": "capstone-eye/icon-192.png",
+      "favicon-32": "capstone-eye/favicon-32.png",
+      "favicon-16": "capstone-eye/favicon-16.png",
+      "hero": "capstone-eye/hero.svg",
+      "icon": "capstone-eye/icon.svg",
+      "mono": "capstone-eye/mono.svg",
+      "lockup-dark": "capstone-eye/lockup-dark.svg",
+      "lockup-light": "capstone-eye/lockup-light.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "badge": "broadcast arcs from the eye (official blue, no red)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10 56L32 28L54 56ZM24 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 15L38.33 13.33C38 18 35.33 20.33 32 20.33C28.67 20.33 26 18.33 25.67 15ZM31.47 16.67a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM21.24 11.66A11.6 11.6 0 0 1 25.85 6.16L26.59 7.35A10.2 10.2 0 0 0 22.54 12.18ZM38.15 6.16A11.6 11.6 0 0 1 42.76 11.66L41.46 12.18A10.2 10.2 0 0 0 37.41 7.35ZM18.65 10.61A14.4 14.4 0 0 1 24.37 3.79L25.11 4.98A13 13 0 0 0 19.95 11.13ZM39.63 3.79A14.4 14.4 0 0 1 45.35 10.61L44.05 11.13A13 13 0 0 0 38.89 4.98Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "capstone-live/icon-512.png",
+      "icon-192": "capstone-live/icon-192.png",
+      "favicon-32": "capstone-live/favicon-32.png",
+      "favicon-16": "capstone-live/favicon-16.png",
+      "hero": "capstone-live/hero.svg",
+      "icon": "capstone-live/icon.svg",
+      "mono": "capstone-live/mono.svg",
+      "lockup-dark": "capstone-live/lockup-dark.svg",
+      "lockup-light": "capstone-live/lockup-light.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "badge": "prompt badge (> and _ cut from a white disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10 56L32 28L54 56ZM24 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 15L38.33 13.33C38 18 35.33 20.33 32 20.33C28.67 20.33 26 18.33 25.67 15ZM31.47 16.67a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.4 8.1L52.4 11L49.4 13.9L49.4 12.3L50.7 11L49.4 9.7ZM53.2 12.8h3.6v1.3h-3.6Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "capstone-agent/icon-512.png",
+      "icon-192": "capstone-agent/icon-192.png",
+      "favicon-32": "capstone-agent/favicon-32.png",
+      "favicon-16": "capstone-agent/favicon-16.png",
+      "hero": "capstone-agent/hero.svg",
+      "icon": "capstone-agent/icon.svg",
+      "mono": "capstone-agent/mono.svg",
+      "lockup-dark": "capstone-agent/lockup-dark.svg",
+      "lockup-light": "capstone-agent/lockup-light.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "badge": "stack badge (three sheets cut from a cyan disk)",
+     "svg": {
+      "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10 56L32 28L54 56ZM24 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM25.67 15L38.33 13.33C38 18 35.33 20.33 32 20.33C28.67 20.33 26 18.33 25.67 15ZM31.47 16.67a1.87 1.87 0 1 0 3.73 0a1.87 1.87 0 1 0 -3.73 0ZM46.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM49.8 7.6000000000000005h6.4v1.4h-6.4ZM49.8 10.3h6.4v1.4h-6.4ZM49.8 13h6.4v1.4h-6.4Z\"/></svg>"
+     },
+     "files": {
+      "icon-512": "capstone-kit/icon-512.png",
+      "icon-192": "capstone-kit/icon-192.png",
+      "favicon-32": "capstone-kit/favicon-32.png",
+      "favicon-16": "capstone-kit/favicon-16.png",
+      "hero": "capstone-kit/hero.svg",
+      "icon": "capstone-kit/icon.svg",
+      "mono": "capstone-kit/mono.svg",
+      "lockup-dark": "capstone-kit/lockup-dark.svg",
+      "lockup-light": "capstone-kit/lockup-light.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

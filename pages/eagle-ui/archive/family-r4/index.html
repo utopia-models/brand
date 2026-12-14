@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle family mark</title>
+<link rel="icon" href="twin-eye/favicon-32.png">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1440px;margin:0 auto;padding:20px 12px 72px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:21px;font-weight:600;margin:40px 0 6px;letter-spacing:-.01em}h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.sub{color:var(--ink2);line-height:1.5;font-size:13.5px;max-width:900px;margin:0 0 12px}
+a{color:var(--uto-color-link)}code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:14px;min-width:0}
+/* the compact 3 x 4 grid: one phone screen */
+#grid{scroll-margin-top:8px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 6px;max-width:760px}
+.g .ph{font-size:11px;color:var(--ink2);text-align:center;font-weight:500}
+.g .dir{grid-column:1/-1;font-size:13px;font-weight:600;margin-top:6px;display:flex;gap:8px;align-items:baseline}.g .dir span{font-weight:400;color:var(--ink2);font-size:11.5px}
+.cell{border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:6px;display:flex;gap:5px;align-items:center;justify-content:center}
+.cell .ic{width:46%;max-width:72px;aspect-ratio:1;height:auto;display:block;border-radius:22%}
+.cell .fv{display:flex;flex-direction:column;gap:4px;align-items:center}.cell .fv img{display:block}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media (max-width:900px){.heroes{grid-template-columns:1fr}}
+.heroes img{width:100%;max-width:512px;height:auto;display:block}
+.heroes p{font-size:13px;color:var(--ink2);line-height:1.5;margin:8px 0 0}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:900px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.m p{margin:0;font-size:12px;color:var(--ink2)}
+.m .big{width:192px;max-width:100%;height:auto;display:block}
+.sizes{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;font-size:11px;color:var(--ink2)}.sizes div{display:flex;flex-direction:column;gap:3px;align-items:center}
+.zoom{image-rendering:pixelated}
+.lk{width:100%;border-radius:8px;padding:6px 8px}.lk img{height:28px;width:auto;max-width:100%;display:block}.lk.d{background:var(--d-bg);border:1px solid var(--line)}.lk.l{background:var(--l-bg)}
+.home{border-radius:22px;padding:18px 12px 14px;background:var(--d-subtle);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--d-text);text-align:center}.app img{width:56px;height:56px;border-radius:50%;display:block}
+ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--ink2)}
+</style></head><body><main>
+<h1>Eagle family mark, round 4</h1>
+<p class="sub">These are three directions for the Eagle mark. The pyramids use real Giza proportions: the Great Pyramid's 51.84° face, wider than tall, each symmetric about its own centre. A lit face and a shadow face make them read as pyramids, and no outline is ever cut. The eagle eye rises at sunrise in the official blue, with glow and rays. Every mark is drawn for all four Eagle products. <a href="#heroes">Heroes at 512</a> · <a href="marks.json">marks.json</a> · <a href="r3/">round 3</a> · <a href="../explore/">every iteration</a></p>
+
+<section id="grid"><div class="g" id="g"></div><p class="sub" style="margin-top:8px">Each cell shows the app icon (hero), then the flat favicons at real 32 and 16 px.</p></section>
+
+<h2 id="heroes">The three directions at hero size</h2>
+<div class="heroes" id="hero"></div>
+<div id="dirs"></div>
+<h2>Rules, checks and references</h2>
+<div class="card"><p class="sub" id="gridspec"></p><ul id="checks"></ul><h3 style="margin-top:12px">Awe references studied</h3><ul id="refs"></ul><p class="sub" style="margin-top:10px" id="tools"></p>
+<p class="sub">Generator: <code>eagle-ui-work/logo-design/gen-final.mjs</code>. It fails the run if any check breaks. Colours are Radix slate, cyan and ruby (live dot only); there is no gold and no warm hue.</p></div>
+</main>
+<script>
+const $=(s)=>document.querySelector(s);
+(async()=>{
+ const M=await (await fetch('marks.json')).json();const st=document.documentElement.style;
+ for(const m of ['dark','light'])for(const [k,v] of Object.entries(M.palette[m]))st.setProperty(`--${m[0]}-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}`,v);
+ const D=M.weights,P=D[0].members.map(m=>m.name);
+ $('#g').innerHTML=P.map(n=>`<div class="ph">${n}</div>`).join('')+D.map((d,i)=>`<div class="dir">${i+1}. ${d.name}<span>say "${d.say}"</span></div>`+d.members.map(m=>`<div class="cell"><img class="ic" src="${m.files['icon-192']}" alt="${d.name} ${m.name} app icon"><div class="fv"><img src="${m.files['favicon-32']}" width="32" height="32" alt=""><img src="${m.files['favicon-16']}" width="16" height="16" alt=""></div></div>`).join('')).join('');
+ $('#hero').innerHTML=D.map((d,i)=>`<div class="card"><h3>${i+1}. ${d.name}</h3><a href="${d.members[0].files['icon-512']}"><img src="${d.members[0].files['icon-512']}" width="512" height="512" alt="${d.name} 512"></a><p>${d.what}</p><p>Copied from: <a href="${d.prior_art.link}">${d.prior_art.name}</a>.</p><p>Pyramids: ${d.geometry.pyramids.map(p=>`base ${p.base} × height ${p.height} (${p.slope_deg}°)`).join(', ')}.</p></div>`).join('');
+ $('#dirs').innerHTML=D.map((d,i)=>`<h2>${i+1}. ${d.name}: the family</h2><div class="fam">${d.members.map(m=>`<div class="card m"><h3>${m.name}</h3><p>Badge: ${m.badge}</p>
+  <img class="big" src="${m.files['icon-192']}" width="192" height="192" alt="">
+  <div class="sizes"><div><img src="${m.files['favicon-32']}" width="32" height="32" alt="">32</div><div><img src="${m.files['favicon-16']}" width="16" height="16" alt="">16</div><div><img class="zoom" src="${m.files['favicon-32']}" width="64" height="64" alt="">32 ×2</div><div><img class="zoom" src="${m.files['favicon-16']}" width="64" height="64" alt="">16 ×4</div></div>
+  <div class="lk d"><img src="${m.files['lockup-dark']}" alt=""></div><div class="lk l"><img src="${m.files['lockup-light']}" alt=""></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:10px"><h3>Android home screen</h3><div class="home">${d.members.map(m=>`<div class="app"><img src="${m.files['icon-192']}" alt="">${m.name}</div>`).join('')}</div></div>`).join('');
+ $('#gridspec').innerHTML=`Grid: <a href="${M.grid.link}">${M.grid.name}</a>: ${M.grid.spec}.`;
+ $('#checks').innerHTML=M.checks.map(c=>`<li>${c}</li>`).join('');
+ $('#refs').innerHTML=M.references.map(r=>`<li><a href="${r.link}">${r.name}</a></li>`).join('');
+ $('#tools').textContent='Tools: '+M.tools;
+ document.body.dataset.ready='1';
+ if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}
+})();
+</script></body></html>
