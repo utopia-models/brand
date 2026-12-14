@@ -19,6 +19,7 @@ jobs:
     runs-on: ${{ fromJSON(inputs.runs-on || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }      # the archive guard's merge-base needs full history (a depth-limited fetch failed it on 12-14)
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Fetch the lint from the brand library
