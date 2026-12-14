@@ -4,6 +4,7 @@
     "packages/eagle-ui/src/theme.js",
     "packages/sand-engine/**",
     "packages/scenes/**",
+    "stories/Scenes.stories.js",
     "stories/Tokens.stories.js",
     "pages/preview/utopiamodels/index.html"
   ],
