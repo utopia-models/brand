@@ -1,0 +1,57 @@
+# Reference library for logo-design: real marks we copy from. Each: what to copy, source link, tags.
+# Add a mark only with a source link. Tags: bird, eagle, head-profile, one-shape, dev-tool, wordmark, geometric.
+- name: Eagle Eye falcon (current)
+  owner: Utopia Models
+  link: https://brand.utopiamodels.ai/eagle-ui/logos/falcon-current.svg
+  tags: [bird, head-profile, one-shape]
+  copy: the style Tyler likes; dome head, open hooked beak, bold negative-space eye, flat neck base, chunky weight
+- name: USPS sonic eagle (1993)
+  owner: United States Postal Service
+  link: https://facts.usps.com/history/
+  tags: [bird, eagle, head-profile]
+  copy: eagle head in profile leaning forward, the beak as the leading edge, white head against dark
+- name: Philadelphia Eagles head (1996)
+  owner: Philadelphia Eagles (NFL)
+  link: https://en.wikipedia.org/wiki/Logos_and_uniforms_of_the_Philadelphia_Eagles
+  tags: [bird, eagle, head-profile]
+  copy: scowling brow over the eye, heavy hooked beak, feather edge where the white head meets the neck
+- name: Twitter bird (2012)
+  owner: Twitter (Martin Grasser)
+  link: https://en.wikipedia.org/wiki/Twitter_bird
+  tags: [bird, one-shape, geometric]
+  copy: one filled shape built from circle arcs; reads at 16 px
+- name: Mozilla dinosaur head (Shepard Fairey)
+  owner: Mozilla
+  link: https://en.wikipedia.org/wiki/Mozilla_(mascot)
+  tags: [head-profile, one-shape]
+  copy: a creature head in profile as a solid mark with cut-in detail
+- name: Cornell Lab of Ornithology
+  owner: Cornell Lab
+  link: https://www.birds.cornell.edu/home/
+  tags: [bird, one-shape]
+  copy: a simple bird silhouette that stays legible small; field-mark accuracy (https://www.allaboutbirds.org/guide/Bald_Eagle/id)
+- name: German Bundesadler (1997 federal design)
+  owner: Federal Government of Germany
+  link: https://en.wikipedia.org/wiki/Coat_of_arms_of_Germany
+  tags: [bird, eagle, geometric]
+  copy: frontal heraldic eagle, fingered wing feathers, fan tail (for a full-body variant)
+- name: Mailchimp Freddie (2018 redraw)
+  owner: Mailchimp
+  link: https://mailchimp.com/about/brand-assets/
+  tags: [head-profile, one-shape]
+  copy: a character head reduced to one confident shape with few interior cuts
+- name: Vercel triangle
+  owner: Vercel
+  link: https://vercel.com/geist/brands
+  tags: [dev-tool, geometric]
+  copy: monochrome mark that works on black and white, no gradient
+- name: Linear
+  owner: Linear
+  link: https://linear.app/brand
+  tags: [dev-tool, geometric]
+  copy: one-colour mark, consistent stroke, sits beside a sentence-case wordmark
+- name: Raycast
+  owner: Raycast
+  link: https://www.raycast.com/press
+  tags: [dev-tool, geometric]
+  copy: app icon tile that reads at Dock and favicon sizes
