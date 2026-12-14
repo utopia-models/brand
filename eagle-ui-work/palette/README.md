@@ -13,3 +13,7 @@ The colours every Eagle surface uses, as tokens, copied from a proven brand syst
 - **Options (2026-12-14):** Geist + blue (Vercel Geist, today's library), Linear indigo, Stripe navy + blurple. All pairs pass AA.
 - **Chosen:** none yet; card to Tyler (UTO-19553). Until then the shipped tokens stay Geist neutral.
 - **Done-check:** `curl -s https://brand.utopiamodels.ai/eagle-ui/falcon/palettes.json | grep -q geist-blue` and `node scripts/brand-lint.mjs` exits 0.
+
+Round 2 (UTO-19586): four future palettes from Radix Colors 12-step scales, light and dark, every text pair AA:
+Iris (slate + iris), Clear sky (slate + cyan), Jade (sage + jade), Pearl (sand + violet, FLAG sand tie-in, warm greys only).
+Regenerate: `node eagle-ui-work/palette/palgen.mjs <radix index.js> pages/eagle-ui/explore/palettes.json`. Live: https://brand.utopiamodels.ai/eagle-ui/explore/#palettes

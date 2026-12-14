@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle Eye explore</title>
+<link rel="icon" href="marks/c05-eye.svg">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line);--ok:var(--uto-color-success);--bad:var(--uto-color-error)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:32px 16px 72px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:21px;font-weight:600;margin:44px 0 6px;letter-spacing:-.01em}h3{margin:0;font-size:16px;font-weight:600}
+.lede,.sub{color:var(--ink2);line-height:1.55;font-size:15px;max-width:860px;margin:0 0 16px}.sub{font-size:14px}
+a{color:var(--uto-color-link)}code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
+.row{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+ul.carry{margin:0;padding-left:18px;line-height:1.6;font-size:14px;color:var(--ink2)}ul.carry b{color:var(--ink)}
+/* concepts */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cc{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:14px;display:flex;flex-direction:column;gap:10px}
+.cc .top{display:flex;gap:12px;align-items:flex-start}.cc .big svg{width:112px;height:112px;display:block;border-radius:24px}
+.cc p{margin:2px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.45}.cc .tie{font-size:11.5px;margin-top:6px}
+.flag{color:var(--uto-color-focus)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font-size:12px}
+.bar.light{background:var(--ink);color:var(--bg)}.bar nav{display:flex;gap:10px;opacity:.6}
+.lock{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em}.lock svg{width:24px;height:24px;display:block;border-radius:6px}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:10.5px;color:var(--ink2)}.fam svg{width:100%;max-width:52px;height:auto;display:block;margin:0 auto 3px}
+.fav{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--ink2)}.fav canvas{display:block}.fav canvas.z{width:64px;height:64px;image-rendering:pixelated}
+.id{font:11px "Geist Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px}
+/* palettes */
+.pt{display:flex;gap:8px;margin:6px 0 12px}.pt button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}.pt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scale{display:grid;grid-template-columns:70px repeat(12,1fr);gap:3px;align-items:center;font:10px "Geist Mono",monospace;color:var(--ink2);margin-bottom:3px}.scale i{display:block;height:26px;border-radius:4px}
+.pal{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;margin-top:12px}@media (max-width:900px){.pal{grid-template-columns:1fr}}
+.pal>div{min-width:0}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--ink2);font-weight:500}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.apps{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}@media (max-width:700px){.apps{grid-template-columns:1fr}}
+.ph{border-radius:26px;border:6px solid var(--uto-color-bg-deep);background:var(--p-bg);color:var(--p-text);overflow:hidden;font-size:12px;width:230px;max-width:100%}
+.ph .hd{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font-weight:600;font-size:15px}.ph .hd svg{width:26px;height:26px;border-radius:7px}
+.chips{display:flex;gap:6px;padding:0 12px 8px;flex-wrap:wrap}.chip{border:1px solid var(--p-border);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--p-muted)}.chip.on{background:var(--p-accent);color:var(--p-accent-ink);border-color:var(--p-accent)}
+.lead{display:flex;gap:9px;padding:9px 12px;border-top:1px solid var(--p-border);align-items:center}.av{width:28px;height:28px;border-radius:50%;background:var(--p-accent-subtle);color:var(--p-badge-text);display:grid;place-items:center;font-weight:600;font-size:11px;flex:none}
+.lead .m{flex:1;min-width:0}.lead .m b{display:block;font-weight:500}.lead .m span{color:var(--p-muted);font-size:11px}
+.bdg{font-size:10px;border-radius:999px;padding:2px 7px;background:var(--p-accent-subtle);color:var(--p-badge-text)}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid var(--p-border);padding:9px 0 11px;color:var(--p-muted);font-size:10.5px;background:var(--p-surface)}.tabs b{color:var(--p-accent-text);font-weight:600}
+.mock{border-radius:10px;overflow:hidden;background:var(--p-bg);color:var(--p-text);border:1px solid var(--p-border);font-size:13px}
+.mock .mh{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border-bottom:1px solid var(--p-border)}.mock .mh nav{display:flex;gap:12px;color:var(--p-muted);font-size:12px;flex:1}.mock .mh nav b{color:var(--p-text);font-weight:500}
+.mock .lock{font-size:13px}.mock .lock svg{width:22px;height:22px}
+.btn{border-radius:6px;padding:7px 11px;font-weight:500;font-size:12px;white-space:nowrap;display:inline-block;text-align:center}.pri{background:var(--p-accent);color:var(--p-accent-ink)}.sec{border:1px solid var(--p-border-strong);color:var(--p-text)}
+.mock .bd{padding:16px 14px}.mock h4{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}.mu{color:var(--p-muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}@media (max-width:600px){.plans{grid-template-columns:1fr}.mock .mh nav{display:none}}
+.plan{border:1px solid var(--p-border);border-radius:8px;padding:11px;display:flex;flex-direction:column;gap:7px;background:var(--p-surface)}.plan.hi{border-color:var(--p-accent)}.plan .pr{font-size:20px;font-weight:600}
+.plan ul{margin:0;padding:0;list-style:none;color:var(--p-muted);font-size:11.5px;display:flex;flex-direction:column;gap:3px}.plan li::before{content:"✓ ";color:var(--p-success)}
+.status{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:11px}.status span{border:1px solid var(--p-border);border-radius:999px;padding:2px 8px}
+.icons{display:flex;gap:10px;margin-top:10px;align-items:center}.icons svg{width:64px;height:64px;border-radius:14px}
+.tw{overflow-x:auto}
+</style></head><body><main>
+<h1>Eagle Eye: wider exploration</h1>
+<p class="lede">Round 2. Fourteen genuinely different directions for the Eagle Eye mark, in colour, each shown as an app icon, a header and a favicon, with the family it makes for Eagle Live, Agent Eagle and Eagle services. Then four palettes chosen for where product brands are going, not for what ships today. Drawn from Utopia's own brand as its first product family. Nothing ships until a direction and a palette are picked.</p>
+
+<h2 id="utopia">1. What carries over from Utopia</h2>
+<p class="sub">Read from the live utopiamodels.ai front page, the brand package scenes (<code>packages/scenes</code>: cord, steps, pyramid, Giza, sun and rays, Akhet), the design language Tyler praised on 2026-11-13, and the 12-11 brand vision (hardware, Nothing look). Google Drive brand folders were not readable from this session.</p>
+<div class="grid2">
+ <div class="row"><h3>Carry over</h3><ul class="carry">
+  <li><b>The Akhet mark</b>: two peaks with the sun between them, the utopiamodels.ai logo. Used directly in c05.</li>
+  <li><b>Sand made of light</b>: particles that form a shape, lit by a moving guide light, with pearl-blue and lilac sheen inside the light (c06, the Pearl palette).</li>
+  <li><b>Scenes as shapes</b>: step pyramid (c14 strata, c10 chevrons), sun and rays over the horizon (c07), the builder's cord (c12 monoline).</li>
+  <li><b>Near-black ink</b> as the stage; one bright subject in the middle; thin precise lines with small triangle tips.</li>
+  <li><b>The Nothing hardware look</b> from the 12-11 vision: dot matrix, one lit point (c11).</li>
+ </ul></div>
+ <div class="row"><h3>Leave behind</h3><ul class="carry">
+  <li><b>Flat yellow-gold</b> on any component, button or icon fill. Gold stays only in the front-page sand animation; here the light is pearl, blue and lilac.</li>
+  <li><b>Eye of Horus, ankh, scarab, deities</b>: the brand rules ban them. The current falcon's eye is a Horus eye, one more reason to move off it.</li>
+  <li><b>Words on the mark</b>, cards and panels as decoration; the magic bar is one shape that feels alive.</li>
+ </ul></div>
+</div>
+
+<h2 id="marks">2. Fourteen directions</h2>
+<p class="sub">Every mark is SVG made from code (<code>eagle-ui-work/logo-design/gen-marks.mjs</code>); every colour is a Radix Colors value. Family: Eagle Eye is the base tile; Eagle Live adds the live dot; Agent Eagle adds a prompt badge; Eagle services adds a plus badge. Favicons are real 16 and 32 px rasters.</p>
+<div class="cg" id="concepts"></div>
+
+<h2 id="palettes">3. Palettes for the future</h2>
+<div class="row"><h3>What leading product brands converge on</h3><ul class="carry">
+ <li><b>Neutral first, one accent</b>: Vercel Geist (<a href="https://vercel.com/geist/colors">vercel.com/geist/colors</a>), Linear (<a href="https://linear.app/now/how-we-redesigned-the-linear-ui">linear.app redesign, LCH-generated themes</a>), Notion and Raycast put about 90% of the UI in greys and spend colour on one action and status.</li>
+ <li><b>Twelve-step scales, each step with a job</b>: Radix (<a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale">steps 1-2 backgrounds, 3-5 components, 6-8 borders, 9-10 solid, 11-12 text</a>); Material 3 tonal palettes (<a href="https://m3.material.io/styles/color/system/how-the-system-works">m3.material.io</a>); Stripe's perceptual accessible scales (<a href="https://stripe.com/blog/accessible-color-systems">stripe.com/blog/accessible-color-systems</a>).</li>
+ <li><b>Light and dark from the same scale</b>, checked for contrast at every text pair; wide-gamut (P3) variants for modern screens.</li>
+ <li><b>Accent hue trend</b>: blue-violet dominates AI tools (Linear indigo, Stripe blurple); Arc and Raycast use multi-colour gradients only in icons and hero art, never in components; Figma keeps brand colours out of the editor UI.</li>
+ <li><b>So for Eagle</b>: Radix neutrals + one accent scale, status colours kept apart from the accent, gradients reserved for icons. No yellow, gold or amber in any palette.</li>
+</ul></div>
+<div id="pals"></div>
+
+<h2 id="tools">4. Tools used this round</h2>
+<p class="sub">Code-drawn SVG from Radix Colors (free). Raster AI exploration was attempted on the tools we hold: Gemini image (no free image quota), OpenRouter (no image credit), Higgsfield (no credits). The Recraft API key (up to $20 on the 7800 card, authorized) is being set up as a fleet job; its vector explorations of the picked directions go on this page when it lands.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const sized=(svg,cls='')=>svg.replace('<svg ','<svg '+(cls?`class="${cls}" `:'')+'aria-hidden="true" ');
+function raster(svg,px){const c=document.createElement('canvas');c.width=c.height=px;const i=new Image();i.onload=()=>c.getContext('2d').drawImage(i,0,0,px,px);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return c}
+(async()=>{
+ const cs=await (await fetch('concepts.json')).json();const ps=await (await fetch('palettes.json')).json();
+ const byId=Object.fromEntries(cs.map(c=>[c.id,c]));
+ const G=$('#concepts');
+ for(const c of cs){const el=document.createElement('article');el.className='cc';el.id=c.id;
+  el.innerHTML=`<div class="top"><div class="big">${sized(c.icons.eye)}</div><div><h3>${c.name}<span class="id">${c.id}</span></h3><p>${c.direction}</p><p class="tie ${/FLAG/.test(c.utopia)?'flag':''}">Utopia: ${c.utopia}</p></div></div>
+  <div class="bar"><span class="lock">${sized(c.icons.eye)}Eagle Eye</span><nav><span>Leads</span><span>Pricing</span></nav></div>
+  <div class="bar light"><span class="lock">${sized(c.icons.eye)}Eagle Eye</span><nav><span>Docs</span><span>Demo</span></nav></div>
+  <div class="fam"><div>${sized(c.icons.eye)}Eagle Eye</div><div>${sized(c.icons.live)}Eagle Live</div><div>${sized(c.icons.agent)}Agent Eagle</div><div>${sized(c.icons.services)}Eagle services</div></div>
+  <div class="fav" data-f></div>`;
+  const f=el.querySelector('[data-f]');f.append(raster(c.icons.eye,16),'16',raster(c.icons.eye,32),'32');const z=raster(c.icons.eye,16);z.className='z';f.append(z,'16 px x4');
+  G.append(el)}
+ const iconFor={iris:'c01',cyan:'c02',jade:'c08',pearl:'c06'};const alt={iris:'c05',cyan:'c14',jade:'c04',pearl:'c05'};
+ const P=$('#pals');
+ for(const p of ps){const s=document.createElement('section');s.className='row';s.id='pal-'+p.id;P.append(s);
+  const render=(mode)=>{const m=p.modes[mode];
+   const sc=(label,arr)=>`<div class="scale"><span>${label}</span>${arr.map((h,i)=>`<i title="${i+1}: ${h}" style="background:${h}"></i>`).join('')}</div>`;
+   const rows=m.checks.map(c=>`<tr><td>${c.fg} on ${c.bg}</td><td>${c.ratio}:1</td><td class="${c.pass?'ok':'bad'}">${c.pass?'pass':'fail'} (${c.min})</td></tr>`).join('');
+   const ic=byId[iconFor[p.id]],ic2=byId[alt[p.id]];
+   s.innerHTML=`<h3>${p.name} <span class="id">${p.source}</span></h3><p class="sub" style="margin:6px 0 0">${p.why} <span class="${/FLAG/.test(p.risk)?'flag':''}">${p.risk}</span> Source: <a href="${p.link}">Radix Colors</a>.</p>
+   <div class="pt"><button data-m="dark" aria-pressed="${mode==='dark'}">Dark</button><button data-m="light" aria-pressed="${mode==='light'}">Light</button></div>
+   ${sc(p.neutral,m.neutral)}${sc(p.accent,m.accent)}
+   <div class="pal"><div><table><thead><tr><th>Pair (${mode})</th><th>Ratio</th><th>WCAG AA</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="icons">${sized(ic.icons.eye)}${sized(ic2.icons.eye)}<span class="sub" style="margin:0;font-size:12px">${ic.name} and ${ic2.name} with this palette</span></div></div>
+   <div class="apps" data-v><div class="ph"><div class="hd">${sized(ic.icons.eye)}Leads</div><div class="chips"><span class="chip on">All</span><span class="chip">Startups</span><span class="chip">Upwork</span></div>
+     <div class="lead"><span class="av">KS</span><span class="m"><b>Kerim S.</b><span>Seed startup, hiring AI eng</span></span><span class="bdg">New</span></div>
+     <div class="lead"><span class="av">RA</span><span class="m"><b>Resul A.</b><span>Replied 2 h ago</span></span><span class="bdg" style="color:var(--p-success)">Replied</span></div>
+     <div class="lead"><span class="av">MO</span><span class="m"><b>Maya O.</b><span>Follow up today</span></span><span class="bdg" style="color:var(--p-warning)">Due</span></div>
+     <div class="tabs"><b>Leads</b><span>Accounts</span><span>Live</span><span>Me</span></div></div>
+    <div class="mock"><div class="mh"><span class="lock">${sized(ic.icons.eye)}Eagle Eye</span><nav><span>Docs</span><span>Demo</span><b>Pricing</b></nav><span class="btn pri">Get Eagle Eye</span></div>
+     <div class="bd"><h4>Pricing</h4><div class="mu">Self-host free, or use the hosted app.</div>
+     <div class="plans"><div class="plan"><b>Free</b><div class="pr">$0</div><span class="btn sec">Start free</span><ul><li>1 member</li><li>100 leads a month</li></ul></div>
+     <div class="plan hi"><b>Pro <span class="bdg">14-day trial</span></b><div class="pr">$25</div><span class="btn pri">Start the trial</span><ul><li>All lead types</li><li>No lead cap</li></ul></div>
+     <div class="plan"><b>Run it for me</b><div class="pr">$200</div><span class="btn sec">See the plan</span><ul><li>Set up for you</li><li>Weekly call</li></ul></div></div>
+     <div class="status"><span style="color:var(--p-success)">Synced</span><span style="color:var(--p-warning)">Trial ends in 3 days</span><span style="color:var(--p-error)">Payment failed</span><span style="color:var(--p-accent-text)">Link</span></div></div></div></div></div>`;
+   const v=s.querySelector('[data-v]');for(const [k,val] of Object.entries(m.t))v.style.setProperty('--p-'+k,val);
+   s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>render(b.dataset.m));};
+  render('dark');}
+ document.body.dataset.ready='1';
+})();
+</script></body></html>
