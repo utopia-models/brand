@@ -132,7 +132,9 @@ function scan(src, file) {
   // named colours count only where they are a colour value: CSS declarations, style props, Compose Color.Yellow
   for (const m of src.matchAll(NAMED_GOLD)) {
     const before = src.slice(Math.max(0, m.index - 40), m.index);
-    const ctx = /(color|background|bg|fill|stroke|border|outline|shadow|accent|caret|stop-color|tint)[\w-]*["']?\s*[:=]\s*["'`]?[^;\n{}]*$/i.test(before) || /Color\.$/.test(before);
+    // a colour value: `color: gold`, `border:1px solid gold` (CSS, no quote or tag between) or `color="gold"`/`color: 'gold'` (attr/JS);
+    // a word in text after a tag (`fill="#ededed">Gold tables`, the medallion layer) is not a colour
+    const ctx = /(color|background|bg|fill|stroke|border|outline|shadow|accent|caret|stop-color|tint)[\w-]*\s*:\s*[^;\n{}<>"'`]*$/i.test(before) || /(color|background|bg|fill|stroke|border|outline|shadow|accent|caret|stop-color|tint)[\w-]*["']?\s*[:=]\s*["'`]\s*$/i.test(before) || /Color\.$/.test(before);
     if (!ctx) continue;
     if (skipLine(m.index)) continue;
     hits.push({ index: m.index, text: m[0], gold: true, named: true });
