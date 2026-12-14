@@ -40,6 +40,12 @@ for (const p of kit.products) {
     'favicon-32.png': await png(flat, 32), 'favicon-16.png': await sharp(f16, { density: 72 }).resize(16, 16, { kernel: 'nearest' }).png().toBuffer(),
     'apple-touch-icon.png': await png(hero, 180), 'og.png': await sharp(svg(`og-${p.id}.svg`)).resize(1200, 630).png().toBuffer() };
   files['favicon.ico'] = ico([[16, files['favicon-16.png']], [32, files['favicon-32.png']], [48, await png(flat, 48)]]);
+  files['favicon-48.png'] = await png(flat, 48); files['favicon-64.png'] = await png(flat, 64); files['icon-1024.png'] = await png(hero, 1024);
+  const glyphOnly = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g transform="translate(25.2 25.2) scale(0.9)">${flat.toString().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<rect width="64" height="64" rx="14" fill="[^"]+"\/>/, '')}</g></svg>`);
+  files['adaptive-foreground-1024.png'] = await sharp(glyphOnly, { density: 72 * 1024 / 108 }).resize(1024, 1024).png().toBuffer();
+  files['maskable-512.png'] = await sharp({ create: { width: 512, height: 512, channels: 4, background: kit.background } }).composite([{ input: await sharp(glyphOnly, { density: 72 * 512 / 108 }).resize(512, 512).png().toBuffer() }]).png().toBuffer();
+  files['maskable-192.png'] = await sharp(files['maskable-512.png']).resize(192, 192).png().toBuffer();
+  files['icon-big.ico'] = ico([[16, files['favicon-16.png']], [24, await png(flat, 24)], [32, files['favicon-32.png']], [48, files['favicon-48.png']], [64, files['favicon-64.png']], [256, await png(hero, 256)]]);
   for (const [n, b] of Object.entries(files)) { put(d2 + n, b); if (d === '') put(n, b); }
   for (const [n, src] of [['icon.svg', `hero-${p.id}.svg`], ['icon-flat.svg', `flat-${p.id}.svg`], ['favicon.svg', `flat-${p.id}.svg`], ['lockup-dark.svg', `lockup-${p.id}-dark.svg`], ['lockup-light.svg', `lockup-${p.id}-light.svg`], ['og.svg', `og-${p.id}.svg`]]) {
     put(d2 + n, svg(src)); if (d === '') put(n, svg(src)); }
@@ -47,11 +53,10 @@ for (const p of kit.products) {
 put('mono.svg', svg('mono.svg')); put('adaptive-foreground.svg', svg('adaptive-foreground.svg'));
 put('adaptive-foreground.png', await sharp(svg('adaptive-foreground.svg'), { density: 72 * 432 / 108 }).resize(432, 432).png().toBuffer());
 put('mono-432.png', await sharp(Buffer.from(svg('mono.svg').toString().replace('currentColor', 'white')), { density: 72 * 432 / 64 }).resize(432, 432).png().toBuffer());
-put('maskable-512.png', await sharp({ create: { width: 512, height: 512, channels: 4, background: kit.background } }).composite([{ input: await sharp(svg('adaptive-foreground.svg'), { density: 72 * 512 / 108 }).resize(512, 512).png().toBuffer() }]).png().toBuffer());
 const monoAd = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g transform="translate(25.2 25.2) scale(0.9)" color="white">${svg('mono.svg').toString().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</g></svg>`);
 put('adaptive-mono.svg', monoAd); put('adaptive-mono-1024.png', await sharp(monoAd, { density: 72 * 1024 / 108 }).resize(1024, 1024).png().toBuffer());
-put('adaptive-foreground-1024.png', await sharp(svg('adaptive-foreground.svg'), { density: 72 * 1024 / 108 }).resize(1024, 1024).png().toBuffer());
-put('icon-1024.png', await png(svg('hero-eye.svg'), 1024));
+put('notification-96.png', await sharp(Buffer.from(svg('mono.svg').toString().replace('currentColor', 'white')), { density: 72 * 96 / 64 }).resize(96, 96).png().toBuffer());
+put('android-background-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).png().toBuffer());
 put('splash-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).composite([{ input: await png(svg('flat-eye.svg'), 384), left: 320, top: 320 }]).png().toBuffer());
 fs.writeFileSync(path.join(out, 'current.json'), JSON.stringify({ current: cur, kit: path.relative(root, kitDir), name: kit.name, background: kit.background, two_blues: kit.two_blues, generated_by: 'eagle-ui-work/logo-design/rollout.mjs' }, null, 1) + '\n');
 console.log('current mark', cur, '->', path.relative(root, out));

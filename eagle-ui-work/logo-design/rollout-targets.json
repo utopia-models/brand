@@ -2,17 +2,308 @@
  "about": "Where the current Eagle mark goes. `from` is a file in packages/eagle-ui/logo/current/ (written by rollout.mjs); `path` is relative to the repo clone. Run: node rollout.mjs <tools> <repo>=<clone> ...",
  "repos": {
   "fleet": [
-   { "path": "eagle/mobile/assets/icon.png", "from": "icon-1024.png" },
-   { "path": "eagle/mobile/assets/icon-foreground.png", "from": "adaptive-foreground-1024.png" },
-   { "path": "eagle/mobile/assets/icon-mono.png", "from": "adaptive-mono-1024.png" },
-   { "path": "eagle/server/web/icon.svg", "from": "icon.svg" },
-   { "path": "eagle/server/web/icon-192.png", "from": "icon-192.png" },
-   { "path": "eagle/server/web/icon-512.png", "from": "icon-512.png" },
-   { "path": "eagle/server/web/icon-maskable.png", "from": "maskable-512.png" },
-   { "path": "eagle/server/web/favicon.ico", "from": "favicon.ico" },
-   { "path": "eagle/ui/static/favicon.ico", "from": "favicon.ico" },
-   { "path": "eagle/ui/static/favicon.svg", "from": "favicon.svg" },
-   { "path": "eagle/ui/static/icons/apple-touch-icon.png", "from": "apple-touch-icon.png" }
+   {
+    "path": "eagle/mobile/assets/icon.png",
+    "from": "icon-1024.png"
+   },
+   {
+    "path": "eagle/mobile/assets/icon-foreground.png",
+    "from": "adaptive-foreground-1024.png"
+   },
+   {
+    "path": "eagle/mobile/assets/icon-mono.png",
+    "from": "adaptive-mono-1024.png"
+   },
+   {
+    "path": "eagle/server/web/icon.svg",
+    "from": "icon.svg"
+   },
+   {
+    "path": "eagle/server/web/icon-192.png",
+    "from": "icon-192.png"
+   },
+   {
+    "path": "eagle/server/web/icon-512.png",
+    "from": "icon-512.png"
+   },
+   {
+    "path": "eagle/server/web/icon-maskable.png",
+    "from": "maskable-512.png"
+   },
+   {
+    "path": "eagle/server/web/favicon.ico",
+    "from": "favicon.ico"
+   },
+   {
+    "path": "eagle/ui/static/favicon.ico",
+    "from": "favicon.ico"
+   },
+   {
+    "path": "eagle/ui/static/favicon.svg",
+    "from": "favicon.svg"
+   },
+   {
+    "path": "eagle/ui/static/icons/apple-touch-icon.png",
+    "from": "apple-touch-icon.png"
+   }
+  ],
+  "eagle-eye": [
+   {
+    "path": "site/favicon.svg",
+    "from": "favicon.svg"
+   },
+   {
+    "path": "site/favicon.ico",
+    "from": "favicon.ico"
+   },
+   {
+    "path": "site/favicon-16.png",
+    "from": "favicon-16.png"
+   },
+   {
+    "path": "site/favicon-32.png",
+    "from": "favicon-32.png"
+   },
+   {
+    "path": "site/favicon-64.png",
+    "from": "favicon-64.png"
+   },
+   {
+    "path": "site/assets/logo-eagle.svg",
+    "from": "icon-flat.svg"
+   },
+   {
+    "path": "site/icons/icon-192.png",
+    "from": "icon-192.png"
+   },
+   {
+    "path": "site/icons/icon-512.png",
+    "from": "icon-512.png"
+   },
+   {
+    "path": "site/icons/icon-192-maskable.png",
+    "from": "maskable-192.png"
+   },
+   {
+    "path": "site/icons/icon-512-maskable.png",
+    "from": "maskable-512.png"
+   },
+   {
+    "path": "site/icons/apple-touch-icon.png",
+    "from": "apple-touch-icon.png"
+   },
+   {
+    "path": "eagle/ui/static/favicon.ico",
+    "from": "favicon.ico"
+   },
+   {
+    "path": "eagle/ui/static/favicon.svg",
+    "from": "favicon.svg"
+   },
+   {
+    "path": "eagle/ui/static/icons/apple-touch-icon.png",
+    "from": "apple-touch-icon.png"
+   },
+   {
+    "path": ".github/eagle-lockup-dark.svg",
+    "from": "lockup-dark.svg"
+   },
+   {
+    "path": ".github/eagle-lockup-light.svg",
+    "from": "lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "og.png"
+   }
+  ],
+  "eagle-live": [
+   {
+    "path": "app/icons/icon.png",
+    "from": "products/live/icon-512.png"
+   },
+   {
+    "path": "app/icons/icon.ico",
+    "from": "products/live/icon-big.ico"
+   },
+   {
+    "path": "app/expo-web/favicon.ico",
+    "from": "products/live/favicon.ico"
+   },
+   {
+    "path": "app/expo-web/assets/assets/icon.e685d229d70b7ff96dda586ef8207fec.png",
+    "from": "products/live/icon-1024.png"
+   },
+   {
+    "path": "mobile/assets/icon.png",
+    "from": "products/live/icon-1024.png"
+   },
+   {
+    "path": "mobile/assets/icon-foreground.png",
+    "from": "products/live/adaptive-foreground-1024.png"
+   },
+   {
+    "path": "mobile/assets/icon-mono.png",
+    "from": "adaptive-mono-1024.png"
+   },
+   {
+    "path": ".github/eagle-live-lockup-dark.svg",
+    "from": "products/live/lockup-dark.svg"
+   },
+   {
+    "path": ".github/eagle-live-lockup-light.svg",
+    "from": "products/live/lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "products/live/og.png"
+   }
+  ],
+  "eagle-eye-mobile": [
+   {
+    "path": "assets/android-icon-background.png",
+    "from": "android-background-1024.png"
+   },
+   {
+    "path": "assets/android-icon-foreground.png",
+    "from": "adaptive-foreground-1024.png"
+   },
+   {
+    "path": "assets/android-icon-monochrome.png",
+    "from": "adaptive-mono-1024.png"
+   },
+   {
+    "path": "assets/favicon.png",
+    "from": "favicon-48.png"
+   },
+   {
+    "path": "assets/icon.png",
+    "from": "icon-1024.png"
+   },
+   {
+    "path": "assets/notification-icon.png",
+    "from": "notification-96.png"
+   },
+   {
+    "path": "assets/splash-icon.png",
+    "from": "adaptive-foreground-1024.png"
+   },
+   {
+    "path": ".github/eagle-lockup-dark.svg",
+    "from": "lockup-dark.svg"
+   },
+   {
+    "path": ".github/eagle-lockup-light.svg",
+    "from": "lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "og.png"
+   }
+  ],
+  "agent-eagle": [
+   {
+    "path": ".github/agent-eagle-lockup-dark.svg",
+    "from": "products/agent/lockup-dark.svg"
+   },
+   {
+    "path": ".github/agent-eagle-lockup-light.svg",
+    "from": "products/agent/lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "products/agent/og.png"
+   },
+   {
+    "path": ".github/icon-512.png",
+    "from": "products/agent/icon-512.png"
+   }
+  ],
+  "eagle-eye-utopia": [
+   {
+    "path": ".github/eagle-lockup-dark.svg",
+    "from": "lockup-dark.svg"
+   },
+   {
+    "path": ".github/eagle-lockup-light.svg",
+    "from": "lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "og.png"
+   }
+  ],
+  "resource-kit": [
+   {
+    "path": ".github/resource-kit-lockup-dark.svg",
+    "from": "products/kit/lockup-dark.svg"
+   },
+   {
+    "path": ".github/resource-kit-lockup-light.svg",
+    "from": "products/kit/lockup-light.svg"
+   },
+   {
+    "path": ".github/social-preview.png",
+    "from": "products/kit/og.png"
+   },
+   {
+    "path": ".github/icon-512.png",
+    "from": "products/kit/icon-512.png"
+   }
+  ],
+  "sites": [
+   {
+    "path": "og-cards/marks/eagle-eye.svg",
+    "from": "icon.svg"
+   },
+   {
+    "path": "og-cards/marks/eagle-live.png",
+    "from": "products/live/icon-512.png"
+   },
+   {
+    "path": "products-site/public-eagle-eye/favicon.ico",
+    "from": "favicon.ico"
+   },
+   {
+    "path": "products-site/public-eagle-eye/icon.svg",
+    "from": "favicon.svg"
+   },
+   {
+    "path": "products-site/public-eagle-eye/apple-icon.png",
+    "from": "apple-touch-icon.png"
+   },
+   {
+    "path": "products-site/public-eagle-live/favicon.ico",
+    "from": "products/live/favicon.ico"
+   },
+   {
+    "path": "products-site/public-eagle-live/icon.svg",
+    "from": "products/live/favicon.svg"
+   },
+   {
+    "path": "products-site/public-eagle-live/apple-icon.png",
+    "from": "products/live/apple-touch-icon.png"
+   },
+   {
+    "path": "products-site/public-kit/favicon.ico",
+    "from": "products/kit/favicon.ico"
+   },
+   {
+    "path": "products-site/public-kit/icon.svg",
+    "from": "products/kit/favicon.svg"
+   },
+   {
+    "path": "products-site/public-kit/apple-icon.png",
+    "from": "products/kit/apple-touch-icon.png"
+   },
+   {
+    "path": "apex-utopiamodels/eagle/eagle-eye.svg",
+    "from": "icon.svg"
+   },
+   {
+    "path": "apex-utopiamodels/eagle/eagle-live.svg",
+    "from": "products/live/icon.svg"
+   }
   ]
  }
 }

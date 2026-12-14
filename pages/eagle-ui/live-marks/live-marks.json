@@ -1,0 +1,85 @@
+{
+ "run": "Eagle Live options on #46 (live-marks-r1)",
+ "base": "twin-r3/n46",
+ "rule": "no red; each option one live element; R-07/R-08 checked",
+ "options": [
+  {
+   "id": "L1",
+   "name": "Pulse rings",
+   "note": "Two blue pulse rings around the eye: the inner one whole, the outer one rising above the peaks.",
+   "files": {
+    "16": "L1/L1-16.png",
+    "32": "L1/L1-32.png",
+    "512-dark": "L1/L1-512-dark.png",
+    "512-light": "L1/L1-512-light.png",
+    "192-dark": "L1/L1-192-dark.png",
+    "192-light": "L1/L1-192-light.png"
+   }
+  },
+  {
+   "id": "L2",
+   "name": "Broadcast arcs",
+   "note": "Two broadcast arcs on each side of the eye, as the round-4 Eagle Live, now on #46.",
+   "files": {
+    "16": "L2/L2-16.png",
+    "32": "L2/L2-32.png",
+    "512-dark": "L2/L2-512-dark.png",
+    "512-light": "L2/L2-512-light.png",
+    "192-dark": "L2/L2-192-dark.png",
+    "192-light": "L2/L2-192-light.png"
+   }
+  },
+  {
+   "id": "L3",
+   "name": "Waveform",
+   "note": "A voice waveform of blue bars under the horizon: the call is live.",
+   "files": {
+    "16": "L3/L3-16.png",
+    "32": "L3/L3-32.png",
+    "512-dark": "L3/L3-512-dark.png",
+    "512-light": "L3/L3-512-light.png",
+    "192-dark": "L3/L3-192-dark.png",
+    "192-light": "L3/L3-192-light.png"
+   }
+  },
+  {
+   "id": "L4",
+   "name": "Soft-blue live dot",
+   "note": "A soft-blue live dot with a thin ring, top right, where a recording light would sit, in the official blue instead of red.",
+   "files": {
+    "16": "L4/L4-16.png",
+    "32": "L4/L4-32.png",
+    "512-dark": "L4/L4-512-dark.png",
+    "512-light": "L4/L4-512-light.png",
+    "192-dark": "L4/L4-192-dark.png",
+    "192-light": "L4/L4-192-light.png"
+   }
+  },
+  {
+   "id": "L5",
+   "name": "Prompter lines",
+   "note": "Three teleprompter lines under the horizon, the current line in blue: Eagle Live is a prompter.",
+   "files": {
+    "16": "L5/L5-16.png",
+    "32": "L5/L5-32.png",
+    "512-dark": "L5/L5-512-dark.png",
+    "512-light": "L5/L5-512-light.png",
+    "192-dark": "L5/L5-192-dark.png",
+    "192-light": "L5/L5-192-light.png"
+   }
+  },
+  {
+   "id": "L6",
+   "name": "Lens iris",
+   "note": "The eye becomes a camera lens: six aperture blades close around the pupil.",
+   "files": {
+    "16": "L6/L6-16.png",
+    "32": "L6/L6-32.png",
+    "512-dark": "L6/L6-512-dark.png",
+    "512-light": "L6/L6-512-light.png",
+    "192-dark": "L6/L6-192-dark.png",
+    "192-light": "L6/L6-192-light.png"
+   }
+  }
+ ]
+}
