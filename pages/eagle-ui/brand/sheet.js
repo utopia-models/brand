@@ -161,3 +161,37 @@ export async function inventory(el) {
     el.querySelector(".tbl").innerHTML = `<table class="aa inv"><thead><tr><th>Place</th><th>File or URL</th><th>Current mark</th><th class="hide-sm">Repo</th><th>After pick</th></tr></thead><tbody>${d.places.map((p) => `<tr><td>${esc(p.place)}<div class="used">${badges(p.product)}</div></td><td><code>${esc(p.path)}</code>${p.url ? `<br><a class="eui-link" href="${p.url}">${esc(p.url.replace("https://", ""))}</a>` : ""}${p.note ? `<br><span class="eui-muted">${esc(p.note)}</span>` : ""}</td><td>${esc(p.current)}</td><td class="hide-sm"><code>${esc(p.repo)}</code></td><td>${p.update_after_pick ? `<span class="eui-badge eui-badge--blue">update after pick</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
   } catch { el.querySelector(".tbl").innerHTML = `<p class="eui-muted">Inventory unreadable: see inventory.yaml in the brand repo.</p>`; }
 }
+
+// every Eagle UI design page made this session, as numbered cards, then every frozen round from the archive index
+const PAGES = [
+  ["/eagle-ui/", "Eagle UI sheet", "This page: logos, palette, designs, inventory, components"],
+  ["/eagle-ui/brand/", "Eagle brand page", "The same brand sections on one page, with live components"],
+  ["/eagle-ui/palette/", "Clear sky palette card", "One official blue (cyan 9), jade and ruby status, light and dark"],
+  ["/eagle-ui/logos/", "Round 0: first true-eagle options", "Head, Crest, Soar next to the current falcon"],
+  ["/eagle-ui/falcon/", "Falcon round 1", "Three eagles in the falcon's style, three palettes, logo tools"],
+  ["/eagle-ui/explore/", "Explore: 14 directions", "Colour mark directions with families and future palettes"],
+  ["/eagle-ui/mark/", "Akhet eye (chosen direction)", "The c05 Akhet eye family"],
+  ["/eagle-ui/final/", "Akhet final rounds", "Round 4 Giza (rejected) and round 3 Flat Akhet (r3)"],
+  ["/eagle-ui/twin/", "Twin sheet", "Twin rounds 1-3: #39 and its iterations, #46 chosen"],
+  ["/eagle-ui/archive/", "Archive", "Every mark round frozen, never overwritten"],
+  ["/eagle-ui/rollout/", "Rollout", "The #46 rollout to every Eagle surface"],
+];
+export async function pages(el) {
+  el.innerHTML = `<p class="lead">Every Eagle UI design page made in this session, numbered. Tap one to open it.</p>
+    <div class="kept">${PAGES.map(([u, t, d], i) => `<a class="card" href="${u}"><span class="num">${i + 1}</span><span class="nm"><b style="color:var(--eui-ink);display:block">${t}</b>${d}</span></a>`).join("")}</div>
+    <h3>Frozen rounds (archive)</h3><div class="kept" data-arch><p class="eui-muted">Loading…</p></div>`;
+  try {
+    const A = await (await fetch("/eagle-ui/archive/rounds.json")).json();
+    el.querySelector("[data-arch]").innerHTML = A.rounds.map((r, i) => `<a class="card" href="${r.url.replace("https://brand.utopiamodels.ai", "")}"><span class="num">A${i + 1}</span><span class="nm"><b style="color:var(--eui-ink);display:block">${esc(r.id)}</b>${esc(r.title)}${r.verdict ? ` · ${esc(r.verdict)}` : ""}</span></a>`).join("");
+  } catch { el.querySelector("[data-arch]").innerHTML = `<p class="eui-muted"><a class="eui-link" href="/eagle-ui/archive/">Open the archive</a></p>`; }
+}
+
+// the #46 rollout checklist (built by the marks job at /eagle-ui/rollout/); shown as a link with its state
+export async function rollout(el) {
+  let live = false, data = null;
+  try { const r = await fetch("/eagle-ui/rollout/", { method: "HEAD" }); live = r.ok; } catch {}
+  for (const f of ["rollout.json", "status.json"]) { try { const r = await fetch("/eagle-ui/rollout/" + f); if (r.ok) { data = await r.json(); break; } } catch {} }
+  const rows = data && (data.surfaces || data.rows || data.items);
+  el.innerHTML = `<p class="lead">The chosen mark, #46, goes to every Eagle surface: before, after and status per surface. ${live ? `<a class="eui-link" href="/eagle-ui/rollout/">Open the rollout checklist</a>` : `<a class="eui-link" href="/eagle-ui/rollout/">Rollout checklist</a> <span class="eui-badge eui-badge--blue">in progress</span>`} · <a class="eui-link" href="#inventory">where the logo appears</a></p>` +
+    (Array.isArray(rows) ? `<div class="card tbl" style="margin-top:10px"><table class="aa"><thead><tr><th>Surface</th><th>Status</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.surface || x.place || x.name || "")}</td><td>${esc(x.status || x.state || "")}</td></tr>`).join("")}</tbody></table></div>` : "");
+}

@@ -48,7 +48,7 @@
   <button class="eui-nav__menu" type="button" aria-label="Menu" aria-controls="eui-nav-links" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
 </header>
 <div class="doc">
-  <nav class="doc-side" aria-label="Components" id="side"><h4>Brand</h4><a href="#logo">Eagle mark</a><a href="#logos">Logos</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Where the logo appears</a><h4>Get started</h4><a href="#install">Install</a><a href="#rules">Rules</a><h4>Components</h4></nav>
+  <nav class="doc-side" aria-label="Components" id="side"><h4>Brand</h4><a href="#rollout">Rollout</a><a href="#logo">Eagle mark</a><a href="#logos">Logos</a><a href="#pages">Design pages</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Where the logo appears</a><h4>Get started</h4><a href="#install">Install</a><a href="#rules">Rules</a><h4>Components</h4></nav>
   <main class="doc-main" id="main">
     <header class="eui-page-header eui-page-header--plain">
       <div class="eui-page-header__text">
@@ -57,9 +57,11 @@
         <p class="eui-page-header__desc">The Eagle brand and the components every Eagle surface uses: Eagle Eye on the web and the phone, Eagle Live, Agent Eagle and Eagle services. Copied from Vercel Geist, drawn in Clear sky (Radix Colors slate + cyan, 12 steps, light and dark, WCAG AA in CI). No colour of its own. <button class="eui-btn eui-btn--secondary eui-btn--sm" type="button" id="theme-toggle" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'">Light / dark</button></p>
       </div>
     </header>
-    <nav class="bs-toc" aria-label="Sections"><a href="#logo">Eagle mark</a><a href="#logos">Logos</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Inventory</a><a href="#install">Components</a></nav>
+    <nav class="bs-toc" aria-label="Sections"><a href="#rollout">Rollout</a><a href="#logo">Eagle mark</a><a href="#logos">Logos</a><a href="#pages">Design pages</a><a href="#palette">Palette</a><a href="#designs">Designs</a><a href="#inventory">Inventory</a><a href="#install">Components</a></nav>
+    <section class="ex bs" id="rollout"><h2>Rollout</h2><div id="s-rollout"></div></section>
     <section class="ex bs" id="logo"><h2>Eagle mark: #46 39 engraved (chosen 12-14)</h2><div id="s-logo"></div></section>
     <section class="ex bs" id="logos"><h2>Logos</h2><div id="s-logos"></div></section>
+    <section class="ex bs" id="pages"><h2>Design pages</h2><div id="s-pages"></div></section>
     <section class="ex bs" id="palette"><h2>Palette</h2><div id="s-palette"></div></section>
     <section class="ex bs" id="designs"><h2>Designs</h2><div id="s-designs"></div></section>
     <section class="ex bs" id="inventory"><h2>Where the logo appears</h2><div id="s-inventory"></div></section>
@@ -84,10 +86,10 @@ import { Button, ListRow } from "@utopia-models/eagle-ui/native";    // React Na
 </div>
 <script type="module">
   import { examples } from "./examples.js";
-  import { logo, logos, palette, designs, inventory } from "/eagle-ui/brand/sheet.js";
+  import { logo, logos, palette, designs, inventory, pages, rollout } from "/eagle-ui/brand/sheet.js";
   const $b = (id) => document.getElementById(id);
   $b("s-logo").innerHTML = logo(); palette($b("s-palette")); $b("s-designs").innerHTML = designs();
-  const brandDone = Promise.all([logos($b("s-logos")), inventory($b("s-inventory"))]);
+  const brandDone = Promise.all([logos($b("s-logos")), inventory($b("s-inventory")), pages($b("s-pages")), rollout($b("s-rollout"))]);
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const side = document.getElementById("side"), root = document.getElementById("examples");
   for (const e of examples) {
