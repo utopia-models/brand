@@ -160,6 +160,19 @@
       "saved": "2026-12-14",
       "saved_by": "travis",
       "verdict": "Tyler 12-14 ~19:08Z: \"could we do a different thing than the two things above the eyes? That's what I mean.\""
+    },
+    {
+      "id": "twin-r4",
+      "title": "Twin round 4: 6 iterations of #46 engraved (#67-#72) and 6 of #45 paper (#73-#78), #47 as reference",
+      "commit": "see tag eagle-mark-twin-r4",
+      "git_tag": "eagle-mark-twin-r4",
+      "folder": "pages/eagle-ui/archive/twin-r4/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/twin-r4/",
+      "variants": "pages/eagle-ui/archive/twin-r4/variants.json",
+      "generator": "pages/eagle-ui/archive/twin-r4/gen-twin.mjs",
+      "saved": "2026-12-14",
+      "saved_by": "travis",
+      "verdict": "Tyler 12-14: \"show me 6 versions of 46 and 45\""
     }
   ]
 }
