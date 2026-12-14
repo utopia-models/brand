@@ -38,8 +38,8 @@ const fig = (it, cls = "") => `<figure class="${cls}${it.work ? " work" : ""}"><
 export function logo() {
   return `<div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
   <div class="card hero"><img src="${B}marks/n39-eye/icon.svg" alt="Eagle mark #39 Horizon two-tone blue" width="240" height="240">
-    <div><p class="lab">Working mark</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">#39 Horizon, two-tone blue</p>
-    <p class="eui-muted" style="margin:6px 0 0">The #12 Horizon twin (two Giza pyramids mirrored on one horizon line) with the eye in two tones of the Eagle cyan: <b>horizon-light</b> at the top of the eye, <b>horizon-deep</b> at its base. Eye contrast against the tile 6.28:1 (WCAG 1.4.11 needs 3:1). Copies <a class="eui-link" href="https://stripe.com/newsroom/brand-assets">Stripe brand assets</a> (a small confident mark with space around it); the family follows <a class="eui-link" href="https://atlassian.design/foundations/logos">Atlassian's product family</a> (one shape, one tile per product). Not on the live products until the final pick.</p>
+    <div><p class="lab">Chosen 12-14</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">#39 Horizon, two-tone blue</p>
+    <p class="eui-muted" style="margin:6px 0 0">The #12 Horizon twin (two Giza pyramids mirrored on one horizon line) with the eye in two tones of the Eagle cyan: <b>horizon-light</b> at the top of the eye, <b>horizon-deep</b> at its base. Eye contrast against the tile 6.28:1 (WCAG 1.4.11 needs 3:1). Copies <a class="eui-link" href="https://stripe.com/newsroom/brand-assets">Stripe brand assets</a> (a small confident mark with space around it); the family follows <a class="eui-link" href="https://atlassian.design/foundations/logos">Atlassian's product family</a> (one shape, one tile per product). Chosen as the Eagle mark on 12-14; every earlier round stays saved below.</p>
     <p class="eui-muted" style="margin:8px 0 0">Iterations of #39: <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p></div></div>
   <h3>The four product marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Each: the 512 app tile, the 192 icon, and the favicons at real 32 and 16 px (and zoomed).</p>
@@ -61,14 +61,14 @@ export function logo() {
 export async function logos(el) {
   const round = (r, open) => `<details class="round"${open ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
     <div class="grid">${r.items.map((it) => fig(it, r.dim ? "dim" : "")).join("")}</div></details>`;
-  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The working mark (#39) has a blue ring. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
+  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen mark (#39, chosen 12-14) has a blue ring. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
   try {
     const M = await (await fetch("/eagle-ui/twin/variants.json")).json();
     const it = (v) => ({ k: "#" + v.num, n: v.name, src: `/eagle-ui/twin/${v.members[0].files["icon-192"]}`, work: String(v.num) === "39" });
     const r1 = M.variants.filter((v) => +v.num <= 14), r2 = M.variants.filter((v) => +v.num >= 15 && +v.num <= 39), r3 = M.variants.filter((v) => +v.num > 39);
     const twin = [
       { t: "Twin round 1: 14 variations", s: "#1, #10, #12 kept; the rest removed", link: "/eagle-ui/twin/", items: r1.map((v) => ({ ...it(v), dimmed: v.group === "removed" })) },
-      { t: "Twin round 2: iterations, museum ideas, blue shades", s: "#39 is the working mark", link: "/eagle-ui/twin/#shades", items: r2.map(it) },
+      { t: "Twin round 2: iterations, museum ideas, blue shades", s: "#39 chosen 12-14", link: "/eagle-ui/twin/#shades", items: r2.map(it) },
     ];
     if (r3.length) twin.push({ t: "Twin round 3: iterations of #39", s: "in review", link: "/eagle-ui/twin/", items: r3.map(it) });
     el.querySelector("#bs-twin").innerHTML = twin.map((r, i) => `<details class="round"${i === 1 ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
@@ -155,7 +155,7 @@ export function designs() {
 }
 
 export async function inventory(el) {
-  el.innerHTML = `<p class="lead">Every place an Eagle logo, favicon or app icon lives. After the final pick, each row gets the new mark and is read back live. Source: <code>eagle-ui-work/logo-design/inventory.yaml</code>.</p><div class="card tbl"><p class="eui-muted">Loading…</p></div>`;
+  el.innerHTML = `<p class="lead">Every place an Eagle logo, favicon or app icon lives. With #39 chosen (12-14), each row gets the new mark and is read back live. Source: <code>eagle-ui-work/logo-design/inventory.yaml</code>.</p><div class="card tbl"><p class="eui-muted">Loading…</p></div>`;
   try {
     const d = await (await fetch(B + "inventory.json")).json();
     el.querySelector(".tbl").innerHTML = `<table class="aa inv"><thead><tr><th>Place</th><th>File or URL</th><th>Current mark</th><th class="hide-sm">Repo</th><th>After pick</th></tr></thead><tbody>${d.places.map((p) => `<tr><td>${esc(p.place)}<div class="used">${badges(p.product)}</div></td><td><code>${esc(p.path)}</code>${p.url ? `<br><a class="eui-link" href="${p.url}">${esc(p.url.replace("https://", ""))}</a>` : ""}${p.note ? `<br><span class="eui-muted">${esc(p.note)}</span>` : ""}</td><td>${esc(p.current)}</td><td class="hide-sm"><code>${esc(p.repo)}</code></td><td>${p.update_after_pick ? `<span class="eui-badge eui-badge--blue">update after pick</span>` : ""}</td></tr>`).join("")}</tbody></table>`;

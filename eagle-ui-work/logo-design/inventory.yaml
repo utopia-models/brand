@@ -1,8 +1,8 @@
 # Where an Eagle logo, favicon or app icon lives (UTO-19710, fleet-v2z4w). The rollout after the final mark pick reads this file:
-# every row with update_after_pick: true gets the picked mark, then is read back live. Nothing here is rolled out before the pick.
+# #39 was chosen 12-14 (~18:08Z). Every row with update_after_pick: true gets #39, then is read back live.
 # current: what the place shows on 2026-12-14 (read from the live URL or the file); "unverified" = not read back this pass.
 # Shown on https://brand.utopiamodels.ai/eagle-ui/#inventory (rendered from pages/eagle-ui/brand/sheet.js, keep the two in step).
-working_mark: "#39 Horizon, two-tone blue (pages/eagle-ui/twin/n39-*)"
+chosen_mark: "#39 Horizon, two-tone blue, chosen 2026-12-14 (pages/eagle-ui/twin/n39-*)"
 places:
   - place: eagleeye.sh favicon
     product: Eagle Eye
