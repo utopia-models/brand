@@ -3,5 +3,5 @@
   "hero": { "title": "Things we build in the *open*", "lead": "Each product is its own site and its own repo." },
   "productsTitle": "Products", "productsLead": "Open source first.",
   "products": [{ "meta": "Product", "title": "Eagle Eye", "body": "Outbound and inbound, in one place.", "href": "https://eagleeye.sh" },
-               { "meta": "Product", "title": "Vizier", "body": "Record videos with the script always on top.", "href": "https://vizier.utopiamodels.ai" },
+               { "meta": "Product", "title": "Eagle Live", "body": "Record videos with the script always on top.", "href": "https://eagle-live.utopiamodels.ai" },
                { "meta": "Product", "title": "Resource Kit", "body": "The proven systems we copy from.", "href": "https://kit.utopiamodels.ai" }] }
