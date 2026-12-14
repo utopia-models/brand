@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle Twin variations</title>
+<link rel="icon" href="v01-eye/favicon-32.png">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1100px;overflow-x:clip;margin:0 auto;padding:16px 10px 64px}
+h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:17px;font-weight:600;margin:22px 0 6px}
+.sub{color:var(--ink2);line-height:1.45;font-size:12.5px;margin:0 0 10px;max-width:860px}a{color:var(--uto-color-link)}
+.refs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.ref{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:8px 10px;font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.ref a{font-weight:600;font-size:12px;display:block;margin-bottom:3px}
+.hd,.row{display:grid;grid-template-columns:92px repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+.hd{font-size:10.5px;color:var(--ink2);text-align:center;position:sticky;top:0;background:var(--bg);padding:4px 0;z-index:1}
+.row{margin-bottom:5px}.lab{font-size:11px;line-height:1.25}.lab b{display:block;font-size:11.5px}.lab span{color:var(--ink2);font-size:10px}
+.cell{border:1px solid var(--line);border-radius:9px;background:var(--sf);padding:4px;display:flex;gap:4px;align-items:center;justify-content:center}
+.cell .ic{width:52%;max-width:64px;aspect-ratio:1;height:auto;display:block;border-radius:22%}
+.cell .fv{display:flex;flex-direction:column;gap:3px;align-items:center}.cell .fv img{display:block}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.n{border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:10px;font-size:12px;color:var(--ink2);line-height:1.45}.n b{color:var(--ink)}
+.eyes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.eye{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--ink2);text-align:center}.eye img{border-radius:16px;display:block}.eye b{color:var(--ink)}
+ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.55}
+</style></head><body><main>
+<h1>Eagle mark: Twin, round 4</h1>
+<p class="sub">#39 Horizon two-tone blue leads; its iterations come first. Pick by number. Every item is shown for all four products as the app icon, then the favicons at real 32 and 16 px. Eagle Live uses a blue live signal, never red, and there are no beams or glow. Each new item has its own eye. <a href="#eyes">Eye study</a> · <a href="../explore/">every earlier round</a></p>
+<div class="hd"><div></div><div>Eagle Eye</div><div>Eagle Live</div><div>Agent Eagle</div><div>Resource kit</div></div>
+<h2 id="r4">Round 4: #46 engraved (#67 to #72) and #45 paper (#73 to #78)</h2><p class="sub">Tyler 12-14: "iterations of 4639 engraved ... and iterations of 4539 paper". #46 is the shipped Eagle mark; #47 night depth is shown as the reference.</p><div id="g-r4"></div>
+<h2 id="lead">Round 3: #39 and its iterations, #40 to #47</h2><div id="g-lead"></div>
+<h2 id="eyes">Eye study: 15 eyes with emotion</h2><p class="sub">Each new item uses one of these eyes in variant a or b (b is tilted, with the catchlight moved). The eye each item uses is listed under its name.</p><div class="eyes" id="eyestudy"></div>
+<h2 id="paper">Layered paper: #30 and #48 to #53</h2><div id="g-paper"></div>
+<h2 id="depth">Depth: #20, #21, #35, #36 and #54 to #63</h2><p class="sub">These include the sphere eye resting over a ground plane with a stepped contact shadow (#62, #63).</p><div id="g-depth"></div>
+<h2 id="facet">Faceted glass: #28 and #64 to #66</h2><div id="g-facet"></div>
+<h2 id="kept">Kept from round 1: #1, #10, #12</h2><div id="g-kept"></div>
+<h2>References</h2>
+<div class="refs" id="refs"></div>
+<details style="margin-top:18px"><summary class="sub" style="cursor:pointer">Removed (round 2): #15 to #19, #22 to #27, #29, #31 to #34, #37, #38</summary><div id="g-removed2" style="margin-top:8px"></div></details>
+<details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Removed (round 1): #2 to #9, #11, #13, #14</summary><div id="g-removed" style="margin-top:8px"></div></details>
+<h2>Notes per variation</h2>
+<div class="notes" id="notes"></div>
+<h2>Rules (checked in code)</h2><ul id="rules"></ul>
+<p class="sub" style="margin-top:8px">Generator: <code>eagle-ui-work/logo-design/gen-twin.mjs</code>. Colours are Radix slate and cyan; the official blue is cyan 9.</p>
+</main>
+<script>
+const $=(s)=>document.querySelector(s);
+(async()=>{const M=await (await fetch('variants.json')).json();
+ $('#refs').innerHTML=M.references.map(r=>`<div class="ref"><a href="${r.link}">${r.name}</a>${r.copy}</div>`).join('');
+ const row=(v)=>`<div class="row"><div class="lab"><b>#${v.num} ${v.name}</b><span>copies ${v.ref.name.replace(/ \(.*\)/,'')}${v.eye?` · eye ${v.eye}`:''}${v.contrast?` · ${v.contrast}:1`:''}</span></div>${v.members.map(m=>`<div class="cell"><a href="${m.files['icon-512']||m.files['icon-192']}" style="display:contents"><img class="ic" src="${m.files['icon-192']}" alt="#${v.num} ${v.name} ${m.name}"></a><div class="fv"><img src="${m.files['favicon-32']}" width="32" height="32" alt=""><img src="${m.files['favicon-16']}" width="16" height="16" alt=""></div></div>`).join('')}</div>`;
+ const sec={r4:[46,45,47],lead:[39],paper:[30],depth:[20,21,35,36],facet:[28],kept:[1,10,12]};
+ for(const [g,nums] of Object.entries(sec))$('#g-'+g).innerHTML=M.variants.filter(v=>nums.includes(v.num)||(v.group===g&&g!=='kept')||(g==='r4'&&String(v.group).startsWith('r4-'))).sort((a,b)=>a.num-b.num).map(row).join('');
+ for(const g of ['removed2','removed'])$('#g-'+g).innerHTML=M.variants.filter(v=>v.group===g).map(row).join('');
+ $('#eyestudy').innerHTML=(M.eyes||[]).map(e=>`<div class="eye"><img src="${e.file}" width="72" height="72" alt="${e.id} ${e.name}"><span><b>${e.id}</b> ${e.name}</span></div>`).join('');
+ $('#notes').innerHTML=M.variants.filter(v=>!v.group.startsWith('removed')).sort((a,b)=>a.num-b.num).map(v=>`<div class="n"><b>#${v.num} ${v.name}.</b> ${v.note} Copies <a href="${v.ref.link}">${v.ref.name}</a>: ${v.ref.copy}.</div>`).join('');
+ $('#rules').innerHTML=M.rules.map(r=>`<li>${r}</li>`).join('');
+ document.body.dataset.ready='1';})();
+</script></body></html>
