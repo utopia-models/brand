@@ -11,8 +11,9 @@
     "build:cdn": "vite build",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o dist/site",
-    "build": "npm run build:tokens && npm run build:storybook && npm run build:cdn && node scripts/assemble.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "build": "npm run build:tokens && npm run build:eagle-ui && npm run build:storybook && npm run build:cdn && node scripts/assemble.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "build:eagle-ui": "npm run build -w @utopia-models/eagle-ui && npm test -w @utopia-models/eagle-ui && node packages/eagle-ui/lint/eagle-ui-lint.mjs --self"
   },
   "devDependencies": {
     "storybook": "^11.0.4",

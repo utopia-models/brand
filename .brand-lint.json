@@ -1,6 +1,7 @@
 {
   "allow": [
     "packages/tokens/**",
+    "packages/eagle-ui/src/theme.js",
     "packages/sand-engine/**",
     "packages/scenes/**",
     "stories/Scenes.stories.js",
