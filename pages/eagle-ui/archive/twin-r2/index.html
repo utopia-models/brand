@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle Twin variations</title>
+<link rel="icon" href="v01-eye/favicon-32.png">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 10px 64px}
+h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:17px;font-weight:600;margin:22px 0 6px}
+.sub{color:var(--ink2);line-height:1.45;font-size:12.5px;margin:0 0 10px;max-width:860px}a{color:var(--uto-color-link)}
+.refs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.ref{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:8px 10px;font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.ref a{font-weight:600;font-size:12px;display:block;margin-bottom:3px}
+.hd,.row{display:grid;grid-template-columns:92px repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+.hd{font-size:10.5px;color:var(--ink2);text-align:center;position:sticky;top:0;background:var(--bg);padding:4px 0;z-index:1}
+.row{margin-bottom:5px}.lab{font-size:11px;line-height:1.25}.lab b{display:block;font-size:11.5px}.lab span{color:var(--ink2);font-size:10px}
+.cell{border:1px solid var(--line);border-radius:9px;background:var(--sf);padding:4px;display:flex;gap:4px;align-items:center;justify-content:center}
+.cell .ic{width:52%;max-width:64px;aspect-ratio:1;height:auto;display:block;border-radius:22%}
+.cell .fv{display:flex;flex-direction:column;gap:3px;align-items:center}.cell .fv img{display:block}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.n{border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:10px;font-size:12px;color:var(--ink2);line-height:1.45}.n b{color:var(--ink)}
+ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.55}
+</style></head><body><main>
+<h1>Eagle mark: Twin, round 2</h1>
+<p class="sub">#1 Classic twin, #10 Crafted depth and #12 Horizon are kept exactly as they were. Everything new is numbered from 15: iterations of those three, museum-grade abstract ideas, and the kept marks in other blues. Pick by number. Every item is shown for all four products as the app icon, then the favicons at real 32 and 16 px. Eagle Live uses a blue live signal, never red, and there are no beams or glow. <a href="../explore/">Every earlier round</a></p>
+<h2>References</h2>
+<div class="refs" id="refs"></div>
+<div class="hd"><div></div><div>Eagle Eye</div><div>Eagle Live</div><div>Agent Eagle</div><div>Resource kit</div></div>
+<h2 id="kept">Kept: #1, #10, #12</h2><div id="g-kept"></div>
+<h2 id="iter">Iterations: #15 to #25</h2><div id="g-iteration"></div>
+<h2 id="museum">New ideas, museum grade: #26 to #30</h2><p class="sub">These have hero icons at 512: tap the number to open one. Their favicons are flat simplifications.</p><div id="g-museum"></div>
+<h2 id="shades">Blue shades: #31 to #39</h2><p class="sub">The kept marks in the sky, ocean and two-tone blues; the official blue is the kept mark itself. Each row shows the eye's contrast against its tile (WCAG 1.4.11 needs at least 3:1).</p><div id="g-shade"></div>
+<details style="margin-top:18px"><summary class="sub" style="cursor:pointer">Removed (round 1): #2 to #9, #11, #13, #14</summary><div id="g-removed" style="margin-top:8px"></div></details>
+<h2>Notes per variation</h2>
+<div class="notes" id="notes"></div>
+<h2>Rules (checked in code)</h2><ul id="rules"></ul>
+<p class="sub" style="margin-top:8px">Generator: <code>eagle-ui-work/logo-design/gen-twin.mjs</code>. Colours are Radix slate and cyan; the official blue is cyan 9.</p>
+</main>
+<script>
+const $=(s)=>document.querySelector(s);
+(async()=>{const M=await (await fetch('variants.json')).json();
+ $('#refs').innerHTML=M.references.map(r=>`<div class="ref"><a href="${r.link}">${r.name}</a>${r.copy}</div>`).join('');
+ const row=(v)=>`<div class="row"><div class="lab"><b>#${v.num} ${v.name}</b><span>copies ${v.ref.name.replace(/ \(.*\)/,'')}${v.contrast?` · eye ${v.contrast}:1`:''}</span></div>${v.members.map(m=>`<div class="cell"><a href="${m.files['icon-512']||m.files['icon-192']}" style="display:contents"><img class="ic" src="${m.files['icon-192']}" alt="#${v.num} ${v.name} ${m.name}"></a><div class="fv"><img src="${m.files['favicon-32']}" width="32" height="32" alt=""><img src="${m.files['favicon-16']}" width="16" height="16" alt=""></div></div>`).join('')}</div>`;
+ for(const g of ['kept','iteration','museum','shade','removed'])$('#g-'+g).innerHTML=M.variants.filter(v=>v.group===g).map(row).join('');
+ $('#notes').innerHTML=M.variants.filter(v=>v.group!=='removed').map(v=>`<div class="n"><b>#${v.num} ${v.name}.</b> ${v.note} Copies <a href="${v.ref.link}">${v.ref.name}</a>: ${v.ref.copy}.</div>`).join('');
+ $('#rules').innerHTML=M.rules.map(r=>`<li>${r}</li>`).join('');
+ document.body.dataset.ready='1';})();
+</script></body></html>

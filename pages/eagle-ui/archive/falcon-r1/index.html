@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle mark and palette</title>
+<link rel="icon" href="eagle-1.svg">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<style>
+:root{--bg:var(--uto-color-bg);--sf:var(--uto-color-surface);--ink:var(--uto-color-ink);--ink2:var(--uto-color-geist-gray-900);--line:var(--uto-color-line);--ok:var(--uto-color-success);--bad:var(--uto-color-error)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:32px 16px 72px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:20px;font-weight:600;margin:40px 0 6px;letter-spacing:-.01em}
+.lede,.sub{color:var(--ink2);line-height:1.55;font-size:15px;max-width:820px;margin:0 0 18px}.sub{font-size:14px}
+a{color:var(--uto-color-link)}
+.row{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:18px;margin-bottom:18px}
+.rh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}.rh h3{margin:0;font-size:17px;font-weight:600;min-width:130px}.rh p{margin:0;color:var(--ink2);font-size:13px;line-height:1.5;flex:1;min-width:240px}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:stretch}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:14px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+figcaption{font-size:12px;color:var(--ink2)}
+.pair{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tile{border-radius:22.5%;display:grid;place-items:center}.tile svg{display:block}
+.t-dark{background:var(--uto-color-bg-deep);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.t-light{background:var(--ink);color:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;gap:10px}
+.bar.light{background:var(--ink);color:var(--bg)}
+.bar nav{display:flex;gap:12px;font-size:13px;opacity:.65}
+.lock{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap}.lock svg{flex:none;display:block}
+.favs{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.fv{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+canvas{display:block}canvas.zoom{width:80px;height:80px;image-rendering:pixelated}
+.tab{display:flex;align-items:center;gap:8px;background:var(--uto-color-surface-hover);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:8px 12px;font-size:12px;min-width:150px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink2);margin-left:6px}
+/* palettes */
+.pal{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:16px}
+@media (max-width:860px){.pal{grid-template-columns:1fr}}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.sw div{border-radius:6px;height:54px;padding:6px;font:10px/1.2 "Geist Mono",ui-monospace,monospace;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--ink2);font-weight:500}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+/* pricing mock: every colour is a --p-* variable set from palettes.json */
+.mock{border-radius:10px;overflow:hidden;background:var(--p-bg);color:var(--p-text);border:1px solid var(--p-border);font-size:13px}
+.mock .mh{display:flex;align-items:center;gap:18px;height:50px;padding:0 16px;border-bottom:1px solid var(--p-border)}
+.mock .mh nav{display:flex;gap:14px;color:var(--p-muted);font-size:12px;flex:1}.mock .mh nav b{color:var(--p-text);font-weight:500}
+.mock .btn{border-radius:6px;padding:7px 12px;font-weight:500;font-size:12px;white-space:nowrap;display:inline-block;text-align:center}
+.mock .pri{background:var(--p-accent);color:var(--p-accent-ink)}.mock .sec{border:1px solid var(--p-border);color:var(--p-text)}
+.mock .bd{padding:18px 16px}.mock h4{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}.mock .mu{color:var(--p-muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}@media (max-width:700px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--p-border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--p-bg)}
+.plan.hi{background:var(--p-surface);border-color:var(--p-accent)}
+.plan .pr{font-size:22px;font-weight:600}.badge{font-size:10px;border-radius:999px;padding:2px 7px;background:var(--p-surface-2);color:var(--p-accent-text);margin-left:6px}
+.plan ul{margin:0;padding:0;list-style:none;color:var(--p-muted);font-size:12px;display:flex;flex-direction:column;gap:4px}.plan li::before{content:"✓ ";color:var(--p-success)}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:11px}.status span{border:1px solid var(--p-border);border-radius:999px;padding:2px 8px}
+.tools td,.tools th{font-size:13px;vertical-align:top}.tools td:first-child{white-space:nowrap;font-weight:500}
+.tw{overflow-x:auto}.tools{min-width:720px}.pal>div{min-width:0}
+@media (max-width:600px){.mock .mh nav{display:none}.mock .mh{justify-content:space-between}}
+.steps{margin:0;padding-left:20px;color:var(--ink2);line-height:1.7;font-size:14px}
+</style></head><body><main>
+<h1>Eagle mark and palette</h1>
+<p class="lede">Three eagle marks drawn in the style of the current Eagle Eye falcon (same dome, weight, bold eye and silhouette rhythm), with eagle anatomy in place of falcon cues, plus three palettes from proven brand systems. Nothing here ships until one mark and one palette are picked. First run of the <a href="https://github.com/utopia-models/brand/tree/main/eagle-ui-work/logo-design">logo-design</a> and <a href="https://github.com/utopia-models/brand/tree/main/eagle-ui-work/palette">palette</a> components.</p>
+
+<h2 id="marks-h">1. Marks</h2>
+<p class="sub">Each mark is one path, <code>fill="currentColor"</code>, 64-unit box, monochrome. Changed from the falcon: no teardrop malar stripe; a flat brow cut over the eye (the eagle scowl); a deeper hooked beak with a long gape; a feather ruff where the white head meets the neck. References (from <a href="https://github.com/utopia-models/brand/blob/main/eagle-ui-work/logo-design/references.yaml">the reference library</a>): USPS sonic eagle head, Philadelphia Eagles head (brow and neck feathers), Twitter bird (one shape built from arcs).</p>
+<div id="marks"></div>
+
+<h2 id="palettes">2. Palettes</h2>
+<p class="sub">Each palette is a full token set copied from a named system, contrast-checked against WCAG 2.2 AA (4.5:1 for text; 3:1 UI). No yellow, gold or amber anywhere: the only gold stays the utopiamodels.ai front-page sand. Each is shown on the eagleeye.sh pricing layout with mark E1.</p>
+<div id="pals"></div>
+
+<h2 id="tools">3. Logo tools researched</h2>
+<p class="sub">Free tiers and tools we already hold first; agent-drivable preferred. Prices as listed on each vendor page on 2026-12-14 (third-party figures marked).</p>
+<div class="row tw"><table class="tools"><thead><tr><th>Tool</th><th>Price</th><th>SVG</th><th>Agent can drive it</th><th>Use</th></tr></thead><tbody>
+<tr><td><a href="https://www.recraft.ai/docs/api-reference/endpoints">Recraft API</a></td><td>Pay per image: about $0.04 per vector, $0.01 vectorize. No key in the vault yet (spend listed, not bought)</td><td>Yes, native</td><td>Yes, REST (<code>/images/generations/vector</code>, <code>/images/vectorize</code>)</td><td>Recommended next: 20-50 vector explorations from a brief for about $2</td></tr>
+<tr><td>Hand-authored SVG + <a href="https://inkscape.org/">Inkscape</a> CLI</td><td>Free</td><td>Native</td><td>Yes, code and <code>inkscape --actions</code></td><td>Used for these drafts: exact geometry, one path, tested at 16 px</td></tr>
+<tr><td><a href="https://github.com/visioncortex/vtracer">vtracer</a> / <a href="https://potrace.sourceforge.net/">potrace</a></td><td>Free, open source</td><td>Yes (trace)</td><td>Yes, CLI</td><td>Turn a raster sketch (Higgsfield, Recraft raster) into SVG</td></tr>
+<tr><td><a href="https://developers.figma.com/docs/figma-mcp-server/write-to-canvas">Figma</a> + MCP</td><td>Free Starter; Professional $16/mo full seat (needed to write outside drafts)</td><td>Yes</td><td>Yes, MCP <code>use_figma</code> (beta); token in vault</td><td>Hand-off file and brand board</td></tr>
+<tr><td><a href="https://vectorizer.ai/pricing">vectorizer.ai</a></td><td>API from $9.99 for 50 images</td><td>Yes</td><td>Yes, REST</td><td>Higher-quality trace than vtracer when needed</td></tr>
+<tr><td><a href="https://www.kittl.com/mcp">Kittl</a></td><td>Pro about $14-19/mo; vector export paid only</td><td>Paid</td><td>MCP server (OAuth)</td><td>Typography lockups; not needed now</td></tr>
+<tr><td><a href="https://www.adobe.com/products/illustrator/plans.html">Illustrator</a></td><td>$22.99/mo</td><td>Yes (Image Trace)</td><td>No headless API</td><td>Skip</td></tr>
+<tr><td>Ideogram Vector 1.0</td><td>Launched 2026-10-22; price per SVG not published</td><td>Yes</td><td>API</td><td>Watch</td></tr>
+<tr><td>Looka / Brandmark</td><td>$20-35 one-time (third-party figures)</td><td>Tier-dependent</td><td>No API</td><td>Skip: template generators, generic marks</td></tr>
+<tr><td>Higgsfield (we have it)</td><td>Subscription held</td><td>No (raster only)</td><td>API key in vault</td><td>Mood images only, then trace; not a logo tool</td></tr>
+</tbody></table></div>
+<p class="sub">Stack the fleet runs: brief, then Recraft vector API for wide exploration (once a key is added, about $2 a round), then hand-authored SVG for the final one-path geometry, Inkscape CLI for exports (16/32/180/512 PNG, adaptive icon), this proof sheet, then a card.</p>
+
+<h2 id="process">4. Process</h2>
+<ol class="steps"><li>Brief (what the mark must say, sizes, constraints)</li><li>Pick 3 references from the reference library</li><li>3 drafts in the tool stack</li><li>Proof sheet: app icon, header lockup, favicon at 16 and 32 px</li><li>Card to Tyler: pick one (or keep current)</li><li>Ship to the brand package (packages/eagle-ui/logo) and every Eagle surface</li></ol>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const cssv=(n)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svg=(d,px,pad=true)=>`<svg viewBox="0 0 64 64" width="${px}" height="${px}" aria-hidden="true">${pad?'<g transform="translate(5 5) scale(.84375)">':'<g>'}<path fill="currentColor" fill-rule="evenodd" d="${d}"/></g></svg>`;
+function fav(d,px,bg,fg){const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.fillStyle=bg;x.beginPath();x.roundRect(0,0,px,px,px*.22);x.fill();x.save();x.scale(px/64,px/64);x.translate(5,5);x.scale(.84375,.84375);x.fillStyle=fg;x.fill(new Path2D(d),'evenodd');x.restore();return c}
+function favFromImg(src,px){const c=document.createElement('canvas');c.width=c.height=px;const i=new Image();i.onload=()=>c.getContext('2d').drawImage(i,0,0,px,px);i.src=src;return c}
+(async()=>{
+ const marks=await (await fetch('marks.json')).json();const pals=await (await fetch('palettes.json')).json();
+ const bg=cssv('--uto-color-bg-deep'),fg=cssv('--uto-color-ink');
+ const M=$('#marks');
+ const ref=document.createElement('section');ref.className='row';ref.id='falcon-reference';
+ ref.innerHTML=`<header class="rh"><h3>Reference: current falcon</h3><p>Today on eagleeye.sh. Kept as the style reference only: it is a falcon (teardrop malar stripe, Horus eye), and it is off-palette.</p></header><div class="pair"><img src="falcon-current.svg" width="128" height="128" alt="current falcon"><img src="falcon-current.svg" width="32" height="32" alt=""><img src="falcon-current.svg" width="16" height="16" alt=""></div>`;
+ M.append(ref);
+ for(const m of marks){
+  const s=document.createElement('section');s.className='row';s.id=m.id;
+  s.innerHTML=`<header class="rh"><h3>${m.name}<span class="tag">${m.id}.svg</span></h3><p>${m.why}</p></header>
+  <div class="cells">
+   <figure><div class="pair"><div class="tile t-dark" style="width:128px;height:128px">${svg(m.d,128)}</div><div class="tile t-light" style="width:128px;height:128px">${svg(m.d,128)}</div><div class="pair" style="flex-direction:column;gap:8px"><div class="tile t-dark" style="width:48px;height:48px">${svg(m.d,48)}</div><div class="tile t-dark" style="width:29px;height:29px">${svg(m.d,29)}</div></div></div><figcaption>App icon: 512 tile shown at 128, 48 and 29 px (dark and light)</figcaption></figure>
+   <figure><div class="bar"><span class="lock">${svg(m.d,26,false)}Eagle Eye</span><nav><span>Leads</span><span>Pricing</span></nav></div><div class="bar light"><span class="lock">${svg(m.d,26,false)}Eagle Live</span><nav><span>Docs</span><span>Demo</span></nav></div><figcaption>Header lockup, dark and light</figcaption></figure>
+   <figure><div class="favs" data-f></div><div class="tab" data-t><span>Eagle Eye · Leads</span></div><figcaption>Favicon: real 16 and 32 px rasters, then zoomed 5x; browser tab</figcaption></figure>
+  </div>`;
+  M.append(s);
+  const f=s.querySelector('[data-f]');
+  for(const px of [16,32]){const w=document.createElement('div');w.className='fv';w.append(fav(m.d,px,bg,fg));w.append(px+' px');f.append(w)}
+  const z=fav(m.d,16,bg,fg);z.className='zoom';const zw=document.createElement('div');zw.className='fv';zw.append(z);zw.append('16 px x5');f.append(zw);
+  s.querySelector('[data-t]').prepend(fav(m.d,16,bg,fg));
+ }
+ const P=$('#pals');
+ for(const p of pals){
+  const s=document.createElement('section');s.className='row';s.id=p.id;
+  const sw=Object.entries(p.t).map(([k,v])=>`<div style="background:${v};color:${['bg','surface','surface-2','border'].includes(k)?p.t.text:p.t.bg}"><b>${k}</b>${v}</div>`).join('');
+  const rows=p.checks.map(c=>`<tr><td>${c.fg} on ${c.bg}</td><td>${c.ratio}:1</td><td class="${c.pass?'ok':'bad'}">${c.pass?'pass':'fail'} (${c.min}:1)</td></tr>`).join('');
+  s.innerHTML=`<header class="rh"><h3>${p.name}</h3><p>${p.note} Source: <a href="${p.link}">${p.source}</a>. ${p.prov}</p></header>
+  <div class="pal"><div><div class="sw">${sw}</div><table><thead><tr><th>Pair</th><th>Ratio</th><th>WCAG AA</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="mock" data-m><div class="mh"><span class="lock" style="font-size:14px">${svg(marks[0].d,22,false)}Eagle Eye</span><nav><span>Docs</span><span>Demo</span><b>Pricing</b></nav><span class="btn pri">Get Eagle Eye</span></div>
+   <div class="bd"><h4>Pricing</h4><div class="mu">Self-host free under Apache-2.0, or use the hosted app.</div>
+   <div class="plans"><div class="plan"><b>Free</b><div class="pr">$0 <span class="mu" style="font-size:12px">/ month</span></div><span class="btn sec">Start free</span><ul><li>1 member</li><li>100 new leads a month</li></ul></div>
+   <div class="plan hi"><b>Pro<span class="badge">14-day trial, no card</span></b><div class="pr">$25 <span class="mu" style="font-size:12px">/ month</span></div><span class="btn pri">Start the 14-day trial</span><ul><li>All three lead types</li><li>No monthly lead cap</li></ul></div>
+   <div class="plan"><b>Run it for me</b><div class="pr">$200 <span class="mu" style="font-size:12px">/ month</span></div><span class="btn sec">See the plan</span><ul><li>Set up and run for you</li><li>One call a week</li></ul></div></div>
+   <div class="status"><span style="color:var(--p-success)">Synced</span><span style="color:var(--p-warning)">Trial ends in 3 days</span><span style="color:var(--p-error)">Payment failed</span><span style="color:var(--p-accent-text)">Link</span></div></div></div></div>`;
+  const mk=s.querySelector('[data-m]');for(const [k,v] of Object.entries(p.t))mk.style.setProperty('--p-'+k,v);
+  P.append(s);
+ }
+ document.body.dataset.ready='1';
+})();
+</script></body></html>
