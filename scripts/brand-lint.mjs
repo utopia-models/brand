@@ -100,6 +100,8 @@ function scan(src, file) {
   for (const m of src.matchAll(HEX)) {
     if (skipLine(m.index)) continue;
     // in code, a bare #abc outside a string/style is rarely a colour: require it to sit in quotes or a template/style context
+    // an issue reference (#7517, #123) is not a colour: an all-digit 3/4-digit "hex" counts only as a repdigit gray (#000, #333)
+    if (/^\d{3,4}$/.test(m[1]) && !/^(\d)\1+$/.test(m[1])) continue;
     if (isCode && m[1].length <= 4) { const pre = src.slice(Math.max(0, m.index - 2), m.index); if (!/['"`:(\s,]$/.test(pre)) continue; }
     const [r, g, b] = hexRgb(m[1]);
     const [h, s, l] = rgbToHsl(r, g, b);
