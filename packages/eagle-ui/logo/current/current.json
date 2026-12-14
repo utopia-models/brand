@@ -1,6 +1,9 @@
 {
- "current": "twin-r3/n46",
- "kit": "packages/eagle-ui/logo/marks/twin-r3-n46",
+ "current": {
+  "eagle": "twin-r3/n46",
+  "eagle-live": "live-marks-r2/L9"
+ },
+ "kit": "packages/eagle-ui/logo/marks/twin-r3-n46-L9",
  "name": "#39 engraved",
  "background": "#111113",
  "two_blues": [

@@ -16,13 +16,17 @@ const [toolsDir, ...repoArgs] = process.argv.slice(2);
 if (!toolsDir) { console.error('usage: rollout.mjs <tools dir> [<repo>=<clone dir> ...]'); process.exit(2); }
 const sharp = createRequire(path.resolve(toolsDir, 'node_modules', 'x.js'))('sharp');
 const rounds = JSON.parse(fs.readFileSync(path.join(root, 'pages/eagle-ui/archive/rounds.json'), 'utf8'));
-const cur = rounds.current; if (!cur) throw new Error('rounds.json has no "current" mark');
+// "current" is one id per product: { "eagle": "twin-r3/n46", "eagle-live": "live-marks-r2/L9" } (a string = every product)
+const curAll = typeof rounds.current === 'string' ? { eagle: rounds.current } : rounds.current || {}; const cur = curAll.eagle;
+if (!cur) throw new Error('rounds.json has no current Eagle mark');
+const liveOpt = curAll['eagle-live'] ? curAll['eagle-live'].split('/')[1] : null;
+if (curAll['eagle-live'] && !rounds.rounds.some((r) => r.id === curAll['eagle-live'].split('/')[0])) throw new Error(`current eagle-live ${curAll['eagle-live']}: round is not in the archive`);
 const [roundId, item] = cur.split('/'), num = +item.replace(/^n/, '');
 if (!rounds.rounds.some((r) => r.id === roundId)) throw new Error(`current ${cur}: round ${roundId} is not in the archive (archive first)`);
-const kitDir = path.join(root, `packages/eagle-ui/logo/marks/${roundId}-n${num}`);
+const kitDir = path.join(root, `packages/eagle-ui/logo/marks/${roundId}-n${num}${liveOpt ? '-' + liveOpt : ''}`);
 if (!fs.existsSync(path.join(kitDir, 'kit.json'))) {
   if (!roundId.startsWith('twin-')) throw new Error(`no kit for ${cur} and no kit builder for round ${roundId}`);
-  execFileSync('node', [path.join(here, 'gen-twin.mjs'), toolsDir, root, '--kit', String(num)], { stdio: 'inherit' });
+  execFileSync('node', [path.join(here, 'gen-twin.mjs'), toolsDir, root, '--kit', String(num), ...(liveOpt ? [liveOpt] : [])], { stdio: 'inherit' });
 }
 const kit = JSON.parse(fs.readFileSync(path.join(kitDir, 'kit.json'), 'utf8'));
 const out = path.join(root, 'packages/eagle-ui/logo/current'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
@@ -58,7 +62,7 @@ put('adaptive-mono.svg', monoAd); put('adaptive-mono-1024.png', await sharp(mono
 put('notification-96.png', await sharp(Buffer.from(svg('mono.svg').toString().replace('currentColor', 'white')), { density: 72 * 96 / 64 }).resize(96, 96).png().toBuffer());
 put('android-background-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).png().toBuffer());
 put('splash-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).composite([{ input: await png(svg('flat-eye.svg'), 384), left: 320, top: 320 }]).png().toBuffer());
-fs.writeFileSync(path.join(out, 'current.json'), JSON.stringify({ current: cur, kit: path.relative(root, kitDir), name: kit.name, background: kit.background, two_blues: kit.two_blues, generated_by: 'eagle-ui-work/logo-design/rollout.mjs' }, null, 1) + '\n');
+fs.writeFileSync(path.join(out, 'current.json'), JSON.stringify({ current: curAll, kit: path.relative(root, kitDir), name: kit.name, background: kit.background, two_blues: kit.two_blues, generated_by: 'eagle-ui-work/logo-design/rollout.mjs' }, null, 1) + '\n');
 console.log('current mark', cur, '->', path.relative(root, out));
 // copy into other repos' clones per rollout-targets.json
 const targets = JSON.parse(fs.readFileSync(path.join(here, 'rollout-targets.json'), 'utf8'));

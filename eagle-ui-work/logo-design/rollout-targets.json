@@ -115,6 +115,18 @@
    {
     "path": ".github/social-preview.png",
     "from": "og.png"
+   },
+   {
+    "path": "site/assets/eagle-live-favicon.svg",
+    "from": "products/live/favicon.svg"
+   },
+   {
+    "path": "site/assets/eagle-live-favicon.ico",
+    "from": "products/live/favicon.ico"
+   },
+   {
+    "path": "site/assets/eagle-live-apple-touch-icon.png",
+    "from": "products/live/apple-touch-icon.png"
    }
   ],
   "eagle-live": [
