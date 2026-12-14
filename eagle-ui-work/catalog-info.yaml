@@ -1,0 +1,110 @@
+# Draft for Architect review (UTO-19553, Tyler 12-14: "Create a component for Eagle UI work, a set of components for Eagle UI work,
+# one of them being logo design."). component-library is the existing Component eagle-ui (catalog/labs/eagle-eye.yaml), moved
+# into this System rather than duplicated, so the net add is 1 System + 3 Components (lint-contracts limit is 83 Components today).
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: eagle-ui-work
+  title: Eagle UI work
+  description: 'How every Eagle surface (Eagle Eye, Eagle Live, Agent Eagle, Eagle services) gets its look: logo design, palette, the eagle-ui component library and UI review. Travis owns it.'
+  links:
+  - url: https://github.com/utopia-models/brand/tree/main/eagle-ui-work
+    title: Components and contracts (READMEs)
+    icon: github
+  - url: https://brand.utopiamodels.ai/eagle-ui/falcon/
+    title: First run (falcon to eagle mark, palettes)
+    icon: web
+  annotations:
+    utopia.models/prior-art: Spotify Encore design system + Backstage System Model | https://backstage.io/docs/features/software-catalog/system-model | copy
+    utopia.models/verdict: live
+    utopia.models/source-repo: utopia-models/brand
+    utopia.models/source-path: eagle-ui-work/
+spec:
+  owner: travis
+  domain: platform
+  dependsOn:
+  - system:default/utopia-brand
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: logo-design
+  title: Eagle logo design
+  description: 'Reference library of real logos we copy from, the researched tool stack, and the fixed process: brief, 3 references, 3 drafts, proof sheet, card, ship to the brand package.'
+  annotations:
+    utopia.models/source-repo: utopia-models/brand
+    utopia.models/source-path: eagle-ui-work/logo-design/
+    utopia.models/identity: none
+    utopia.models/layer: Surface
+    utopia.models/verdict: live
+    utopia.models/prior-art: Recraft vector API + Inkscape CLI | https://www.recraft.ai/docs/api-reference/endpoints | run
+    utopia.models/runs: url:https://brand.utopiamodels.ai/eagle-ui/falcon/
+    utopia.models/db: none
+    utopia.models/purpose: Every Eagle mark is made the same way from real references and proved at 16 px to app icon before Tyler picks.
+    utopia.models/inputs: a brief, eagle-ui-work/logo-design/references.yaml, the current mark
+    utopia.models/outputs: 3 one-path SVG drafts, a proof page under pages/eagle-ui/<run>/, screenshots in evidence/<run>/, one card, the picked SVG in packages/eagle-ui/logo/
+    utopia.models/actions: run the process in eagle-ui-work/logo-design/README.md; merge the PR (CI deploys the proof page)
+    utopia.models/done-check: curl -s -m 20 https://brand.utopiamodels.ai/eagle-ui/falcon/marks.json | grep -q eagle-1
+    utopia.models/internals: references.yaml, eagle-logo-options
+spec:
+  type: library
+  lifecycle: production
+  owner: travis
+  system: eagle-ui-work
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: eagle-palette
+  title: Eagle palette
+  description: 'Token sets copied from proven systems (Vercel Geist, Linear, Stripe), WCAG AA checked, the chosen one shipped as --uto-color-* tokens; brand-lint enforces no gold and no local colours.'
+  annotations:
+    utopia.models/source-repo: utopia-models/brand
+    utopia.models/source-path: eagle-ui-work/palette/
+    utopia.models/identity: none
+    utopia.models/layer: Surface
+    utopia.models/verdict: live
+    utopia.models/prior-art: Vercel Geist colors | https://vercel.com/geist/colors | copy
+    utopia.models/runs: url:https://brand.utopiamodels.ai/eagle-ui/falcon/palettes.json, url:https://brand.utopiamodels.ai/v1/tokens.css
+    utopia.models/db: none
+    utopia.models/purpose: One copied, contrast-checked palette for every Eagle surface; never gold or yellow.
+    utopia.models/inputs: a named source system, the token roles
+    utopia.models/outputs: palettes.json options with checks; the chosen tokens in packages/tokens/src/tokens.json
+    utopia.models/actions: add an option to palettes.json, card the choice, write the pick into tokens.json, merge (CI deploys and brand-lint runs)
+    utopia.models/done-check: curl -s -m 20 https://brand.utopiamodels.ai/eagle-ui/falcon/palettes.json | grep -q geist-blue
+    utopia.models/internals: brand-lint
+spec:
+  type: library
+  lifecycle: production
+  owner: travis
+  system: eagle-ui-work
+  dependsOn:
+  - component:default/utopia-brand-kit
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ui-review
+  title: Eagle UI review
+  description: 'Desktop 1440 and 571-phone 412 screenshots of every UI change beside what it replaces, the lint checks, then a card only when a pick is needed.'
+  annotations:
+    utopia.models/source-repo: utopia-models/brand
+    utopia.models/source-path: eagle-ui-work/ui-review/
+    utopia.models/identity: none
+    utopia.models/layer: Surface
+    utopia.models/verdict: live
+    utopia.models/prior-art: Chromatic visual review | https://www.chromatic.com/docs/review | copy
+    utopia.models/runs: nova:fleet-pr-visual-check.timer, nova:fleet-live-visual-check.timer
+    utopia.models/db: none
+    utopia.models/purpose: No UI change reaches Tyler or the public without being seen on desktop and on his phone.
+    utopia.models/inputs: the change URL and the live URL it replaces
+    utopia.models/outputs: evidence/<topic>/<page>-desktop.png and <page>-571.png, a card id on the issue
+    utopia.models/actions: screenshot both viewports, run brand-lint, card when a pick is needed
+    utopia.models/done-check: ssh novaserver 'systemctl is-active -q fleet-pr-visual-check.timer'
+    utopia.models/internals: fleet-pr-visual-check, fleet-live-visual-check
+spec:
+  type: service
+  lifecycle: production
+  owner: travis
+  system: eagle-ui-work
+# component-library: move the existing Component eagle-ui (catalog/labs/eagle-eye.yaml) to spec.system: eagle-ui-work.
