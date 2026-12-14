@@ -2,9 +2,17 @@
 // logo inventory. Rendered into /eagle-ui/ (packages/eagle-ui/docs/index.html) and /eagle-ui/brand/. Every colour is a token: hex labels
 // and contrast ratios are read from the live tokens (/v1/eagle-tokens.css) with getComputedStyle, as /eagle-ui/palette/ does.
 const B = "/eagle-ui/brand/";
+// the chosen marks per product, read from the archive index (rounds.json "current"): eagle = twin-r3/n46, eagle-live = live-marks-r2/L9
+let CUR = { eagle: "twin-r3/n46", "eagle-live": "live-marks-r2/L9" };
+try { const r = await fetch("/eagle-ui/archive/rounds.json"); if (r.ok) CUR = { ...CUR, ...((await r.json()).current || {}) }; } catch {}
+const LIVE_ID = CUR["eagle-live"].split("/").pop(), LIVE = `/eagle-ui/live-marks/r2/${LIVE_ID}/`;
+// per-product files: Eagle Live uses its own chosen mark (L9), the others the #46 family
+const F = (id) => id === "live"
+  ? { tile: LIVE + "icon-dark.svg", i192: `${LIVE}${LIVE_ID}-192-dark.png`, f32: `${LIVE}${LIVE_ID}-32.png`, f16: `${LIVE}${LIVE_ID}-16.png` }
+  : { tile: `${B}marks/n46-${id}/icon.svg`, i192: `${B}marks/n46-${id}/icon-192.png`, f32: `${B}marks/n46-${id}/favicon-32.png`, f16: `${B}marks/n46-${id}/favicon-16.png` };
 const PRODUCTS = [
   { id: "eye", name: "Eagle Eye", note: "Leads and accounts: app.eagleeye.sh, eagleeye.sh, the Android app" },
-  { id: "live", name: "Eagle Live", note: "Call copilot and prompter: eagle-live.utopiamodels.ai and the window on Ra; a blue live signal, never red" },
+  { id: "live", name: "Eagle Live", title: `Eagle Live: ${LIVE_ID} (chosen 12-14)`, note: `The voice waveform under the horizon, never red (<a class="eui-link" href="/eagle-ui/live-marks/">live marks</a>). Call copilot and prompter: eagle-live.utopiamodels.ai and the window on Ra` },
   { id: "agent", name: "Agent Eagle", note: "The agent that drives the session" },
   { id: "kit", name: "Resource kit", note: "The open-source research and prior-art kit" },
 ];
@@ -43,16 +51,16 @@ export function logo() {
     <p class="eui-muted" style="margin:8px 0 0">All #39 iterations: <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p></div></div>
   <h3>The four product marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Each: the 512 app tile, the 192 icon, and the favicons at real 32 and 16 px (and zoomed).</p>
-  <div class="products">${PRODUCTS.map((p) => `<div class="card prod"><h4>${p.name}</h4><div class="used">${badges(p.name)}</div>
+  <div class="products">${PRODUCTS.map((p) => `<div class="card prod"><h4>${p.title || p.name}</h4><div class="used">${badges(p.name)}</div>
     <p class="eui-muted" style="margin:0;font-size:12px">${p.note}</p>
-    <img class="tile" src="${B}marks/n46-${p.id}/icon.svg" width="256" height="256" alt="${p.name} app icon, 512 tile" loading="lazy">
-    <div class="sizes"><figure><img src="${B}marks/n46-${p.id}/icon-192.png" width="72" height="72" alt="">192</figure>
-      <figure><img src="${B}marks/n46-${p.id}/favicon-32.png" width="32" height="32" alt="">32</figure>
-      <figure><img src="${B}marks/n46-${p.id}/favicon-16.png" width="16" height="16" alt="">16</figure>
-      <figure><img class="px" src="${B}marks/n46-${p.id}/favicon-32.png" width="64" height="64" alt="">32 zoom</figure>
-      <figure><img class="px" src="${B}marks/n46-${p.id}/favicon-16.png" width="48" height="48" alt="">16 zoom</figure></div></div>`).join("")}</div>
+    <img class="tile" src="${F(p.id).tile}" width="256" height="256" alt="${p.name} app icon, 512 tile" loading="lazy">
+    <div class="sizes"><figure><img src="${F(p.id).i192}" width="72" height="72" alt="">192</figure>
+      <figure><img src="${F(p.id).f32}" width="32" height="32" alt="">32</figure>
+      <figure><img src="${F(p.id).f16}" width="16" height="16" alt="">16</figure>
+      <figure><img class="px" src="${F(p.id).f32}" width="64" height="64" alt="">32 zoom</figure>
+      <figure><img class="px" src="${F(p.id).f16}" width="48" height="48" alt="">16 zoom</figure></div></div>`).join("")}</div>
   <h3>On an Android home screen</h3><div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-  <div class="home"><p class="clock">9:41</p><div class="row4">${PRODUCTS.map((p) => `<figure><img src="${B}marks/n46-${p.id}/icon-192.png" alt="">${p.name}</figure>`).join("")}</div></div>
+  <div class="home"><p class="clock">9:41</p><div class="row4">${PRODUCTS.map((p) => `<figure><img src="${F(p.id).i192}" alt="">${p.name}</figure>`).join("")}</div></div>
   <h3>Kept marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Still in the running, small, for Eye, Live, Agent and Kit. Full size and favicons on <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p>
   <div class="kept">${KEPT.map(([id, n, name]) => `<a class="card" href="/eagle-ui/twin/"><span class="num">#${n}</span><span class="nm">${name}</span>${PRODUCTS.map((p) => `<img src="${B}marks/${id}-${p.id}/icon-192.png" alt="#${n} ${p.name}">`).join("")}</a>`).join("")}</div>`;
@@ -61,7 +69,7 @@ export function logo() {
 export async function logos(el) {
   const round = (r, open) => `<details class="round"${open ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
     <div class="grid">${r.items.map((it) => fig(it, r.dim ? "dim" : "")).join("")}</div></details>`;
-  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen mark, #46 (chosen 12-14), has a blue ring; #39 is its parent. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
+  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen marks have a blue ring: #46 (chosen 12-14; #39 is its parent) and, for Eagle Live, ${LIVE_ID}. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
   try {
     const M = await (await fetch("/eagle-ui/twin/variants.json")).json();
     const it = (v) => ({ k: "#" + v.num, n: v.name, src: `/eagle-ui/twin/${v.members[0].files["icon-192"]}`, work: String(v.num) === "46" });
@@ -70,8 +78,11 @@ export async function logos(el) {
       { t: "Twin round 1: 14 variations", s: "#1, #10, #12 kept; the rest removed", link: "/eagle-ui/twin/", items: r1.map((v) => ({ ...it(v), dimmed: v.group === "removed" })) },
       { t: "Twin round 2: iterations, museum ideas, blue shades", s: "#39 is the parent of the chosen #46", link: "/eagle-ui/twin/#shades", items: r2.map(it) },
     ];
+    const LM = [["Pulse rings", "Broadcast arcs", "Waveform", "Soft-blue live dot", "Prompter lines", "Lens iris"], ["Full ring", "Side signal", "Voice waveform", "Live halo", "Live bar", "Record pupil"]];
+    const liveRounds = LM.map((names, k) => ({ t: `Eagle Live marks, round ${k + 1}: L${k * 6 + 1}-L${k * 6 + 6} on #46`, s: k ? `${LIVE_ID} chosen 12-14` : "no red", link: "/eagle-ui/live-marks/", items: names.map((n, i) => { const id = "L" + (k * 6 + i + 1); return { k: id, n, src: `/eagle-ui/live-marks/${k ? "r2/" : ""}${id}/icon-dark.svg`, work: id === LIVE_ID }; }) }));
     if (r3.length) twin.push({ t: "Twin round 3: iterations of #39 and the kept marks", s: "#46 chosen 12-14", link: "/eagle-ui/twin/", items: r3.map(it) });
-    el.querySelector("#bs-twin").innerHTML = twin.map((r, i) => `<details class="round"${i === twin.length - 1 ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
+    twin.push(...liveRounds);
+    el.querySelector("#bs-twin").innerHTML = twin.map((r, i) => `<details class="round"${i === twin.length - 1 || /Twin round 3/.test(r.t) ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
       <div class="grid">${r.items.map((x) => fig(x, x.dimmed ? "dim" : "")).join("")}</div></details>`).join("") + (r3.length ? "" : `<p class="eui-muted" style="margin-top:8px">Twin round 3 (iterations of #39) is in progress on <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>; it appears here when published.</p>`);
   } catch { el.querySelector("#bs-twin").innerHTML = `<p class="eui-muted">Twin rounds: <a class="eui-link" href="/eagle-ui/twin/">open the Twin sheet</a>.</p>`; }
 }
@@ -148,8 +159,10 @@ export function palette(el) {
 export function designs() {
   return `<p class="lead">Current screens, phone (412 x 915) and desktop (1440 x 900), taken 2026-12-14 17:55 UTC with headless Chromium after the Clear sky palette shipped. The Eagle Live calendar is blurred (private events).</p>
   <div class="screens">${SHOTS.map((s) => s.app
-    ? `<div class="card shot"><h4>${s.t}</h4><div class="used">${badges(s.used)}</div><div class="ph">Android app: new build installing</div><p class="cap">The fleet phone shot goes here once the new build is installed.</p></div>`
-    : `<div class="card shot"><h4>${s.t}</h4><div class="used">${badges(s.used)}</div>
+    ? `<div class="card shot"><h4>${s.t}</h4><div class="used">${badges(s.used)}</div>
+    <div class="pair"><a href="${B}screens/android-app-phone.webp"><img src="${B}screens/android-app-phone.webp" alt="Eagle Eye Android app, Leads" loading="lazy"></a><a href="${B}screens/android-drawer-icon.webp"><img src="${B}screens/android-drawer-icon.webp" alt="Eagle Eye #46 launcher icon in the app drawer" loading="lazy" style="max-width:180px"></a></div>
+    <p class="cap">Fleet phone (571), APK 4.4.0, runtime 14, installed 2026-12-14 19:36 UTC, Clear sky. Right: the #46 launcher icon in the app drawer.</p></div>`
+  : `<div class="card shot"><h4>${s.t}</h4><div class="used">${badges(s.used)}</div>
       <div class="pair"><a href="${B}screens/${s.ph}.webp"><img src="${B}screens/${s.ph}.webp" alt="${s.t}, phone" loading="lazy"></a><a href="${B}screens/${s.dk}.webp"><img src="${B}screens/${s.dk}.webp" alt="${s.t}, desktop" loading="lazy"></a></div>
       <p class="cap">Phone and desktop${s.url ? ` · <a class="eui-link" href="${s.url}">${s.url.replace("https://", "")}</a>` : " · served on Ra at /app/"}</p></div>`).join("")}</div>`;
 }
@@ -173,8 +186,9 @@ const PAGES = [
   ["/eagle-ui/mark/", "Akhet eye (chosen direction)", "The c05 Akhet eye family"],
   ["/eagle-ui/final/", "Akhet final rounds", "Round 4 Giza (rejected) and round 3 Flat Akhet (r3)"],
   ["/eagle-ui/twin/", "Twin sheet", "Twin rounds 1-3: #39 and its iterations, #46 chosen"],
+  ["/eagle-ui/live-marks/", "Eagle Live marks", "L1-L12 options on #46; L9, the voice waveform, chosen 12-14"],
   ["/eagle-ui/archive/", "Archive", "Every mark round frozen, never overwritten"],
-  ["/eagle-ui/rollout/", "Rollout", "The #46 rollout to every Eagle surface"],
+  ["/eagle-ui/rollout/", "Rollout", "The #46 and L9 rollout to every Eagle surface: before, after, status"],
 ];
 export async function pages(el) {
   el.innerHTML = `<p class="lead">Every Eagle UI design page made in this session, numbered. Tap one to open it.</p>
@@ -188,10 +202,9 @@ export async function pages(el) {
 
 // the #46 rollout checklist (built by the marks job at /eagle-ui/rollout/); shown as a link with its state
 export async function rollout(el) {
-  let live = false, data = null;
-  try { const r = await fetch("/eagle-ui/rollout/", { method: "HEAD" }); live = r.ok; } catch {}
+  let data = null;
   for (const f of ["rollout.json", "status.json"]) { try { const r = await fetch("/eagle-ui/rollout/" + f); if (r.ok) { data = await r.json(); break; } } catch {} }
   const rows = data && (data.surfaces || data.rows || data.items);
-  el.innerHTML = `<p class="lead">The chosen mark, #46, goes to every Eagle surface: before, after and status per surface. ${live ? `<a class="eui-link" href="/eagle-ui/rollout/">Open the rollout checklist</a>` : `<a class="eui-link" href="/eagle-ui/rollout/">Rollout checklist</a> <span class="eui-badge eui-badge--blue">in progress</span>`} · <a class="eui-link" href="#inventory">where the logo appears</a></p>` +
-    (Array.isArray(rows) ? `<div class="card tbl" style="margin-top:10px"><table class="aa"><thead><tr><th>Surface</th><th>Status</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.surface || x.place || x.name || "")}</td><td>${esc(x.status || x.state || "")}</td></tr>`).join("")}</tbody></table></div>` : "");
+  el.innerHTML = `<p class="lead">The chosen marks, #46 and Eagle Live ${esc(LIVE_ID)}, go to every Eagle surface: before, after and status per surface. <a class="eui-link" href="/eagle-ui/rollout/">Open the rollout checklist</a> · <a class="eui-link" href="#inventory">where the logo appears</a></p>` +
+    (Array.isArray(rows) ? `<div class="card tbl" style="margin-top:10px"><table class="aa"><thead><tr><th>Surface</th><th>Product</th><th>Status</th></tr></thead><tbody>${rows.map((x) => { const st = String(x.status || x.state || ""); return `<tr><td>${esc(x.surface || x.place || x.name || "")}</td><td>${esc(x.product || "")}</td><td><span class="eui-badge eui-badge--${st === "done" ? "green" : "blue"}">${esc(st)}</span></td></tr>`; }).join("")}</tbody></table></div>` : "");
 }
