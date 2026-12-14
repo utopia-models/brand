@@ -1,0 +1,821 @@
+{
+ "run": "Twin variations (UTO-19728)",
+ "base": "round 4 Twin Akhet without glow or beams",
+ "rules": [
+  "pyramids at the Giza slope 51.84 deg, mirrored on one horizon, whole (R-07)",
+  "eye on the axis, clear of both pyramids",
+  "no beams, rays, glow or translucent overlays; a radial gradient only inside the eye",
+  "no red or warm colour; Eagle Live uses blue broadcast arcs",
+  "16 px: hand-built pixel grid, pyramids mirrored, eye and badges touch nothing"
+ ],
+ "references": [
+  {
+   "id": "mastercard",
+   "name": "Mastercard circles (Pentagram, 2016)",
+   "link": "https://www.pentagram.com/work/mastercard/story",
+   "copy": "two equal shapes paired on one axis; the symbol works without the name"
+  },
+  {
+   "id": "atlassian",
+   "name": "Atlassian product family",
+   "link": "https://atlassian.design/foundations/logos",
+   "copy": "one shape language across every product, each on the same tile; mark + wordmark lockups"
+  },
+  {
+   "id": "workspace",
+   "name": "Google Workspace icon family (2020)",
+   "link": "https://workspace.google.com/blog/product-announcements/introducing-google-workspace",
+   "copy": "a family of icons on one grid with one colour logic, bold enough for favicon sizes"
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "link": "https://linear.app/brand",
+   "copy": "a one-colour mark that holds on light and on dark"
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel triangle",
+   "link": "https://vercel.com/geist/brands",
+   "copy": "a monochrome geometric symbol, no gradient, perfectly symmetric"
+  },
+  {
+   "id": "arc",
+   "name": "Arc browser",
+   "link": "https://arc.net/",
+   "copy": "character from one expressive detail in a simple glyph"
+  },
+  {
+   "id": "raycast",
+   "name": "Raycast",
+   "link": "https://www.raycast.com/press",
+   "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe brand assets",
+   "link": "https://stripe.com/newsroom/brand-assets",
+   "copy": "restraint: a small confident mark with generous space around it"
+  },
+  {
+   "id": "apple",
+   "name": "Apple app icons (HIG)",
+   "link": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+   "copy": "one light source; dimension from two flat tones; a simplified glyph at small sizes"
+  },
+  {
+   "id": "pentagram",
+   "name": "Pentagram case studies",
+   "link": "https://www.pentagram.com/work",
+   "copy": "a symbol reduced until it works as a stamp, avatar and app icon"
+  },
+  {
+   "id": "logobook",
+   "name": "Logobook (symbol archive)",
+   "link": "https://www.logobook.com/",
+   "copy": "symmetric, paired and geometric symbol precedents to check a mark against"
+  },
+  {
+   "id": "brandnew",
+   "name": "Brand New (UnderConsideration)",
+   "link": "https://www.underconsideration.com/brandnew/",
+   "copy": "read the published reviews of paired and symbol rebrands before choosing"
+  },
+  {
+   "id": "utopia",
+   "name": "Utopia Akhet and the Eagle Eye falcon (our own)",
+   "link": "https://brand.utopiamodels.ai/eagle-ui/explore/",
+   "copy": "the Akhet line language and the falcon eye Tyler liked"
+  }
+ ],
+ "variants": [
+  {
+   "id": "v01",
+   "name": "Classic twin",
+   "note": "Round 4 Twin with the glow and beams removed: flat lit and shadow faces, almond eye.",
+   "ref": {
+    "name": "Apple app icons (HIG)",
+    "link": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+    "copy": "one light source; dimension from two flat tones; a simplified glyph at small sizes"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v01-eye/icon-192.png",
+      "favicon-32": "v01-eye/favicon-32.png",
+      "favicon-16": "v01-eye/favicon-16.png",
+      "icon": "v01-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v01-live/icon-192.png",
+      "favicon-32": "v01-live/favicon-32.png",
+      "favicon-16": "v01-live/favicon-16.png",
+      "icon": "v01-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v01-agent/icon-192.png",
+      "favicon-32": "v01-agent/favicon-32.png",
+      "favicon-16": "v01-agent/favicon-16.png",
+      "icon": "v01-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v01-kit/icon-192.png",
+      "favicon-32": "v01-kit/favicon-32.png",
+      "favicon-16": "v01-kit/favicon-16.png",
+      "icon": "v01-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v02",
+   "name": "Ink silhouettes",
+   "note": "One-ink pyramids, no faces: the quietest version, Vercel-style monochrome with one blue eye.",
+   "ref": {
+    "name": "Vercel triangle",
+    "link": "https://vercel.com/geist/brands",
+    "copy": "a monochrome geometric symbol, no gradient, perfectly symmetric"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v02-eye/icon-192.png",
+      "favicon-32": "v02-eye/favicon-32.png",
+      "favicon-16": "v02-eye/favicon-16.png",
+      "icon": "v02-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v02-live/icon-192.png",
+      "favicon-32": "v02-live/favicon-32.png",
+      "favicon-16": "v02-live/favicon-16.png",
+      "icon": "v02-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v02-agent/icon-192.png",
+      "favicon-32": "v02-agent/favicon-32.png",
+      "favicon-16": "v02-agent/favicon-16.png",
+      "icon": "v02-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v02-kit/icon-192.png",
+      "favicon-32": "v02-kit/favicon-32.png",
+      "favicon-16": "v02-kit/favicon-16.png",
+      "icon": "v02-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v03",
+   "name": "Heavy twin",
+   "note": "Wider, heavier pyramids and a bigger eye for small sizes.",
+   "ref": {
+    "name": "Google Workspace icon family (2020)",
+    "link": "https://workspace.google.com/blog/product-announcements/introducing-google-workspace",
+    "copy": "a family of icons on one grid with one colour logic, bold enough for favicon sizes"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v03-eye/icon-192.png",
+      "favicon-32": "v03-eye/favicon-32.png",
+      "favicon-16": "v03-eye/favicon-16.png",
+      "icon": "v03-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v03-live/icon-192.png",
+      "favicon-32": "v03-live/favicon-32.png",
+      "favicon-16": "v03-live/favicon-16.png",
+      "icon": "v03-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v03-agent/icon-192.png",
+      "favicon-32": "v03-agent/favicon-32.png",
+      "favicon-16": "v03-agent/favicon-16.png",
+      "icon": "v03-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v03-kit/icon-192.png",
+      "favicon-32": "v03-kit/favicon-32.png",
+      "favicon-16": "v03-kit/favicon-16.png",
+      "icon": "v03-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v04",
+   "name": "Daylight",
+   "note": "Light tile, dark stone faces, blue eye: the twin for light surfaces.",
+   "ref": {
+    "name": "Linear",
+    "link": "https://linear.app/brand",
+    "copy": "a one-colour mark that holds on light and on dark"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v04-eye/icon-192.png",
+      "favicon-32": "v04-eye/favicon-32.png",
+      "favicon-16": "v04-eye/favicon-16.png",
+      "icon": "v04-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v04-live/icon-192.png",
+      "favicon-32": "v04-live/favicon-32.png",
+      "favicon-16": "v04-live/favicon-16.png",
+      "icon": "v04-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v04-agent/icon-192.png",
+      "favicon-32": "v04-agent/favicon-32.png",
+      "favicon-16": "v04-agent/favicon-16.png",
+      "icon": "v04-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v04-kit/icon-192.png",
+      "favicon-32": "v04-kit/favicon-32.png",
+      "favicon-16": "v04-kit/favicon-16.png",
+      "icon": "v04-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v05",
+   "name": "Blue tile",
+   "note": "The official blue fills the tile; white pyramids, a dark eye. Most recognisable on a home screen.",
+   "ref": {
+    "name": "Atlassian product family",
+    "link": "https://atlassian.design/foundations/logos",
+    "copy": "one shape language across every product, each on the same tile; mark + wordmark lockups"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v05-eye/icon-192.png",
+      "favicon-32": "v05-eye/favicon-32.png",
+      "favicon-16": "v05-eye/favicon-16.png",
+      "icon": "v05-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v05-live/icon-192.png",
+      "favicon-32": "v05-live/favicon-32.png",
+      "favicon-16": "v05-live/favicon-16.png",
+      "icon": "v05-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v05-agent/icon-192.png",
+      "favicon-32": "v05-agent/favicon-32.png",
+      "favicon-16": "v05-agent/favicon-16.png",
+      "icon": "v05-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v05-kit/icon-192.png",
+      "favicon-32": "v05-kit/favicon-32.png",
+      "favicon-16": "v05-kit/favicon-16.png",
+      "icon": "v05-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v06",
+   "name": "Ring eye",
+   "note": "The eye as a ring with a pupil set forward: negative space instead of a disk.",
+   "ref": {
+    "name": "Mastercard circles (Pentagram, 2016)",
+    "link": "https://www.pentagram.com/work/mastercard/story",
+    "copy": "two equal shapes paired on one axis; the symbol works without the name"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v06-eye/icon-192.png",
+      "favicon-32": "v06-eye/favicon-32.png",
+      "favicon-16": "v06-eye/favicon-16.png",
+      "icon": "v06-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v06-live/icon-192.png",
+      "favicon-32": "v06-live/favicon-32.png",
+      "favicon-16": "v06-live/favicon-16.png",
+      "icon": "v06-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v06-agent/icon-192.png",
+      "favicon-32": "v06-agent/favicon-32.png",
+      "favicon-16": "v06-agent/favicon-16.png",
+      "icon": "v06-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v06-kit/icon-192.png",
+      "favicon-32": "v06-kit/favicon-32.png",
+      "favicon-16": "v06-kit/favicon-16.png",
+      "icon": "v06-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v07",
+   "name": "Falcon cere",
+   "note": "The falcon eye from today's Eagle Eye icon: lens eye with the tear-line stripe, inside the eye only.",
+   "ref": {
+    "name": "Utopia Akhet and the Eagle Eye falcon (our own)",
+    "link": "https://brand.utopiamodels.ai/eagle-ui/explore/",
+    "copy": "the Akhet line language and the falcon eye Tyler liked"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v07-eye/icon-192.png",
+      "favicon-32": "v07-eye/favicon-32.png",
+      "favicon-16": "v07-eye/favicon-16.png",
+      "icon": "v07-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v07-live/icon-192.png",
+      "favicon-32": "v07-live/favicon-32.png",
+      "favicon-16": "v07-live/favicon-16.png",
+      "icon": "v07-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v07-agent/icon-192.png",
+      "favicon-32": "v07-agent/favicon-32.png",
+      "favicon-16": "v07-agent/favicon-16.png",
+      "icon": "v07-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v07-kit/icon-192.png",
+      "favicon-32": "v07-kit/favicon-32.png",
+      "favicon-16": "v07-kit/favicon-16.png",
+      "icon": "v07-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v08",
+   "name": "Hooded brow",
+   "note": "The sun sliced flat into a falcon brow, one round pupil: the eagle's stare.",
+   "ref": {
+    "name": "Arc browser",
+    "link": "https://arc.net/",
+    "copy": "character from one expressive detail in a simple glyph"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v08-eye/icon-192.png",
+      "favicon-32": "v08-eye/favicon-32.png",
+      "favicon-16": "v08-eye/favicon-16.png",
+      "icon": "v08-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v08-live/icon-192.png",
+      "favicon-32": "v08-live/favicon-32.png",
+      "favicon-16": "v08-live/favicon-16.png",
+      "icon": "v08-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v08-agent/icon-192.png",
+      "favicon-32": "v08-agent/favicon-32.png",
+      "favicon-16": "v08-agent/favicon-16.png",
+      "icon": "v08-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v08-kit/icon-192.png",
+      "favicon-32": "v08-kit/favicon-32.png",
+      "favicon-16": "v08-kit/favicon-16.png",
+      "icon": "v08-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v09",
+   "name": "Low sun",
+   "note": "Big pyramids and a small eye nested low between the peaks, like the first minute of sunrise.",
+   "ref": {
+    "name": "Stripe brand assets",
+    "link": "https://stripe.com/newsroom/brand-assets",
+    "copy": "restraint: a small confident mark with generous space around it"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v09-eye/icon-192.png",
+      "favicon-32": "v09-eye/favicon-32.png",
+      "favicon-16": "v09-eye/favicon-16.png",
+      "icon": "v09-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v09-live/icon-192.png",
+      "favicon-32": "v09-live/favicon-32.png",
+      "favicon-16": "v09-live/favicon-16.png",
+      "icon": "v09-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v09-agent/icon-192.png",
+      "favicon-32": "v09-agent/favicon-32.png",
+      "favicon-16": "v09-agent/favicon-16.png",
+      "icon": "v09-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v09-kit/icon-192.png",
+      "favicon-32": "v09-kit/favicon-32.png",
+      "favicon-16": "v09-kit/favicon-16.png",
+      "icon": "v09-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v10",
+   "name": "Crafted depth",
+   "note": "Depth from subtle gradients only: a deep-blue night tile, faces that shade toward the base, a gently lit eye. No glow, no beams.",
+   "ref": {
+    "name": "Raycast",
+    "link": "https://www.raycast.com/press",
+    "copy": "depth from a subtle gradient inside a simple tile, never a glow"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v10-eye/icon-192.png",
+      "favicon-32": "v10-eye/favicon-32.png",
+      "favicon-16": "v10-eye/favicon-16.png",
+      "icon": "v10-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v10-live/icon-192.png",
+      "favicon-32": "v10-live/favicon-32.png",
+      "favicon-16": "v10-live/favicon-16.png",
+      "icon": "v10-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v10-agent/icon-192.png",
+      "favicon-32": "v10-agent/favicon-32.png",
+      "favicon-16": "v10-agent/favicon-16.png",
+      "icon": "v10-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v10-kit/icon-192.png",
+      "favicon-32": "v10-kit/favicon-32.png",
+      "favicon-16": "v10-kit/favicon-16.png",
+      "icon": "v10-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v11",
+   "name": "Line twin",
+   "note": "Utopia's line language: pyramid outlines and ridges drawn as one weight, a solid blue eye.",
+   "ref": {
+    "name": "Utopia Akhet and the Eagle Eye falcon (our own)",
+    "link": "https://brand.utopiamodels.ai/eagle-ui/explore/",
+    "copy": "the Akhet line language and the falcon eye Tyler liked"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v11-eye/icon-192.png",
+      "favicon-32": "v11-eye/favicon-32.png",
+      "favicon-16": "v11-eye/favicon-16.png",
+      "icon": "v11-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v11-live/icon-192.png",
+      "favicon-32": "v11-live/favicon-32.png",
+      "favicon-16": "v11-live/favicon-16.png",
+      "icon": "v11-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v11-agent/icon-192.png",
+      "favicon-32": "v11-agent/favicon-32.png",
+      "favicon-16": "v11-agent/favicon-16.png",
+      "icon": "v11-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v11-kit/icon-192.png",
+      "favicon-32": "v11-kit/favicon-32.png",
+      "favicon-16": "v11-kit/favicon-16.png",
+      "icon": "v11-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "name": "Horizon",
+   "note": "A thin horizon line runs under both pyramids, the eye rising above it.",
+   "ref": {
+    "name": "Stripe brand assets",
+    "link": "https://stripe.com/newsroom/brand-assets",
+    "copy": "restraint: a small confident mark with generous space around it"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v12-eye/icon-192.png",
+      "favicon-32": "v12-eye/favicon-32.png",
+      "favicon-16": "v12-eye/favicon-16.png",
+      "icon": "v12-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v12-live/icon-192.png",
+      "favicon-32": "v12-live/favicon-32.png",
+      "favicon-16": "v12-live/favicon-16.png",
+      "icon": "v12-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v12-agent/icon-192.png",
+      "favicon-32": "v12-agent/favicon-32.png",
+      "favicon-16": "v12-agent/favicon-16.png",
+      "icon": "v12-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v12-kit/icon-192.png",
+      "favicon-32": "v12-kit/favicon-32.png",
+      "favicon-16": "v12-kit/favicon-16.png",
+      "icon": "v12-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v13",
+   "name": "Seal",
+   "note": "The twin set in a round seal: works as a stamp, an avatar and an app icon.",
+   "ref": {
+    "name": "Pentagram case studies",
+    "link": "https://www.pentagram.com/work",
+    "copy": "a symbol reduced until it works as a stamp, avatar and app icon"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v13-eye/icon-192.png",
+      "favicon-32": "v13-eye/favicon-32.png",
+      "favicon-16": "v13-eye/favicon-16.png",
+      "icon": "v13-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v13-live/icon-192.png",
+      "favicon-32": "v13-live/favicon-32.png",
+      "favicon-16": "v13-live/favicon-16.png",
+      "icon": "v13-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v13-agent/icon-192.png",
+      "favicon-32": "v13-agent/favicon-32.png",
+      "favicon-16": "v13-agent/favicon-16.png",
+      "icon": "v13-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v13-kit/icon-192.png",
+      "favicon-32": "v13-kit/favicon-32.png",
+      "favicon-16": "v13-kit/favicon-16.png",
+      "icon": "v13-kit/icon.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v14",
+   "name": "Stone courses",
+   "note": "The faces built from tonal stone courses (bands), Giza's stepped core; silhouettes stay whole.",
+   "ref": {
+    "name": "Logobook (symbol archive)",
+    "link": "https://www.logobook.com/",
+    "copy": "symmetric, paired and geometric symbol precedents to check a mark against"
+   },
+   "members": [
+    {
+     "id": "eye",
+     "name": "Eagle Eye",
+     "files": {
+      "icon-192": "v14-eye/icon-192.png",
+      "favicon-32": "v14-eye/favicon-32.png",
+      "favicon-16": "v14-eye/favicon-16.png",
+      "icon": "v14-eye/icon.svg"
+     }
+    },
+    {
+     "id": "live",
+     "name": "Eagle Live",
+     "files": {
+      "icon-192": "v14-live/icon-192.png",
+      "favicon-32": "v14-live/favicon-32.png",
+      "favicon-16": "v14-live/favicon-16.png",
+      "icon": "v14-live/icon.svg"
+     }
+    },
+    {
+     "id": "agent",
+     "name": "Agent Eagle",
+     "files": {
+      "icon-192": "v14-agent/icon-192.png",
+      "favicon-32": "v14-agent/favicon-32.png",
+      "favicon-16": "v14-agent/favicon-16.png",
+      "icon": "v14-agent/icon.svg"
+     }
+    },
+    {
+     "id": "kit",
+     "name": "Resource kit",
+     "files": {
+      "icon-192": "v14-kit/icon-192.png",
+      "favicon-32": "v14-kit/favicon-32.png",
+      "favicon-16": "v14-kit/favicon-16.png",
+      "icon": "v14-kit/icon.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

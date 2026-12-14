@@ -61,3 +61,17 @@ the same way. Round 3 is archived at pages/eagle-ui/final/r3/. Recraft was not u
 - Round 4: Eagle Live gets no red and no recording dot. Tyler, 12-14: "I don't like the red component at the top ... I don't really
   like the red." Eagle Live's element is broadcast arcs from the eye in the official blue. `gen-final.mjs` fails if any product element is
   red or ruby.
+
+## Twin variations, 2026-12-14 (UTO-19728)
+
+Tyler, on round 4: "for the Eagle product branding, I don't like it ... I don't like the glow from it ... it looks very amateur ...
+It's like just static beams coming out of it ... I'm thinking we do the twin. So let's just do twin, but do variations and iterations
+of twin." So `gen-twin.mjs` builds 14 Twin variations (two mirrored Giza pyramids with the eagle eye between them) for all four
+products: app icon and favicons 32/16, at https://brand.utopiamodels.ai/eagle-ui/twin/. Each variation names the reference it copies.
+Regenerate: `node eagle-ui-work/logo-design/gen-twin.mjs <tools dir> .`
+
+- **What worked:** hand-built SVG in code, many directions on one sheet (the 14 directions Tyler praised, quoted above).
+- **Rejected:** the round 4 Akhet glow and beams. Tyler: "looks very amateur", "static beams". `gen-twin.mjs` fails on any
+  radial gradient outside the eye and on any translucent overlay, so beams, rays and haze cannot come back.
+- **References:** Tyler, 12-14: "research other companies as well that have logos ... integrate resources as well". The reference set
+  is in `references.yaml` and in the resource kit as `brand-logo-family-references`.
