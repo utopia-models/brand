@@ -75,6 +75,8 @@ function rgbToHsl(r, g, b) {
   return [h * 60, s * 100, l * 100];
 }
 function oklchHue(c, h) { return { chroma: c, hue: h }; }
+// the agreed gold band (fleet-zzuz9 acceptance): hue 35-55, saturation > 40%, lightness 35-75%; warm off-whites (241 232 218) are not gold
+const isGoldBand = (h, s, l) => h >= 35 && h <= 55 && s > 40 && l >= 35 && l <= 75;
 const isGoldHsl = (h, s, l) => h >= 35 && h <= 62 && s > 35 && l > 15 && l < 91; // 91: Radix orange-3 #ffefd6 (l 92) is a pale warning tint, not gold
 
 function hexRgb(hex) {
@@ -137,7 +139,7 @@ function scan(src, file) {
   for (const m of src.matchAll(RGB_TRIPLE)) {
     const v = [+m[1], +m[2], +m[3]]; if (v.some((x) => x > 255)) continue;
     const [h, s, l] = rgbToHsl(...v);
-    if (isGoldHsl(h, s, l)) hits.push({ index: m.index, text: m[0], gold: true, named: true }); // rule G only: no new literal count
+    if (isGoldBand(h, s, l)) hits.push({ index: m.index, text: m[0], gold: true, named: true }); // rule G only, agreed band (UTO-19958)
   }
   for (const m of src.matchAll(HSL)) {
     hits.push({ index: m.index, text: m[0], gold: isGoldHsl(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])) });
