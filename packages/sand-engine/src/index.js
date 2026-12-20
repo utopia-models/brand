@@ -150,8 +150,8 @@ export function mountSandWorld(opts){
   var WORDS = opts.words.map(function(w){ return {id:w.id, label:w.label || w.id, kind:w.kind, el:w.el, d:w.d}; });
   var NAV = WORDS.filter(function(w){ return LABS ? w.kind === 'nav' : w.kind !== 'head'; }), LINKS = WORDS.filter(function(w){ return w.el; });
   WORDS.forEach(function(w){
-    // per-word grain count: the headline is a whole sentence, so it carries about 3.5x a door word's sand
-    var n = w.n = w.kind === 'head' ? Math.round(WN*3.5) : WN;
+    // per-word grain count: the headline is a whole sentence at 0.6x a door word's height, so it carries 2.2x a door word's sand
+    var n = w.n = w.kind === 'head' ? Math.round(WN*2.2) : WN;
     w.t = new Float32Array(n*2); w.r = new Float32Array(n); w.s = seeds(n); w.path = [];
     w.geo = new OGL.Geometry(gl, {position:{size:2, data:new Float32Array(n*2)}, aT:{size:2, data:w.t}, aR:{size:1, data:w.r}, aS:{size:4, data:w.s}});
     w.prog = prog('attribute vec2 aT; attribute float aR; attribute vec4 aS;\
@@ -196,7 +196,7 @@ export function mountSandWorld(opts){
       PX = (phone || col || ROWS) ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = ROWS ? 0.13 : (phone || col) ? 0.115 : 0.15;
     var pi = 0, ni = 0, navH = H;
     WORDS.forEach(function(w){
-      if(w.kind === 'head'){ layoutHead(w, phone); return; }
+      if(w.kind === 'head'){ layoutHead(w, phone, navH); return; }
       var cxw, wq = wy, Hq = navH;
       if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.53; Hq = phone ? 0.22 : 0.22; }
       else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
@@ -221,25 +221,31 @@ export function mountSandWorld(opts){
       if(w.el) placeAnchor(w);
     });
   }
-  // the headline: its own wide canvas (the word canvas is too narrow for a sentence), one line wide, two lines on a phone split at the
-  // word boundary nearest the middle; centred between the scene's ground line and the doors; at most HEAD.fit of the screen width
-  var HEAD = {wide:{y:-0.47, h:0.115}, phone:{y:-0.37, h:0.1}, fit:0.8, lead:190};
-  function layoutHead(w, phone){
-    var lines = [w.label];
-    if(phone){ var ws = w.label.split(' '), best = -1, bd = 1e9;
-      for(var b=1;b<ws.length;b++){ var dd = Math.abs(ws.slice(0,b).join(' ').length - ws.slice(b).join(' ').length); if(dd < bd){ bd = dd; best = b; } }
-      if(best > 0) lines = [ws.slice(0,best).join(' '), ws.slice(best).join(' ')]; }
+  // the headline: its own wide canvas (the word canvas is too narrow for a sentence), drawn at HL.k of the door words' height (Tyler
+  // 12-20: "a bit smaller ... it's the same size as services and learn"), at most HL.fit of the screen width; one line when it fits at
+  // nearly that size, else two lines split at the word boundary nearest the middle; centred between the scene's ground and the doors
+  var HL = {k:0.6, fit:0.8, min:0.9, lead:190, y:{wide:-0.5, phone:-0.4, phone2:-0.37}};
+  function headCanvas(lines){
     var font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif'), m = document.createElement('canvas').getContext('2d');
-    m.font = font; var W = Math.ceil(Math.max.apply(null, lines.map(function(l){ return m.measureText(l).width; }))) + 80, Hc = 60 + HEAD.lead*lines.length;
+    m.font = font; var W = Math.ceil(Math.max.apply(null, lines.map(function(l){ return m.measureText(l).width; }))) + 80, Hc = 60 + HL.lead*lines.length;
     var c = document.createElement('canvas'); c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
     x.font = font; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
-    lines.forEach(function(l, i){ x.fillText(l, W/2, 160 + i*HEAD.lead); });
+    lines.forEach(function(l, i){ x.fillText(l, W/2, 160 + i*HL.lead); });
     var d = x.getImageData(0,0,W,Hc).data, pts = [], minx=W, maxx=0, miny=Hc, maxy=0;
     for(var yy=0;yy<Hc;yy+=1) for(var xx=0;xx<W;xx+=1) if(d[(yy*W+xx)*4+3] > 120){ pts.push(xx,yy); if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(yy<miny)miny=yy; if(yy>maxy)maxy=yy; }
-    var P = phone ? HEAD.phone : HEAD.wide, sc = Math.min(P.h/110, HEAD.fit*2*asp/Math.max(1, maxx - minx)); // 110px: the cap height at 150px
+    return {lines:lines, pts:pts, minx:minx, maxx:maxx, miny:miny, maxy:maxy};
+  }
+  function layoutHead(w, phone, navH){
+    var want = HL.k*navH/180, fitSc = function(g){ return Math.min(want, HL.fit*2*asp/Math.max(1, g.maxx - g.minx)); };
+    var g = headCanvas([w.label]), sc = fitSc(g), ws = w.label.split(' ');
+    if(sc < want*HL.min && ws.length > 1){ var best = 1, bd = 1e9;
+      for(var b=1;b<ws.length;b++){ var dd = Math.abs(ws.slice(0,b).join(' ').length - ws.slice(b).join(' ').length); if(dd < bd){ bd = dd; best = b; } }
+      g = headCanvas([ws.slice(0,best).join(' '), ws.slice(best).join(' ')]); sc = fitSc(g); }
+    var lines = g.lines, pts = g.pts, minx = g.minx, maxx = g.maxx, miny = g.miny, maxy = g.maxy;
+    var P = {y: !phone ? HL.y.wide : lines.length > 1 ? HL.y.phone2 : HL.y.phone};
     var cx = (minx+maxx)/2, cy = (miny+maxy)/2, n = w.n, mm = pts.length/2, arr = [];
     for(var i=0;i<n;i++){ var j = (rnd()*mm)|0, px = pts[j*2] + rnd() - 0.5, py = pts[j*2+1] + rnd() - 0.5;
-      arr.push([ (px - cx)*sc, -(py - cy)*sc + P.y, Math.max(0, Math.min(lines.length - 1, Math.floor((py - 25)/HEAD.lead))) ]); }
+      arr.push([ (px - cx)*sc, -(py - cy)*sc + P.y, Math.max(0, Math.min(lines.length - 1, Math.floor((py - 25)/HL.lead))) ]); }
     // writing order: line by line, left to right, with a little vertical wander
     arr.sort(function(a,b){ return (a[2] - b[2])*100 + (a[0] + 0.12*a[1]) - (b[0] + 0.12*b[1]); });
     for(var i2=0;i2<n;i2++){ w.t[i2*2] = arr[i2][0]; w.t[i2*2+1] = arr[i2][1]; w.r[i2] = i2/n*0.93; }
