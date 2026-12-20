@@ -13,7 +13,12 @@ import { SHAPES, AK, AKHET } from '@utopia-models/scenes';
    opts.layout = 'labs': words carry {id, label, kind: 'title'|'prod'|'nav', el?, d?}; the title and the four products are written big,
    each product's description (d) fades in beside or under it, and the glyph cycle is not drawn (the Labs page).
    Labs on a wide screen (aspect >= 1.15) is the phone's ordered list laid out as rows: each product right-aligned against a centre
-   gutter, its description left-aligned beside it (Tyler 12-10: "I really like the mobile view, but I don't really like the desktop view"). */
+   gutter, its description left-aligned beside it (Tyler 12-10: "I really like the mobile view, but I don't really like the desktop view").
+   A word of kind 'head' (no el) is the home headline (Epic 9, fleet#16580; prior art: the Lindy home's one line saying what the company
+   does): written first, in sand, between the scene's ground line and the door words; one line on a wide screen, two on a phone. It is
+   not a link: never traced, hovered or absorbed. Motion: rendering pauses while the canvas is off-screen or the tab is hidden; under
+   prefers-reduced-motion the glyph does not morph, the headline and words are shown at once, and one still frame is drawn (again on
+   resize), with frames resumed only for a click's absorb. */
 export function mountSandWorld(opts){
   var listeners = [], tickFn, dead = false, LABS = opts.layout === 'labs';
   function on(type, fn, o){ addEventListener(type, fn, o); listeners.push([type, fn, o]); }
@@ -27,7 +32,8 @@ export function mountSandWorld(opts){
   // utopiamodels.ai front page, the router to everything else; every other surface gets Geist silver sand (gray-900 #a1a1a1,
   // gray-1000 #ededed, white) (fleet-zzuz9, Tyler 12-14: no yellow-gold anywhere else). opts.tint 'gold' | 'silver' overrides
   // the host rule only for the front page itself and the brand preview of it.
-  var FRONT = /^(www\.)?utopiamodels\.ai$/.test(location.hostname) && (location.pathname === '/' || location.pathname === '');
+  // the home preview Worker (utopia-home-preview, workers.dev) at / is the front page too, so a preview shows the real look
+  var FRONT = /^(www\.)?utopiamodels\.ai$|^utopia-home-preview\.utopia-models-fleet\.workers\.dev$/.test(location.hostname) && (location.pathname === '/' || location.pathname === '');
   var TINT = opts.tint === 'silver' ? 'silver' : (FRONT || (opts.tint === 'gold' && /^brand\.utopiamodels\.ai$|^localhost$/.test(location.hostname))) ? 'gold' : 'silver';
   var GOLD1, GOLD2, GOLD3;
   if(TINT === 'gold'){ GOLD1=[212/255,175/255,55/255]; GOLD2=[240/255,210/255,138/255]; GOLD3=[255/255,244/255,214/255]; }
@@ -142,10 +148,12 @@ export function mountSandWorld(opts){
   // ---------- 4. THE WORDS: 'live' and 'docs', written by the guide in sand. They ARE the links.
   var WN = innerWidth/innerHeight < 0.8 ? 1100 : 1700;
   var WORDS = opts.words.map(function(w){ return {id:w.id, label:w.label || w.id, kind:w.kind, el:w.el, d:w.d}; });
-  var NAV = LABS ? WORDS.filter(function(w){ return w.kind === 'nav'; }) : WORDS, LINKS = WORDS.filter(function(w){ return w.el; });
+  var NAV = WORDS.filter(function(w){ return LABS ? w.kind === 'nav' : w.kind !== 'head'; }), LINKS = WORDS.filter(function(w){ return w.el; });
   WORDS.forEach(function(w){
-    w.t = new Float32Array(WN*2); w.r = new Float32Array(WN); w.s = seeds(WN); w.path = [];
-    w.geo = new OGL.Geometry(gl, {position:{size:2, data:new Float32Array(WN*2)}, aT:{size:2, data:w.t}, aR:{size:1, data:w.r}, aS:{size:4, data:w.s}});
+    // per-word grain count: the headline is a whole sentence, so it carries about 3.5x a door word's sand
+    var n = w.n = w.kind === 'head' ? Math.round(WN*3.5) : WN;
+    w.t = new Float32Array(n*2); w.r = new Float32Array(n); w.s = seeds(n); w.path = [];
+    w.geo = new OGL.Geometry(gl, {position:{size:2, data:new Float32Array(n*2)}, aT:{size:2, data:w.t}, aR:{size:1, data:w.r}, aS:{size:4, data:w.s}});
     w.prog = prog('attribute vec2 aT; attribute float aR; attribute vec4 aS;\
       uniform float uT; uniform float uAsp; uniform float uDpr; uniform float uReveal; uniform float uInk; uniform float uHot; uniform float uAbsorb; '+HEAD+'\
       varying float vL; varying float vSeed;\
@@ -172,7 +180,7 @@ export function mountSandWorld(opts){
     for(var i=0;i<LN;i++){ var dx = lT[i*2]-LOGO.x, dy = lT[i*2+1]-LOGO.y; lSun[i] = (dx*dx+dy*dy < LOGO.r*LOGO.r*0.96) ? 1 : 0; }
     lGeo.attributes.aT.needsUpdate = true; lGeo.attributes.aSun.needsUpdate = true;
   }
-  var fontReady = false;
+  var fontReady = false, redraw = function(){};
   // ONE constant places the nav words: the sand text and the click targets (placeAnchor reads w.box, built from wy) both derive from it.
   var NAV_Y = LABS ? {wide:-0.80, phone:-0.90} : {wide:-0.80, phone:-0.71};
   // Labs rows (wide screens): the gutter's x and the row heights; narrower than ROWS_ASP falls back to the phone's centred column.
@@ -188,6 +196,7 @@ export function mountSandWorld(opts){
       PX = (phone || col || ROWS) ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = ROWS ? 0.13 : (phone || col) ? 0.115 : 0.15;
     var pi = 0, ni = 0, navH = H;
     WORDS.forEach(function(w){
+      if(w.kind === 'head'){ layoutHead(w, phone); return; }
       var cxw, wq = wy, Hq = navH;
       if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.53; Hq = phone ? 0.22 : 0.22; }
       else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
@@ -212,6 +221,33 @@ export function mountSandWorld(opts){
       if(w.el) placeAnchor(w);
     });
   }
+  // the headline: its own wide canvas (the word canvas is too narrow for a sentence), one line wide, two lines on a phone split at the
+  // word boundary nearest the middle; centred between the scene's ground line and the doors; at most HEAD.fit of the screen width
+  var HEAD = {wide:{y:-0.47, h:0.115}, phone:{y:-0.37, h:0.1}, fit:0.8, lead:190};
+  function layoutHead(w, phone){
+    var lines = [w.label];
+    if(phone){ var ws = w.label.split(' '), best = -1, bd = 1e9;
+      for(var b=1;b<ws.length;b++){ var dd = Math.abs(ws.slice(0,b).join(' ').length - ws.slice(b).join(' ').length); if(dd < bd){ bd = dd; best = b; } }
+      if(best > 0) lines = [ws.slice(0,best).join(' '), ws.slice(best).join(' ')]; }
+    var font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif'), m = document.createElement('canvas').getContext('2d');
+    m.font = font; var W = Math.ceil(Math.max.apply(null, lines.map(function(l){ return m.measureText(l).width; }))) + 80, Hc = 60 + HEAD.lead*lines.length;
+    var c = document.createElement('canvas'); c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
+    x.font = font; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
+    lines.forEach(function(l, i){ x.fillText(l, W/2, 160 + i*HEAD.lead); });
+    var d = x.getImageData(0,0,W,Hc).data, pts = [], minx=W, maxx=0, miny=Hc, maxy=0;
+    for(var yy=0;yy<Hc;yy+=1) for(var xx=0;xx<W;xx+=1) if(d[(yy*W+xx)*4+3] > 120){ pts.push(xx,yy); if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(yy<miny)miny=yy; if(yy>maxy)maxy=yy; }
+    var P = phone ? HEAD.phone : HEAD.wide, sc = Math.min(P.h/110, HEAD.fit*2*asp/Math.max(1, maxx - minx)); // 110px: the cap height at 150px
+    var cx = (minx+maxx)/2, cy = (miny+maxy)/2, n = w.n, mm = pts.length/2, arr = [];
+    for(var i=0;i<n;i++){ var j = (rnd()*mm)|0, px = pts[j*2] + rnd() - 0.5, py = pts[j*2+1] + rnd() - 0.5;
+      arr.push([ (px - cx)*sc, -(py - cy)*sc + P.y, Math.max(0, Math.min(lines.length - 1, Math.floor((py - 25)/HEAD.lead))) ]); }
+    // writing order: line by line, left to right, with a little vertical wander
+    arr.sort(function(a,b){ return (a[2] - b[2])*100 + (a[0] + 0.12*a[1]) - (b[0] + 0.12*b[1]); });
+    for(var i2=0;i2<n;i2++){ w.t[i2*2] = arr[i2][0]; w.t[i2*2+1] = arr[i2][1]; w.r[i2] = i2/n*0.93; }
+    w.path = []; for(var k=0;k<=60;k++){ var lo = Math.floor(k/60*(n-1)), sx2=0, sy2=0, cnt=0;
+      for(var q=Math.max(0,lo-30); q<=Math.min(n-1, lo+30); q++){ if(arr[q][2] !== arr[lo][2]) continue; sx2 += arr[q][0]; sy2 += arr[q][1]; cnt++; } w.path.push([sx2/cnt, sy2/cnt]); }
+    w.box = {x0:(minx-cx)*sc, x1:(maxx-cx)*sc, y0:-(maxy-cy)*sc + P.y, y1:-(miny-cy)*sc + P.y}; w.c = [0, P.y];
+    w.geo.attributes.aT.needsUpdate = true; w.geo.attributes.aR.needsUpdate = true;
+  }
   function toPx(x, y){ return [ (x/asp + 1)/2*innerWidth, (1 - y)/2*innerHeight ]; }
   function placeAnchor(w){
     var a = toPx(w.box.x0, w.box.y1), b = toPx(w.box.x1, w.box.y0), padX = 18, padY = Math.max(0, (64 - (b[1]-a[1]))/2) + 8;
@@ -233,7 +269,7 @@ export function mountSandWorld(opts){
   on('resize', resize);
   resize();
   if(document.fonts && document.fonts.load){ Promise.race([document.fonts.load('600 150px Geist'), new Promise(function(r){ setTimeout(r, 2500); })])
-    .then(function(){ fontReady = document.fonts.check('600 150px Geist'); if(fontReady) layoutWords(); }); }
+    .then(function(){ if(dead) return; fontReady = document.fonts.check('600 150px Geist'); if(fontReady){ layoutWords(); redraw(); } }); }
 
   // ---------- the guide: follows the finger; idles in a slow figure; writes when asked
   var st = {hx:0, hy:-0.2, intro:0, mix:0, pulse:1, flash:0, headA:0, mode:'idle'};
@@ -250,7 +286,7 @@ export function mountSandWorld(opts){
     st.pulse = 0; gsap.to(st, {pulse:1, duration:1.4, ease:'power2.out', overwrite:'auto'});
     if(!wordsShown) write(); }, {passive:true});
   function hover(p){ LINKS.forEach(function(w){ var b = w.box, inside = p.x > b.x0-0.03 && p.x < b.x1+0.03 && p.y > b.y0-0.05 && p.y < b.y1+0.05;
-    if(inside !== w.isHot){ w.isHot = inside; gsap.to(w.st, {hot: inside ? 1 : 0, duration:0.35, ease:'power2.out'}); } }); }
+    if(inside !== w.isHot){ w.isHot = inside; kick(500); gsap.to(w.st, {hot: inside ? 1 : 0, duration:0.35, ease:'power2.out'}); } }); }
 
   function write(){
     if(writing || leaving) return;
@@ -262,7 +298,7 @@ export function mountSandWorld(opts){
       var pr = {p:0}, start = w.path[0];
       tl.to(st, {hx:start[0], hy:start[1], duration: reduce ? 0.2 : (i===0 ? 0.35 : 0.25), ease:'power2.inOut'}, i===0 ? 0 : '>-0.05');
       tl.set(w.st, {reveal:0, absorb:0});
-      tl.to(pr, {p:1, duration: reduce ? 0.3 : (LABS ? (w.kind==='nav' ? 0.6 : 0.8) : 0.7), ease:'none', onUpdate:function(){
+      tl.to(pr, {p:1, duration: reduce ? 0.3 : (LABS ? (w.kind==='nav' ? 0.6 : 0.8) : w.kind === 'head' ? 1.5 : 0.7), ease:'none', onUpdate:function(){
         var f = pr.p*(w.path.length-1), k = Math.floor(f), t = f-k, a = w.path[k], b = w.path[Math.min(k+1, w.path.length-1)];
         st.hx = a[0] + (b[0]-a[0])*t; st.hy = a[1] + (b[1]-a[1])*t + 0.012*Math.sin(pr.p*40.0); w.st.reveal = pr.p; }});
       tl.set(w.st, {reveal:1.1}); if(w.d) tl.to(w.d, {opacity:1, duration:0.5}, '>-0.2');
@@ -282,7 +318,7 @@ export function mountSandWorld(opts){
   LINKS.forEach(function(w){
     w.el.addEventListener('click', function(ev){
       if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
-      ev.preventDefault(); if(leaving) return; leaving = true; if(writing){ writing.progress(1); } if(tracing){ tracing.kill(); tracing = null; }
+      ev.preventDefault(); if(leaving) return; leaving = true; kick(3000); if(writing){ writing.progress(1); } if(tracing){ tracing.kill(); tracing = null; }
       st.mode = 'leave'; gsap.killTweensOf(st, 'hx,hy');
       var tl = gsap.timeline({onComplete:function(){ location.assign(w.el.href); }});
       tl.to(st, {hx:w.c[0], hy:w.c[1], duration:0.25, ease:'power2.out'})
@@ -293,7 +329,7 @@ export function mountSandWorld(opts){
     w.el.addEventListener('focus', function(){ gsap.to(w.st, {hot:1, duration:0.3}); });
     w.el.addEventListener('blur', function(){ gsap.to(w.st, {hot:0, duration:0.3}); });
   });
-  on('pageshow', function(e){ if(e.persisted){ leaving = false; st.mode = 'idle'; WORDS.forEach(function(w){ w.st.absorb = 0; w.st.hot = 0; }); } });
+  on('pageshow', function(e){ if(e.persisted){ leaving = false; st.mode = 'idle'; WORDS.forEach(function(w){ w.st.absorb = 0; w.st.hot = 0; }); kick(400); } });
 
   // ---------- the glyph cycle: sun → pyramid → the three → the cartouche → the mark → sun …
   var fingerDown = false;
@@ -311,12 +347,17 @@ export function mountSandWorld(opts){
   var t0 = performance.now(), frames = 0, fpsT = t0, orbA = 0, lastTrace = 0;
   // load a: from nothing, C4's own formation played 1.6x (the opening only; everything after runs at normal speed)
   gsap.globalTimeline.timeScale(1.6); gsap.delayedCall(2.4, function(){ gsap.globalTimeline.timeScale(1); });
-  gsap.to(st, {intro:1, duration: reduce ? 0.6 : 1.8, ease:'power2.out'});
-  st.headA = 0.6; gsap.to(st, {headA:1, duration:0.8, ease:'power1.out'});
-  gsap.delayedCall(reduce ? 0.2 : 0.5, write);
-  if(!LABS) gsap.delayedCall(reduce ? 4 : 3.2, morph);
+  if(reduce){ // a still: the scene formed, every word already written, no guide light, no morph
+    st.intro = 1; st.headA = 0; wordsShown = true; WORDS.forEach(function(w){ w.st.reveal = 1.1; if(w.d) w.d.style.opacity = '1'; });
+    LINKS.forEach(function(w){ w.el.removeAttribute('aria-hidden'); w.el.tabIndex = 0; });
+  } else {
+    gsap.to(st, {intro:1, duration:1.8, ease:'power2.out'});
+    st.headA = 0.6; gsap.to(st, {headA:1, duration:0.8, ease:'power1.out'});
+    gsap.delayedCall(0.5, write);
+    if(!LABS) gsap.delayedCall(3.2, morph);
+  }
   gsap.ticker.fps(-1); gsap.ticker.lagSmoothing(0);
-  gsap.ticker.add(tickFn = function(){
+  tickFn = function(){
     var now = performance.now(), t = (now - t0)/1000, idleFor = now - lastTouch;
     if(st.mode === 'follow' && idleFor > 3200) st.mode = 'idle';
     if(st.mode === 'idle'){ qx(Math.sin(t*0.5)*Math.min(asp*0.62, 0.9)); qy(GC + Math.sin(t*0.83)*0.3); }
@@ -345,12 +386,27 @@ export function mountSandWorld(opts){
       // adaptive resolution: a renderer that cannot hold 55 fps draws fewer pixels, never fewer grains
       if(!Q.has('dpr') && fps < 52 && DPR > 1 && now - t0 > 2500 && now - lastScale > 1200){ lastScale = now; DPR = Math.max(1, DPR - 0.25); renderer.dpr = DPR; renderer.setSize(innerWidth, innerHeight);
         [gProg, lProg, guide.prog, orbiter.prog, hProg].concat(WORDS.map(function(x){return x.prog;})).forEach(function(pg){ pg.uniforms.uDpr.value = DPR; }); } }
-  });
+    if(reduce && now > kickUntil) stop();
+  };
+  // ---------- when to draw: never off-screen or in a hidden tab; under reduced motion one still frame, frames only while kicked
+  var running = false, onScreen = true, kickUntil = 0;
+  function start(){ if(running || dead) return; running = true; frames = 0; fpsT = performance.now(); gsap.ticker.add(tickFn); }
+  function stop(){ if(!running) return; running = false; gsap.ticker.remove(tickFn); }
+  function still(){ if(!dead && !running) tickFn(); }
+  function update(){ if(dead) return; var vis = onScreen && !document.hidden; if(vis && (!reduce || performance.now() < kickUntil)) start(); else { stop(); if(vis) still(); } }
+  function kick(ms){ kickUntil = Math.max(kickUntil, performance.now() + ms); update(); }
+  var io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(function(es){ onScreen = es[es.length - 1].isIntersecting; update(); }) : null;
+  if(io) io.observe(canvas);
+  function onVis(){ update(); } document.addEventListener('visibilitychange', onVis);
+  if(reduce) on('resize', function(){ if(!running) still(); });
+  redraw = function(){ if(reduce && !running) still(); };
+  update();
   return {
     get shape(){ return shape; }, get words(){ return wordsShown; }, write:write, trace:trace,
-    boxes:function(){ return WORDS.map(function(w){ var r = w.el.getBoundingClientRect(); return {id:w.id, href:w.el.href, x:r.x, y:r.y, w:r.width, h:r.height}; }); },
+    boxes:function(){ return LINKS.map(function(w){ var r = w.el.getBoundingClientRect(); return {id:w.id, href:w.el.href, x:r.x, y:r.y, w:r.width, h:r.height}; }); },
     destroy:function(){ if(dead) return; dead = true; gsap.ticker.remove(tickFn); gsap.globalTimeline.clear(); gsap.globalTimeline.timeScale(1);
       listeners.forEach(function(l){ removeEventListener(l[0], l[1], l[2]); });
+      stop(); if(io) io.disconnect(); document.removeEventListener('visibilitychange', onVis);
       var ext = gl.getExtension('WEBGL_lose_context'); if(ext) ext.loseContext(); }
   };
 }

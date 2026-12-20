@@ -80,14 +80,18 @@ export function sandSnippet({ code, label, lang, wrap = true, onCopy, copyLabel 
 }
 
 /** SandNav: the nav as words written in sand that ARE real links. words: [{id, label?, href}] (id is the drawn word).
+    headline (optional): one line written in sand above the words (not a link); a visually hidden <h1> carries it as text.
     Mounts the full sand world (canvas + particle words) into `host`. Returns {el, canvas, world, destroy}. */
-export function sandNav({ words, host = document.body, intensity = 0.7, label = 'Utopia Models' }) {
+export function sandNav({ words, host = document.body, intensity = 0.7, label = 'Utopia Models', headline }) {
   injectStyles();
   const canvas = h('canvas', { class: 'uto-world', role: 'img', tabindex: '-1', 'aria-label': 'Sand shifts between a builder\'s cord, pyramids, the sun and the Utopia Models mark. A light follows your finger and writes the way in.' });
+  const h1 = headline ? h('h1', { class: 'uto-sr' }, headline) : null;
   const nav = h('nav', { class: 'uto-nav', 'aria-label': label }, words.map((w) => h('a', { id: `uto-w-${w.id}`, href: w.href, 'aria-label': w.label || w.id }, w.label || w.id)));
-  host.append(canvas, nav);
-  const world = mountSandWorld({ canvas, words: words.map((w) => ({ id: w.id, el: nav.querySelector(`#uto-w-${w.id}`) })), intensity });
-  return { el: nav, canvas, world, destroy() { world.destroy(); canvas.remove(); nav.remove(); } };
+  host.append(...[h1, canvas, nav].filter(Boolean));
+  const sand = words.map((w) => ({ id: w.id, el: nav.querySelector(`#uto-w-${w.id}`) }));
+  if (headline) sand.unshift({ id: 'headline', label: headline, kind: 'head' });
+  const world = mountSandWorld({ canvas, words: sand, intensity });
+  return { el: nav, h1, canvas, world, destroy() { world.destroy(); [h1, canvas, nav].forEach((e) => e?.remove()); } };
 }
 
 /** SandLabsWorld: the Labs page as one sand world: the title and every product written in sand (each a real link, its one-line
