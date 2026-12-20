@@ -1,8 +1,10 @@
 { "title": "Utopia Models",
+  "headline": "AI employees for your team",
   "words": [
-    { "id": "labs", "href": "https://labs.utopiamodels.ai" },
-    { "id": "learn", "href": "https://learn.utopiamodels.ai" },
     { "id": "services", "href": "https://services.utopiamodels.ai" },
-    { "id": "open source", "label": "open source", "href": "https://oss.utopiamodels.ai" },
-    { "id": "build", "href": "https://build.utopiamodels.ai" }
+    { "id": "learn", "href": "https://learn.utopiamodels.ai" }
+  ],
+  "footer": [
+    { "label": "open source", "href": "https://labs.utopiamodels.ai" },
+    { "label": "call", "href": "https://cal.com/utopiamodels/call" }
   ] }

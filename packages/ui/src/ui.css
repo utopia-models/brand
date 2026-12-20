@@ -106,3 +106,8 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-snippet-icon{display:inline-flex;font-size:15px}
 .uto-snippet .uto-cmd{border:0;border-radius:0;white-space:pre;word-break:normal}
 .uto-snippet.wrap .uto-cmd{white-space:pre-wrap;word-break:break-word}
+/* sand-home footer: a small Geist text row under the sand doors (open source, call); 44px tap targets, clear of the home indicator */
+.uto-home-foot{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;gap:8px;padding:0 var(--uto-space-gutter,20px) env(safe-area-inset-bottom,0px);pointer-events:none}
+.uto-home-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--uto-radius-control,6px);color:var(--uto-color-ink-2);font-size:14px;text-decoration:none;pointer-events:auto;transition:color .15s,background .15s}
+.uto-home-foot a:hover{color:var(--uto-color-ink);background:var(--uto-color-geist-gray-alpha-200)}
+.uto-home-foot a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--uto-color-focus)}
