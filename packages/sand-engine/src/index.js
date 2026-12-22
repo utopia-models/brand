@@ -190,8 +190,12 @@ export function mountSandWorld(opts){
     ROWS = LABS && asp >= ROWS_ASP; var col = LABS && !ROWS && !phone; if(col) wy = -0.88;
     var c = document.createElement('canvas'), W = LABS ? 1100 : 760, Hc = 220; c.width = W; c.height = Hc; var x = c.getContext('2d', {willReadFrequently:true});
     x.font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif');
-    var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : LABS ? 0.13 : 0.2)*180/H, tot = wd.reduce(function(a, b){ return a + b; }, 0) + gw*(NAV.length - 1);
-    var fit = Math.min(1, asp*(LABS && phone ? 1.5 : 1.7)*180/H/tot); H *= fit; var cur = -tot/2;
+    var wd = NAV.map(function(w){ return x.measureText(w.label).width; }), gw = (phone ? 0.11 : LABS ? 0.13 : 0.2)*180/H;
+    // home doors on a phone: more than two doors go in two centred rows (Tyler 12-22: four sand links readable on a 412 px phone)
+    var TWO = !LABS && phone && NAV.length > 2, half = TWO ? Math.ceil(NAV.length/2) : NAV.length, ROW_Y = [-0.62, -0.80];
+    var rowTot = function(a, b){ return wd.slice(a, b).reduce(function(s, v){ return s + v; }, 0) + gw*Math.max(0, b - a - 1); };
+    var tot = TWO ? Math.max(rowTot(0, half), rowTot(half, NAV.length)) : rowTot(0, NAV.length);
+    var fit = Math.min(1, asp*(LABS && phone ? 1.5 : 1.7)*180/H/tot); H *= fit; var cur = -rowTot(0, half)/2;
     var PY = ROWS ? [0.25,0.01,-0.23,-0.47] : phone ? [0.26,-0.02,-0.30,-0.58] : col ? [0.30,0.04,-0.22,-0.48] : [0.14,0.14,-0.34,-0.34],
       PX = (phone || col || ROWS) ? [0,0,0,0] : [-0.78,0.78,-0.78,0.78], PH = ROWS ? 0.13 : (phone || col) ? 0.115 : 0.15;
     var pi = 0, ni = 0, navH = H;
@@ -200,7 +204,9 @@ export function mountSandWorld(opts){
       var cxw, wq = wy, Hq = navH;
       if(LABS && w.kind === 'title'){ cxw = 0; wq = phone ? 0.52 : 0.53; Hq = phone ? 0.22 : 0.22; }
       else if(LABS && w.kind === 'prod'){ cxw = PX[pi]; wq = PY[pi]; Hq = PH; pi++; }
-      else { cxw = (cur + wd[ni]/2)*navH/180; cur += wd[ni] + gw; ni++; }
+      else { if(TWO && ni === half) cur = -rowTot(half, NAV.length)/2;
+        if(TWO) wq = ni < half ? ROW_Y[0] : ROW_Y[1];
+        cxw = (cur + wd[ni]/2)*navH/180; cur += wd[ni] + gw; ni++; }
       x.clearRect(0,0,W,Hc); x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
       x.font = '600 150px ' + (fontReady ? 'Geist' : 'system-ui, sans-serif');
       x.fillText(w.label, W/2, 160);
