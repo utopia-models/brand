@@ -88,7 +88,7 @@ export function sandNav({ words, host = document.body, intensity = 0.7, label = 
   const h1 = headline ? h('h1', { class: 'uto-sr' }, headline) : null;
   const nav = h('nav', { class: 'uto-nav', 'aria-label': label }, words.map((w) => h('a', { id: `uto-w-${w.id}`, href: w.href, 'aria-label': w.label || w.id }, w.label || w.id)));
   host.append(...[h1, canvas, nav].filter(Boolean));
-  const sand = words.map((w) => ({ id: w.id, el: nav.querySelector(`#uto-w-${w.id}`) }));
+  const sand = words.map((w) => ({ id: w.id, label: w.label || w.id, el: nav.querySelector(`#uto-w-${w.id}`) }));
   if (headline) sand.unshift({ id: 'headline', label: headline, kind: 'head' });
   const world = mountSandWorld({ canvas, words: sand, intensity });
   return { el: nav, h1, canvas, world, destroy() { world.destroy(); [h1, canvas, nav].forEach((e) => e?.remove()); } };
