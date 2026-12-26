@@ -1,18 +1,20 @@
-// Eagle brand sheet (UTO-19710): the chosen mark (#46, 12-14), every logo round, the palette with AA contrast, the product screens and the
+// Eagle brand sheet (UTO-19710): the current mark (family r1, fleet#18945), every logo round, the palette with AA contrast, the product screens and the
 // logo inventory. Rendered into /eagle-ui/ (packages/eagle-ui/docs/index.html) and /eagle-ui/brand/. Every colour is a token: hex labels
 // and contrast ratios are read from the live tokens (/v1/eagle-tokens.css) with getComputedStyle, as /eagle-ui/palette/ does.
 const B = "/eagle-ui/brand/";
 // the chosen marks per product, read from the archive index (rounds.json "current"): eagle = twin-r3/n46, eagle-live = live-marks-r2/L9
 let CUR = { eagle: "twin-r3/n46", "eagle-live": "live-marks-r2/L9" };
 try { const r = await fetch("/eagle-ui/archive/rounds.json"); if (r.ok) CUR = { ...CUR, ...((await r.json()).current || {}) }; } catch {}
-const LIVE_ID = CUR["eagle-live"].split("/").pop(), LIVE = `/eagle-ui/live-marks/r2/${LIVE_ID}/`;
-// per-product files: Eagle Live uses its own chosen mark (L9), the others the #46 family
-const F = (id) => id === "live"
-  ? { tile: LIVE + "icon-dark.svg", i192: `${LIVE}${LIVE_ID}-192-dark.png`, f32: `${LIVE}${LIVE_ID}-32.png`, f16: `${LIVE}${LIVE_ID}-16.png` }
-  : { tile: `${B}marks/n46-${id}/icon.svg`, i192: `${B}marks/n46-${id}/icon-192.png`, f32: `${B}marks/n46-${id}/favicon-32.png`, f16: `${B}marks/n46-${id}/favicon-16.png` };
+const LIVE_ID = CUR["eagle-live"].split("/").pop();
+// per-product files: the rolled-out family kit; Agent Eagle is not in the family and keeps its #46 files
+const CURRENT = "/v1/eagle-ui/logo/";
+const F = (id) => {
+  const d = id === "agent" ? `${B}marks/n46-agent/` : `${CURRENT}products/${id}/`;
+  return { tile: d + "icon.svg", i192: d + "icon-192.png", f32: d + "favicon-32.png", f16: d + "favicon-16.png" };
+};
 const PRODUCTS = [
   { id: "eye", name: "Eagle Eye", note: "Leads and accounts: app.eagleeye.sh, eagleeye.sh, the Android app" },
-  { id: "live", name: "Eagle Live", title: `Eagle Live: ${LIVE_ID} (chosen 12-14)`, note: `The voice waveform under the horizon, never red (<a class="eui-link" href="/eagle-ui/live-marks/">live marks</a>). Call copilot and prompter: eagle-live.utopiamodels.ai and the window on Ra` },
+  { id: "live", name: "Eagle Live", title: "Eagle Live: voice feathers", note: `Seven eagle feathers standing at the heights of a voice, never red (<a class="eui-link" href="/eagle-ui/live-marks/">earlier live marks</a>). Call copilot and prompter: eagle-live.utopiamodels.ai and the window on Ra` },
   { id: "agent", name: "Agent Eagle", note: "The agent that drives the session" },
   { id: "kit", name: "Resource kit", note: "The open-source research and prior-art kit" },
 ];
@@ -45,9 +47,9 @@ const fig = (it, cls = "") => `<figure class="${cls}${it.work ? " work" : ""}"><
 
 export function logo() {
   return `<div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-  <div class="card hero"><img src="${B}marks/n46-eye/icon.svg" alt="Eagle mark #46, 39 engraved" width="240" height="240">
-    <div><p class="lab">Chosen 12-14</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">#46 39 engraved</p>
-    <p class="eui-muted" style="margin:6px 0 0">Parent: <b>#39 Horizon, two-tone blue</b> (the #12 Horizon twin, two Giza pyramids mirrored on one horizon, with a two-tone cyan eye). #46 adds fine engraved lines on the shadow faces and a triple horizon, like a banknote vignette. Eye contrast against the tile 6.28:1 (WCAG 1.4.11 needs 3:1). Copies <a class="eui-link" href="https://stripe.com/newsroom/brand-assets">Stripe brand assets</a> (a small confident mark with space around it) and <a class="eui-link" href="https://en.wikipedia.org/wiki/Guilloch%C3%A9">banknote engraving</a>; the family follows <a class="eui-link" href="https://atlassian.design/foundations/logos">Atlassian's product family</a> (one shape, one tile per product). Every earlier round stays saved below.</p>
+  <div class="card hero"><img src="${CURRENT}icon.svg" alt="Eagle Eye mark, the eagle in gold sand" width="240" height="240">
+    <div><p class="lab">Chosen 12-26</p><p style="margin:0;font:600 20px/28px var(--eui-sans)">Family r1</p>
+    <p class="eui-muted" style="margin:6px 0 0">One kit, one mark per product, in pale gold on the night tile: Eagle Eye the eagle in gold sand, Eagle Live the voice feathers, Resource Kit the woven star. It replaced #46 39 engraved, kept with every earlier round below.</p>
     <p class="eui-muted" style="margin:8px 0 0">All #39 iterations: <a class="eui-link" href="/eagle-ui/twin/">the Twin sheet</a>.</p></div></div>
   <h3>The four product marks</h3>
   <p class="eui-muted" style="margin:0 0 10px">Each: the 512 app tile, the 192 icon, and the favicons at real 32 and 16 px (and zoomed).</p>
@@ -69,7 +71,7 @@ export function logo() {
 export async function logos(el) {
   const round = (r, open) => `<details class="round"${open ? " open" : ""}><summary>${esc(r.t)} <span>· ${r.items.length} · ${esc(r.s)} · <a class="eui-link" href="${r.link}">open</a></span></summary>
     <div class="grid">${r.items.map((it) => fig(it, r.dim ? "dim" : "")).join("")}</div></details>`;
-  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. The chosen marks have a blue ring: #46 (chosen 12-14; #39 is its parent) and, for Eagle Live, ${LIVE_ID}. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
+  el.innerHTML = `<p class="lead">Every Eagle logo direction so far, oldest first, numbered as on its own sheet. Ringed: #46 (chosen 12-14; #39 is its parent) and, for Eagle Live, ${LIVE_ID}, both replaced by family r1 on 12-26. Tap a round to open it.</p><div id="bs-rounds">${ROUNDS.map((r) => round(r, false)).join("")}</div><div id="bs-twin"><p class="eui-muted">Loading the Twin rounds…</p></div>`;
   try {
     const M = await (await fetch("/eagle-ui/twin/variants.json")).json();
     const it = (v) => ({ k: "#" + v.num, n: v.name, src: `/eagle-ui/twin/${v.members[0].files["icon-192"]}`, work: String(v.num) === "46" });
@@ -88,42 +90,36 @@ export async function logos(el) {
 }
 
 const PAL = `<section class="mode eui"><b></b>
-  <p class="lab">Blues</p><div class="sw">
-    <div class="chip"><i data-v="--eagle-color-accent"></i><b>Accent (official)</b><code data-v="--eagle-color-accent"></code></div>
-    <div class="chip"><i data-v="--hz-light"></i><b>horizon-light</b><code data-v="--hz-light"></code></div>
-    <div class="chip"><i data-v="--hz-deep"></i><b>horizon-deep</b><code data-v="--hz-deep"></code></div>
+  <p class="lab">Pale gold</p><div class="sw">
+    <div class="chip"><i data-v="--eagle-color-accent"></i><b>Accent</b><code data-v="--eagle-color-accent"></code></div>
+    <div class="chip"><i data-v="--eagle-color-mark"></i><b>Mark, small</b><code data-v="--eagle-color-mark"></code></div>
+    <div class="chip"><i data-v="--eagle-color-mark-large"></i><b>Mark, large</b><code data-v="--eagle-color-mark-large"></code></div>
     <div class="chip"><i data-v="--eagle-color-accent-text"></i><b>Accent text</b><code data-v="--eagle-color-accent-text"></code></div>
     <div class="chip"><i data-v="--eagle-color-accent-hover"></i><b>Accent hover</b><code data-v="--eagle-color-accent-hover"></code></div>
     <div class="chip"><i data-v="--eagle-color-accent-subtle"></i><b>Accent subtle</b><code data-v="--eagle-color-accent-subtle"></code></div></div>
-  <p class="lab">Cyan 1-12</p><div class="scale" data-scale="cyan"></div><div class="nums"></div>
   <p class="lab">Status</p><div class="sw">
     <div class="chip"><i data-v="--eagle-color-success"></i><b>Green, jade</b><code data-v="--eagle-color-success"></code></div>
     <div class="chip"><i data-v="--eagle-color-error"></i><b>Red, ruby</b><code data-v="--eagle-color-error"></code></div>
     <div class="chip"><i data-v="--eagle-color-warning"></i><b>Warning</b><code data-v="--eagle-color-warning"></code></div></div>
   <p class="lab">Jade 1-12</p><div class="scale" data-scale="jade"></div><div class="nums"></div>
   <p class="lab">Ruby 1-12</p><div class="scale" data-scale="ruby"></div><div class="nums"></div>
-  <p class="lab">Slate greys 1-12</p><div class="scale" data-scale="slate"></div><div class="nums"></div>
+  <p class="lab">Sand 1-12</p><div class="scale" data-scale="sand"></div><div class="nums"></div>
   <div class="sw"><div class="chip"><i data-v="--eagle-color-bg"></i><b>Background</b><code data-v="--eagle-color-bg"></code></div>
     <div class="chip"><i data-v="--eagle-color-surface"></i><b>Surface</b><code data-v="--eagle-color-surface"></code></div>
     <div class="chip"><i data-v="--eagle-color-text"></i><b>Text</b><code data-v="--eagle-color-text"></code></div></div></section>`;
 
 export function palette(el) {
-  // the two Horizon blues are the DARK-scale cyan 11 and cyan 8 (the mark's eye); read them from a dark probe and pin them on el
-  const probe = document.createElement("div"); probe.dataset.theme = "dark"; probe.className = "eui"; probe.hidden = true; el.append(probe);
-  const cs = getComputedStyle(probe);
-  el.style.setProperty("--hz-light", cs.getPropertyValue("--eagle-cyan-11").trim());
-  el.style.setProperty("--hz-deep", cs.getPropertyValue("--eagle-cyan-8").trim());
   el.insertAdjacentHTML("beforeend", `<div class="used">${badges("Eagle Eye,Eagle Live,Agent Eagle,Resource kit")}</div>
-    <p class="lead">Clear sky, read live from <a class="eui-link" href="/v1/eagle-tokens.css">/v1/eagle-tokens.css</a> (Radix Colors slate and cyan, jade, ruby). The official accent stays <b>cyan 9</b>. The two Horizon blues of #39 (parent of the chosen #46) are proposed as tokens; they are not in the token package yet. #46 keeps the cyan eye: a cyan 12 to cyan 7 gradient with a cyan 11 ring. <a class="eui-link" href="/eagle-ui/palette/">Palette card</a></p>
+    <p class="lead">Pale gold, read live from <a class="eui-link" href="/v1/eagle-tokens.css">/v1/eagle-tokens.css</a>. Pale gold is the only accent: a fill under ink, large artwork, and marks on night. On ivory, gold text, small marks and focus rings are bronze. Pages are ivory or night; neutrals are Radix sand, status is jade, orange and ruby. <a class="eui-link" href="/eagle-ui/palette/">Palette card</a></p>
     <div class="modes" data-pal></div>
-    <h3>Proposed tokens</h3>
-    <div class="card tbl"><table class="aa"><thead><tr><th>Token</th><th>Hex</th><th>Radix step</th><th>Role</th></tr></thead><tbody>
-      <tr><td><code>--eagle-color-horizon-light</code></td><td><code data-hex="--hz-light"></code></td><td>cyan 11 (dark scale)</td><td>eye top in the mark; link text on dark</td></tr>
-      <tr><td><code>--eagle-color-horizon-deep</code></td><td><code data-hex="--hz-deep"></code></td><td>cyan 8 (dark scale); near light cyan 11</td><td>eye base in the mark; focus ring</td></tr>
-      <tr><td><code>--eagle-color-accent</code> (official)</td><td><code data-hex="--eagle-color-accent"></code></td><td>cyan 9 (both scales)</td><td>buttons, selected state, logo blue</td></tr>
+    <h3>Gold roles</h3>
+    <div class="card tbl"><table class="aa"><thead><tr><th>Token</th><th>On ivory</th><th>On night</th><th>Role</th></tr></thead><tbody>
+      <tr><td><code>--eagle-color-accent</code></td><td><code data-light="--eagle-color-accent"></code></td><td><code data-dark="--eagle-color-accent"></code></td><td>buttons and selected state, under ink</td></tr>
+      <tr><td><code>--eagle-color-mark</code></td><td><code data-light="--eagle-color-mark"></code></td><td><code data-dark="--eagle-color-mark"></code></td><td>small mark, gold text, focus ring</td></tr>
+      <tr><td><code>--eagle-color-mark-large</code></td><td><code data-light="--eagle-color-mark-large"></code></td><td><code data-dark="--eagle-color-mark-large"></code></td><td>large artwork</td></tr>
     </tbody></table></div>
-    <h3>AA contrast for each blue</h3>
-    <div class="card tbl"><table class="aa" data-aa><thead><tr><th>Blue</th><th>Text on dark</th><th>Text on light</th><th>Dark ink on the blue</th></tr></thead><tbody></tbody></table>
+    <h3>AA contrast for the golds</h3>
+    <div class="card tbl"><table class="aa" data-aa><thead><tr><th>Gold</th><th>Text on night</th><th>Text on ivory</th><th>Ink on the gold</th></tr></thead><tbody></tbody></table>
     <p class="eui-muted" data-verdict style="margin-top:12px"></p></div>`);
   const host = el.querySelector("[data-pal]");
   for (const m of ["dark", "light"]) {
@@ -136,28 +132,26 @@ export function palette(el) {
     for (const x of n.querySelectorAll("i[data-v]")) x.style.background = `var(${x.dataset.v})`;
     for (const x of n.querySelectorAll("code[data-v]")) x.textContent = getComputedStyle(n).getPropertyValue(x.dataset.v).trim();
   }
-  for (const x of el.querySelectorAll("code[data-hex]")) x.textContent = getComputedStyle(host.firstElementChild).getPropertyValue(x.dataset.hex).trim();
+  const [dk, lt] = host.children;
+  for (const [attr, scope] of [["data-light", lt], ["data-dark", dk]]) for (const x of el.querySelectorAll(`code[${attr}]`)) x.textContent = getComputedStyle(scope).getPropertyValue(x.getAttribute(attr)).trim();
   // WCAG 2.2 contrast from the computed colours
-  const [dk, lt] = host.children, dot = document.createElement("i"); dot.hidden = true;
+  const dot = document.createElement("i"); dot.hidden = true;
   const rgbOf = (scope, v) => { scope.append(dot); dot.style.color = `var(${v})`; return getComputedStyle(dot).color.match(/[\d.]+/g).slice(0, 3).map(Number); };
   const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => p - q); return (y + 0.05) / (x + 0.05); };
   const grade = (r) => r >= 4.5 ? ["green", "AA"] : r >= 3 ? ["blue", "AA large / UI"] : ["red", "fails"];
   const cell = (r, style, theme) => { const [k, t] = grade(r); return `<td class="eui" data-theme="${theme}"><span class="smp" style="${style}">Aa</span> ${r.toFixed(2)}:1 <span class="eui-badge eui-badge--${k}">${t}</span></td>`; };
-  const BLUES = [["Accent (official), cyan 9", "--eagle-color-accent"], ["horizon-light (proposed)", "--hz-light"], ["horizon-deep (proposed)", "--hz-deep"]];
-  const res = {};
-  el.querySelector("[data-aa] tbody").innerHTML = BLUES.map(([label, v]) => {
-    const blue = rgbOf(dk, v), r = [ratio(blue, rgbOf(dk, "--eagle-color-bg")), ratio(blue, rgbOf(lt, "--eagle-color-bg")), ratio(rgbOf(dk, "--eagle-color-accent-ink"), blue)]; res[v] = r;
-    return `<tr><td>${label}<br><code>${getComputedStyle(dk).getPropertyValue(v).trim()}</code></td>${cell(r[0], `color:var(${v});background:var(--eagle-slate-1)`, "dark")}${cell(r[1], `color:var(${v});background:var(--eagle-slate-1)`, "light")}${cell(r[2], `background:var(${v});color:var(--eagle-color-accent-ink)`, "dark")}</tr>`;
+  const GOLDS = [["Pale gold (accent)", dk, "--eagle-color-accent"], ["Bronze (mark on ivory)", lt, "--eagle-color-mark"]];
+  el.querySelector("[data-aa] tbody").innerHTML = GOLDS.map(([label, from, v]) => {
+    const hex = getComputedStyle(from).getPropertyValue(v).trim(), gold = rgbOf(from, v);
+    const r = [ratio(gold, rgbOf(dk, "--eagle-color-bg")), ratio(gold, rgbOf(lt, "--eagle-color-bg")), ratio(rgbOf(dk, "--eagle-color-accent-ink"), gold)];
+    return `<tr><td>${label}<br><code>${hex}</code></td>${cell(r[0], `color:${hex};background:var(--eagle-color-bg)`, "dark")}${cell(r[1], `color:${hex};background:var(--eagle-color-bg)`, "light")}${cell(r[2], `background:${hex};color:var(--eagle-color-accent-ink)`, "dark")}</tr>`;
   }).join("");
-  const pass = (v) => res[v].filter((r) => r >= 4.5).length;
-  const better = ["--hz-light", "--hz-deep"].some((v) => pass(v) > pass("--eagle-color-accent"));
-  el.querySelector("[data-verdict]").innerHTML = better ? "A Horizon blue passes more AA checks than cyan 9: review it before the final pick."
-    : "<b>Verdict: keep cyan 9 as the UI accent.</b> Neither Horizon blue tests better. horizon-light is the strongest on dark (text and dark ink) but fails as text on light; horizon-deep misses 4.5:1 on both backgrounds and with dark ink, so it fits only large text, icons and focus rings. Cyan 9 takes dark ink at the same ratio in both modes, which is why one accent serves light and dark. The Horizon pair stays in the mark's eye, where the 3:1 non-text rule applies.";
+  el.querySelector("[data-verdict]").innerHTML = "<b>Pale gold is for night pages and fills under ink; bronze is for gold text and small marks on ivory.</b> Each fails as text on the other page, so neither replaces the other.";
 }
 
 export function designs() {
-  return `<p class="lead">Current screens, phone (412 x 915) and desktop (1440 x 900), taken 2026-12-14 17:55 UTC with headless Chromium after the Clear sky palette shipped. The Eagle Live calendar is blurred (private events).</p>
+  return `<p class="lead">Current screens, phone (412 x 915) and desktop (1440 x 900), taken 2026-12-14 17:55 UTC with headless Chromium after the Clear sky palette of that day shipped. The Eagle Live calendar is blurred (private events).</p>
   <div class="screens">${SHOTS.map((s) => s.app
     ? `<div class="card shot"><h4>${s.t}</h4><div class="used">${badges(s.used)}</div>
     <div class="pair"><a href="${B}screens/android-app-phone.webp"><img src="${B}screens/android-app-phone.webp" alt="Eagle Eye Android app, Leads" loading="lazy"></a><a href="${B}screens/android-drawer-icon.webp"><img src="${B}screens/android-drawer-icon.webp" alt="Eagle Eye #46 launcher icon in the app drawer" loading="lazy" style="max-width:180px"></a></div>
@@ -179,14 +173,14 @@ export async function inventory(el) {
 const PAGES = [
   ["/eagle-ui/", "Eagle UI sheet", "This page: logos, palette, designs, inventory, components"],
   ["/eagle-ui/brand/", "Eagle brand page", "The same brand sections on one page, with live components"],
-  ["/eagle-ui/palette/", "Clear sky palette card", "One official blue (cyan 9), jade and ruby status, light and dark"],
+  ["/eagle-ui/palette/", "Pale gold palette card", "One accent, pale gold, with jade and ruby status, ivory and night"],
   ["/eagle-ui/logos/", "Round 0: first true-eagle options", "Head, Crest, Soar next to the current falcon"],
   ["/eagle-ui/falcon/", "Falcon round 1", "Three eagles in the falcon's style, three palettes, logo tools"],
   ["/eagle-ui/explore/", "Explore: 14 directions", "Colour mark directions with families and future palettes"],
   ["/eagle-ui/mark/", "Akhet eye (chosen direction)", "The c05 Akhet eye family"],
   ["/eagle-ui/final/", "Akhet final rounds", "Round 4 Giza (rejected) and round 3 Flat Akhet (r3)"],
   ["/eagle-ui/twin/", "Twin sheet", "Twin rounds 1-3: #39 and its iterations, #46 chosen"],
-  ["/eagle-ui/live-marks/", "Eagle Live marks", "L1-L12 options on #46; L9, the voice waveform, chosen 12-14"],
+  ["/eagle-ui/live-marks/", "Eagle Live marks", "L1-L12 options on #46; L9 chosen 12-14, replaced by family r1"],
   ["/eagle-ui/archive/", "Archive", "Every mark round frozen, never overwritten"],
   ["/eagle-ui/rollout/", "Rollout", "The #46 and L9 rollout to every Eagle surface: before, after, status"],
 ];
@@ -205,6 +199,6 @@ export async function rollout(el) {
   let data = null;
   for (const f of ["rollout.json", "status.json"]) { try { const r = await fetch("/eagle-ui/rollout/" + f); if (r.ok) { data = await r.json(); break; } } catch {} }
   const rows = data && (data.surfaces || data.rows || data.items);
-  el.innerHTML = `<p class="lead">The chosen marks, #46 and Eagle Live ${esc(LIVE_ID)}, go to every Eagle surface: before, after and status per surface. <a class="eui-link" href="/eagle-ui/rollout/">Open the rollout checklist</a> · <a class="eui-link" href="#inventory">where the logo appears</a></p>` +
+  el.innerHTML = `<p class="lead">The 12-14 rollout of #46 and Eagle Live ${esc(LIVE_ID)}, before family r1 replaced them: before, after and status per surface. <a class="eui-link" href="/eagle-ui/rollout/">Open the rollout checklist</a> · <a class="eui-link" href="#inventory">where the logo appears</a></p>` +
     (Array.isArray(rows) ? `<div class="card tbl" style="margin-top:10px"><table class="aa"><thead><tr><th>Surface</th><th>Product</th><th>Status</th></tr></thead><tbody>${rows.map((x) => { const st = String(x.status || x.state || ""); return `<tr><td>${esc(x.surface || x.place || x.name || "")}</td><td>${esc(x.product || "")}</td><td><span class="eui-badge eui-badge--${st === "done" ? "green" : "blue"}">${esc(st)}</span></td></tr>`; }).join("")}</tbody></table></div>` : "");
 }

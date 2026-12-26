@@ -1,14 +1,9 @@
 {
  "current": {
-  "eagle": "twin-r3/n46",
-  "eagle-live": "live-marks-r2/L9"
+  "eagle": "family-r1/n1"
  },
- "kit": "packages/eagle-ui/logo/marks/twin-r3-n46-L9",
- "name": "#39 engraved",
- "background": "#111113",
- "two_blues": [
-  "#b6ecf7",
-  "#12677e"
- ],
+ "kit": "packages/eagle-ui/logo/marks/family-r1-n1",
+ "name": "Family r1",
+ "background": "#0E0E10",
  "generated_by": "eagle-ui-work/logo-design/rollout.mjs"
 }

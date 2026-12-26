@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Utopia brand tokens: CSS variables plus JSON. Vercel Geist dark palette, Geist Sans and Mono; gold only in the sand grains. Eagle products: Clear sky (Radix slate + cyan, light and dark) in eagle-tokens.css.",
+  "description": "Utopia brand tokens: CSS variables plus JSON. Vercel Geist dark palette, Geist Sans and Mono; gold only in the sand grains. Eagle family: Pale gold (ivory and night, Radix sand neutrals) in eagle-tokens.css and eagle.tokens.json (DTCG).",
   "files": [
     "dist",
     "src",
@@ -15,6 +15,7 @@
     "./source": "./src/tokens.json",
     "./eagle-tokens.css": "./dist/eagle-tokens.css",
     "./eagle-tokens.json": "./dist/eagle-tokens.json",
+    "./eagle.tokens.json": "./dist/eagle.tokens.json",
     "./eagle": "./eagle.mjs"
   },
   "scripts": {

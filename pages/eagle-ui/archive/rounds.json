@@ -1,10 +1,9 @@
 {
   "about": "Every Eagle mark round, frozen. Each entry points at a frozen folder served at brand.utopiamodels.ai/eagle-ui/archive/<id>/ and a git tag. Never overwritten; new rounds get new ids.",
   "current": {
-    "eagle": "twin-r3/n46",
-    "eagle-live": "live-marks-r2/L9"
+    "eagle": "family-r1/n1"
   },
-  "current_note": "Tyler 12-14 ~18:12Z: \"let's go with 4639\" (#46, #39 engraved; the sheet label read \"46 · 39 engraved\"). Switch = change this id, run eagle-ui-work/logo-design/rollout.mjs, ship the targets. Eagle Live: L9 (voice waveform under the horizon), Tyler 12-14 ~19:16Z: \"L9\". Each product switches on its own.",
+  "current_note": "Family r1 (fleet#18945, 12-26): one kit, three products, each its own mark: Eagle Eye the eagle in gold sand (locked), Eagle Live the voice feathers in carved gold, Resource Kit the woven star engraved; the written wing is the Eagle Eye top bar. Before: twin-r3/n46 with Eagle Live live-marks-r2/L9. Switch = change this id, run eagle-ui-work/logo-design/rollout.mjs, ship the targets.",
   "rounds": [
     {
       "id": "logos-r0",
@@ -173,6 +172,20 @@
       "saved": "2026-12-14",
       "saved_by": "travis",
       "verdict": "Tyler 12-14: \"show me 6 versions of 46 and 45\""
+    },
+    {
+      "id": "family-r1",
+      "title": "Eagle family r1: Eagle Eye eagle in gold sand, Eagle Live voice feathers carved, Resource Kit woven star engraved, plain one-colour cuts, the written wing for the Eagle Eye top bar",
+      "commit": "see tag eagle-mark-family-r1",
+      "git_tag": "eagle-mark-family-r1",
+      "folder": "pages/eagle-ui/archive/family-r1/",
+      "url": "https://brand.utopiamodels.ai/eagle-ui/archive/family-r1/",
+      "kit": "packages/eagle-ui/logo/marks/family-r1-n1/",
+      "generator": "pages/eagle-ui/archive/family-r1/gen-family.mjs (live copy: eagle-ui-work/logo-design/family/gen-family.mjs)",
+      "source_dir": "ported from the private design studio (fleet#18945)",
+      "saved": "2026-12-26",
+      "saved_by": "architect",
+      "verdict": "Chosen 12-26: gold sand for Eagle Eye (locked), carved gold for Eagle Live, engraved for Resource Kit, the written wing for the Eagle Eye top bar"
     }
   ]
 }

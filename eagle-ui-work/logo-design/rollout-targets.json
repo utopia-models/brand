@@ -16,7 +16,7 @@
    },
    {
     "path": "eagle/server/web/icon.svg",
-    "from": "icon.svg"
+    "from": "favicon.svg"
    },
    {
     "path": "eagle/server/web/icon-192.png",
@@ -45,6 +45,10 @@
    {
     "path": "eagle/ui/static/icons/apple-touch-icon.png",
     "from": "apple-touch-icon.png"
+   },
+   {
+    "path": "eagle/ui/static/eye.png",
+    "from": "products/eye/icon-192.png"
    }
   ],
   "eagle-eye": [
@@ -127,6 +131,10 @@
    {
     "path": "site/assets/eagle-live-apple-touch-icon.png",
     "from": "products/live/apple-touch-icon.png"
+   },
+   {
+    "path": "site/assets/wing.svg",
+    "from": "wing-bronze.svg"
    }
   ],
   "eagle-live": [
@@ -211,24 +219,6 @@
    {
     "path": ".github/social-preview.png",
     "from": "og.png"
-   }
-  ],
-  "agent-eagle": [
-   {
-    "path": ".github/agent-eagle-lockup-dark.svg",
-    "from": "products/agent/lockup-dark.svg"
-   },
-   {
-    "path": ".github/agent-eagle-lockup-light.svg",
-    "from": "products/agent/lockup-light.svg"
-   },
-   {
-    "path": ".github/social-preview.png",
-    "from": "products/agent/og.png"
-   },
-   {
-    "path": ".github/icon-512.png",
-    "from": "products/agent/icon-512.png"
    }
   ],
   "eagle-eye-utopia": [

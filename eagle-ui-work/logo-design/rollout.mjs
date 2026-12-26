@@ -54,6 +54,7 @@ for (const p of kit.products) {
   for (const [n, src] of [['icon.svg', `hero-${p.id}.svg`], ['icon-flat.svg', `flat-${p.id}.svg`], ['favicon.svg', `flat-${p.id}.svg`], ['lockup-dark.svg', `lockup-${p.id}-dark.svg`], ['lockup-light.svg', `lockup-${p.id}-light.svg`], ['og.svg', `og-${p.id}.svg`]]) {
     put(d2 + n, svg(src)); if (d === '') put(n, svg(src)); }
 }
+for (const n of Object.values(kit.topbar || {}).flat()) put(n, svg(n)); // the Eagle Eye top-bar wing, bronze (ivory) and gold (night)
 put('mono.svg', svg('mono.svg')); put('adaptive-foreground.svg', svg('adaptive-foreground.svg'));
 put('adaptive-foreground.png', await sharp(svg('adaptive-foreground.svg'), { density: 72 * 432 / 108 }).resize(432, 432).png().toBuffer());
 put('mono-432.png', await sharp(Buffer.from(svg('mono.svg').toString().replace('currentColor', 'white')), { density: 72 * 432 / 64 }).resize(432, 432).png().toBuffer());
@@ -62,7 +63,7 @@ put('adaptive-mono.svg', monoAd); put('adaptive-mono-1024.png', await sharp(mono
 put('notification-96.png', await sharp(Buffer.from(svg('mono.svg').toString().replace('currentColor', 'white')), { density: 72 * 96 / 64 }).resize(96, 96).png().toBuffer());
 put('android-background-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).png().toBuffer());
 put('splash-1024.png', await sharp({ create: { width: 1024, height: 1024, channels: 4, background: kit.background } }).composite([{ input: await png(svg('flat-eye.svg'), 384), left: 320, top: 320 }]).png().toBuffer());
-fs.writeFileSync(path.join(out, 'current.json'), JSON.stringify({ current: curAll, kit: path.relative(root, kitDir), name: kit.name, background: kit.background, two_blues: kit.two_blues, generated_by: 'eagle-ui-work/logo-design/rollout.mjs' }, null, 1) + '\n');
+fs.writeFileSync(path.join(out, 'current.json'), JSON.stringify({ current: curAll, kit: path.relative(root, kitDir), name: kit.name, background: kit.background, generated_by: 'eagle-ui-work/logo-design/rollout.mjs' }, null, 1) + '\n');
 console.log('current mark', cur, '->', path.relative(root, out));
 // copy into other repos' clones per rollout-targets.json
 const targets = JSON.parse(fs.readFileSync(path.join(here, 'rollout-targets.json'), 'utf8'));

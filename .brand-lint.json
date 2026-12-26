@@ -12,6 +12,14 @@
     "packages/sand-engine/**",
     "pages/preview/utopiamodels/index.html"
   ],
+  "familyGoldAllow": [
+    "packages/tokens/**",
+    "packages/eagle-ui/src/theme.js",
+    "packages/eagle-ui/logo/**",
+    "eagle-ui-work/logo-design/family/**",
+    "pages/eagle-ui/**",
+    "DESIGN.md"
+  ],
   "ignore": [
     "pages/**/src/**"
   ]

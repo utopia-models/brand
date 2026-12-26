@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Eagle family marks, detailed crafts</title>
+<script>
+// The three detailed crafts of the Eagle family marks (fleet#18945), ported from the private design studio: its relief() and
+// paint(), with the eagle, the voice feathers and the woven star reliefs. Eagle Eye = eagle in craft "sand", Eagle Live =
+// voice feathers in craft "carved", Resource Kit = woven star in craft "engraved".
+// Changes from the design studio's code: colours come in as arguments (pal: { ink, tones[5] }, read from the token file by gen-family.mjs), so
+// this file holds no colour literal; the relief greys are levels through G(); the canvas is the original 540 px at Q = 2 (every
+// device-pixel constant times Q) and is drawn down to 1024; the seed restarts per render, so a render is the same every run.
+// Needs a browser whose canvas applies ctx.filter (Chromium; WebKit ignores it and the relief goes flat).
+const Q = 2, S = 540 * Q, K = S / 240, OUT = 1024;
+const G = (v) => 'rgb(' + [v, v, v].join(',') + ')';
+let seed = 7, INK, TONES;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const make = () => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', {willReadFrequently: true}); x.scale(K, K); return [c, x]; };
+const px = c => c.getContext('2d').getImageData(0, 0, S, S).data;
+
+const EAGLE = 'M58 84C72 56 104 40 138 43C174 46 200 72 205 112C209 146 214 180 228 218L206 208L196 232L176 212L160 236L142 212L122 230L112 208L88 216C102 194 106 174 97 157C91 147 79 143 66 141L52 139C51 152 45 164 36 173C25 152 20 129 27 110C32 97 44 88 58 84Z';
+
+function feathers(x, cx, cy, from, to, fall) {
+  // rows from the tail up, so each nearer row overlaps the one behind it
+  for (let r = to; r > from; r -= 9.5) {
+    const len = 13 + r * .11, wid = 5.2 + r * .034, step = wid * 1.55 / r, odd = Math.round(r / 9.5) % 2 ? step / 2 : 0;
+    for (let a = -1.5 + odd; a < 2.4; a += step) {
+      const px_ = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+      x.save(); x.translate(px_, py); x.rotate(a + (1.35 - a) * fall * Math.min(1, r / 170));
+      const g = x.createLinearGradient(0, 0, len, 0); g.addColorStop(0, G(68)); g.addColorStop(.8, G(255)); g.addColorStop(1, G(221));
+      x.fillStyle = g; x.strokeStyle = G(0); x.lineWidth = 1.1;
+      x.beginPath(); x.moveTo(-len * .4, -wid * .7); x.quadraticCurveTo(len * .55, -wid, len, 0); x.quadraticCurveTo(len * .55, wid, -len * .4, wid * .7); x.closePath(); x.fill(); x.stroke();
+      x.lineWidth = .7; x.beginPath(); x.moveTo(0, 0); x.lineTo(len * .9, 0); x.stroke(); x.restore();
+    }
+  }
+}
+
+function relief(kind) {
+  const [mc, m] = make(); m.fillStyle = G(255);
+  const [fc, f] = make(); f.fillStyle = G(119); f.fillRect(0, 0, 240, 240);
+  const [dc, d] = make(); d.strokeStyle = d.fillStyle = G(255);
+  if (kind === 'eagle') {
+    m.fill(new Path2D(EAGLE)); feathers(f, 66, 112, 26, 190, .55);
+    f.fillStyle = G(204); f.fill(new Path2D('M10 200L10 70L60 78C72 92 76 112 72 130L100 136L60 150Z'));
+    d.fill(new Path2D('M62 100C82 86 104 84 128 92C112 95 104 101 96 109C86 107 74 105 62 100Z'));
+    d.lineWidth = 2.6; d.stroke(new Path2D('M50 139C62 134 76 132 90 135')); d.lineWidth = 2; d.stroke(new Path2D('M60 84C70 98 74 116 70 134'));
+    d.lineWidth = 3; d.stroke(new Path2D('M42 112L52 108'));
+  } else if (kind === 'voice') {
+    [74, 118, 164, 204, 150, 184, 104].forEach((n, k) => {
+      const x = 120 + (k - 3) * 30.5, b = 120 + n / 2, t = b - n, w = 13.6, L = new Path2D(`M${x - 6} ${b}C${x - w * .95} ${b - n * .3} ${x - w * 1.25} ${b - n * .68} ${x} ${t}C${x + w * 1.25} ${b - n * .68} ${x + w * .95} ${b - n * .3} ${x + 6} ${b}Z`);
+      m.fill(L); f.save(); f.clip(L); f.fillStyle = G(153); f.fillRect(x - 20, t, 40, n);
+      for (const s of [-1, 1]) for (let y = t - 6; y < b + 16; y += 3.3) { const g = f.createLinearGradient(x, 0, x + s * 15, 0); g.addColorStop(0, G(255)); g.addColorStop(1, G(102)); f.strokeStyle = g; f.lineWidth = 2.1; f.beginPath(); f.moveTo(x, y + 9); f.quadraticCurveTo(x + s * 7, y + 5, x + s * 15, y - 5); f.stroke(); }
+      f.restore(); d.lineWidth = 2; d.beginPath(); d.moveTo(x, b + 1); d.lineTo(x, t + n * .13); d.stroke();
+      d.lineWidth = 1.7; for (const [q, s] of [[.3, 1], [.52, -1], [.68, 1]]) { d.beginPath(); d.moveTo(x, b - n * q + 8); d.lineTo(x + s * 15, b - n * q - 7); d.stroke(); }
+    });
+  } else {
+    const sq = g => [0, 1, 2, 3].map(k => { const a = (g + 90 * k) * Math.PI / 180; return [120 + 100 * Math.sin(a), 120 - 100 * Math.cos(a)]; });
+    const A = sq(0), B = sq(45), strand = (x, q, w) => { x.lineWidth = w; x.lineJoin = 'miter'; x.beginPath(); q.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...p)); x.closePath(); x.stroke(); };
+    const over = (x, w) => { x.lineWidth = w; A.forEach((p, k) => { const q = A[(k + 1) % 4], t = u => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; x.beginPath(); x.moveTo(...t(.18)); x.lineTo(...t(.42)); x.stroke(); }); };
+    m.strokeStyle = G(255);
+    const cut = (fn) => { m.globalCompositeOperation = 'destination-out'; fn(24); m.globalCompositeOperation = 'source-over'; fn(17); };
+    strand(m, A, 17); cut(w => strand(m, B, w)); cut(w => over(m, w));
+    m.beginPath(); for (let k = 0; k < 16; k++) { const r = k % 2 ? 29 : 38, a = k * Math.PI / 8; m[k ? 'lineTo' : 'moveTo'](120 + r * Math.sin(a), 120 - r * Math.cos(a)); } m.fill();
+    d.lineWidth = 1.4; strand(d, A, 1.4); strand(d, B, 1.4);
+    d.beginPath(); for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; d.moveTo(120, 120); d.lineTo(120 + 34 * Math.sin(a), 120 - 34 * Math.cos(a)); } d.lineWidth = 1; d.stroke();
+  }
+  const blur = (src, n) => { const [c, x] = make(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = G(0); x.fillRect(0, 0, S, S); x.filter = `blur(${n * Q}px)`; x.drawImage(src, 0, 0); return px(c); };
+  const big = kind === 'eagle', M = px(mc), b1 = blur(mc, big ? 26 : 8), b2 = blur(mc, 5), F = blur(fc, 1), D = px(dc), L = new Float32Array(S * S), on = new Uint8Array(S * S);
+  const h = i => b1[i * 4] / 255 * (big ? 20 : 7) + b2[i * 4] / 255 * 4 + F[i * 4] / 255 * 2.2, o = 2 * Q;
+  for (let y = o; y < S - o; y++) for (let x = o; x < S - o; x++) {
+    const i = y * S + x; on[i] = M[i * 4 + 3] > 127 && D[i * 4 + 3] < 120 ? 1 : 0;
+    const dx = h(i + o) - h(i - o), dy = h(i + o * S) - h(i - o * S);
+    L[i] = Math.max(0, Math.min(1, .6 + (dx * .75 + dy) * .5 + (F[i * 4] / 255 - .6) * .34));
+  }
+  return {L, on};
+}
+
+const rgb = t => [1, 3, 5].map(i => parseInt(t.slice(i, i + 2), 16));
+function paint(o, craft, c) {
+  const RT = TONES.map(rgb), RI = rgb(INK);
+  const [cv, x] = make(); x.setTransform(1, 0, 0, 1, 0, 0);
+  if (craft === 'sand') {
+    x.fillStyle = INK; x.fillRect(0, 0, S, S);
+    const g = 3.1 * Q;
+    for (let gy = 0; gy < S; gy += g) for (let gx = 0; gx < S; gx += g) {
+      const px_ = gx + rnd() * g, py = gy + rnd() * g, i = Math.floor(py) * S + Math.floor(px_);
+      if (!o.on[i] || rnd() > .12 + o.L[i] * 1.05) continue;
+      x.fillStyle = TONES[o.L[i] > .72 ? 4 : o.L[i] > .4 ? 3 : 2]; x.beginPath(); x.arc(px_, py, (.55 + o.L[i] * 1.25) * Q, 0, 7); x.fill();
+    }
+    return cv;
+  }
+  const CRAFT = {
+    carved: (o, x, y, i) => o.on[i] ? RT[Math.min(4, Math.floor(o.L[i] * 5))] : RI,
+    engraved: (o, x, y, i, c) => {
+      if (!o.on[i]) return RI;
+      const r = Math.hypot(x / K - c[0], (y / K - c[1]) * 1.1) / 4.1;
+      return Math.abs(r % 1 - .5) < .1 + o.L[i] * .4 ? RT[3] : RI;
+    },
+  };
+  const im = x.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let q = 0; q < S; q++) { const i = y * S + q; im.data.set([...CRAFT[craft](o, q, y, i, c), 255], i * 4); }
+  x.putImageData(im, 0, 0); return cv;
+}
+
+const PRODUCTS = { eye: ['eagle', 'sand'], live: ['voice', 'carved'], kit: ['star', 'engraved'] };
+// render(id, pal) -> PNG data URL, OUT x OUT, the craft full bleed on pal.ink (no tile: the platform masks the icon)
+window.render = (id, pal) => {
+  INK = pal.ink; TONES = pal.tones; seed = 7;
+  const [kind, craft] = PRODUCTS[id], cv = paint(relief(kind), craft, [120, 120]);
+  const o = document.createElement('canvas'); o.width = o.height = OUT; const x = o.getContext('2d');
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, OUT, OUT); return o.toDataURL('image/png');
+};
+</script>
