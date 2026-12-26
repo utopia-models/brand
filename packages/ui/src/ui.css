@@ -39,6 +39,7 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 var(--uto-space-gutter,20px);border-bottom:1px solid var(--uto-color-line,#ffffff24);backdrop-filter:saturate(180%) blur(5px);-webkit-backdrop-filter:saturate(180%) blur(5px);background:var(--uto-color-glass,#0a0a0ab8)}
 .uto-brand{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:44px;white-space:nowrap;color:var(--uto-color-ink,#ededed);text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .uto-brand svg{width:36px;height:22px}
+.uto-logo{display:block;height:32px;width:auto}
 .uto-links{display:flex;flex-wrap:nowrap;gap:4px}
 .uto-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--uto-radius-control,6px);white-space:nowrap;color:var(--uto-color-ink-2,#a1a1a1);text-decoration:none;font-size:14px;transition:color .15s,background .15s}
 .uto-links a:hover,.uto-links a[aria-current]{color:var(--uto-color-ink,#ededed)}
@@ -73,7 +74,7 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-grid>.uto-card{max-width:none}
 .uto-grid>.uto-card.wide{grid-column:1/-1;min-height:0;padding:24px;gap:8px}
 .uto-footer{position:relative;z-index:1;padding:28px var(--uto-space-gutter,20px);border-top:1px solid var(--uto-color-line,#ffffff24);color:var(--uto-color-ink-3,#8f8f8f);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}.uto-header{gap:12px}.uto-brand{font-size:16px;gap:8px}.uto-brand svg{width:34px;height:20px}.uto-links a{padding:0 7px}}
+@media (max-width:520px){.uto-section{margin-top:72px}.uto-main{padding-top:48px}.uto-card{max-width:none}.uto-header{gap:12px}.uto-brand{font-size:16px;gap:8px}.uto-brand svg{width:34px;height:20px}.uto-logo{height:26px}.uto-links a{padding:0 7px}}
 @media (prefers-reduced-motion:reduce){.uto-button,.uto-card,.uto-links a{transition:none}}
 
 .uto-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

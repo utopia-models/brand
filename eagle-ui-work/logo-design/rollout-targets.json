@@ -299,6 +299,18 @@
     "from": "products/kit/apple-touch-icon.png"
    },
    {
+    "path": "products-site/public-eagle-eye/lockup.svg",
+    "from": "lockup-light.svg"
+   },
+   {
+    "path": "products-site/public-eagle-live/lockup.svg",
+    "from": "products/live/lockup-light.svg"
+   },
+   {
+    "path": "products-site/public-kit/lockup.svg",
+    "from": "products/kit/lockup-light.svg"
+   },
+   {
     "path": "apex-utopiamodels/eagle/eagle-eye.svg",
     "from": "icon.svg"
    },

@@ -11,6 +11,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run build
+      - name: Template tests (sand-home, sand-page header)
+        run: node --test templates/sand-home/template.test.mjs templates/sand-page/template.test.mjs
       - name: Deploy to brand.utopiamodels.ai (Cloudflare Workers static assets; never Vercel)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: npx wrangler deploy
