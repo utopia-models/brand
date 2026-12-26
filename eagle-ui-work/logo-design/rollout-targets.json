@@ -16,7 +16,7 @@
    },
    {
     "path": "eagle/server/web/icon.svg",
-    "from": "icon.svg"
+    "from": "favicon.svg"
    },
    {
     "path": "eagle/server/web/icon-192.png",

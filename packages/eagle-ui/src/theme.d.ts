@@ -5,7 +5,7 @@ type Colours = {
   tone: Record<"gray" | "blue" | "green" | "red" | "teal" | "purple" | "pink", Tone>;
   geist: Record<string, string>;
 };
-/** Clear sky (Radix slate + cyan). The top-level colours are the dark theme; themes.light has the same shape. */
+/** Pale gold (Radix sand). The top-level colours are the dark theme; themes.light has the same shape. */
 export declare const theme: Colours & {
   name: string;
   themes: { dark: Colours; light: Colours };

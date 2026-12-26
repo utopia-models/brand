@@ -3,8 +3,8 @@
 // lockups (no tile: bronze for light pages, pale gold for dark), og, mono, adaptive foreground, plus the written wing for the
 // Eagle Eye top bar. Colours come from packages/tokens/src/eagle.json `family` and crafts.json; none is typed here.
 // usage: node eagle-ui-work/logo-design/family/gen-family.mjs <tools dir>
-//   tools dir: `npm i sharp@0.33 fontkit@2 geist@1` plus playwright (e.g. a link to /srv/playwright-mcp/node_modules/playwright);
-//   browsers from PLAYWRIGHT_BROWSERS_PATH (here /srv/ms-playwright). Chromium: marks.html needs canvas ctx.filter.
+//   tools dir: `npm i sharp@0.33 fontkit@2 geist@1` plus playwright;
+//   a tools dir with playwright and its browsers (PLAYWRIGHT_BROWSERS_PATH). Chromium: marks.html needs canvas ctx.filter.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MARKS, WING_BOX, wing } from './plain.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../../..');

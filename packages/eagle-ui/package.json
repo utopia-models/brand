@@ -8,8 +8,7 @@
   "files": [
     "src",
     "lint",
-    "README.md",
-    "logo/current"
+    "README.md"
   ],
   "exports": {
     "./eagle-ui.css": "./src/eagle-ui.css",
