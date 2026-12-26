@@ -1,0 +1,4 @@
+{
+ "about": "Craft palette of the detailed marks (fleet#18945): the five tones of the gold-sand craft (from the private design studio), darkest to brightest. token:<key> = that key of packages/tokens/src/eagle.json family. The four sand tones are allowed only in the files .brand-lint.json familyGoldAllow lists.",
+ "tones": ["#4A4430", "#7D7352", "#B0A57C", "token:pale-gold", "#FBF7E8"]
+}

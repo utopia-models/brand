@@ -13,6 +13,8 @@
  * Config (.brand-lint.json at the repo root, optional): { "allow": ["glob", ...], "goldAllow": ["glob", ...], "ignore": ["glob", ...] }
  *   goldAllow = the subset of allow that may hold gold (the sand engine, the front-page preview); with it set, other allow files
  *   still fail rule G. Design-token JSON (tokens*.json, *.tokens.json) is read too.
+ *   familyGoldAllow = files where the values in FAMILY_GOLD below pass rule G (#18945, exactly the family's named values:
+ *   hex, 0xAARRGGBB, rgb[a] or a bare triple; alpha ignored). Every other gold in those files still fails.
  *   allow  = files that may hold colour literals and gold (only the token file and the front-page sand animation).
  *   ignore = files that are not a surface (vendored code, test fixtures, archived pages).
  *
@@ -22,6 +24,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+
+// The Eagle family's golds (#18945): pale gold, bronze, two named swatches, then the sand-craft tones of the Eagle Eye mark.
+// The list lives here, not in a repo's config, so no repo can widen it.
+export const FAMILY_GOLD = ['#ebe2c2', '#6d5d2c', '#e7d8a6', '#d8c89c', '#4a4430', '#7d7352', '#b0a57c', '#fbf7e8'];
 
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
@@ -38,6 +44,7 @@ const allow = (cfg.allow || []).map(globRe);
 // goldAllow: the files that may hold gold (only the front-page sand). When it is set, an `allow` file is free of rule L
 // (literals) but still held to rule G, so a token file can never bring gold back (brand#52 re-added --uto-color-gold, 12-14).
 const goldAllow = cfg.goldAllow ? cfg.goldAllow.map(globRe) : null;
+const familyGoldAllow = (cfg.familyGoldAllow || []).map(globRe);
 const ignore = [...DEFAULT_IGNORE, ...(cfg.ignore || [])].map(globRe);
 const basePath = path.join(ROOT, '.brand-lint-baseline.json');
 const baseline = fs.existsSync(basePath) ? JSON.parse(fs.readFileSync(basePath, 'utf8')) : {};
@@ -86,7 +93,9 @@ function hexRgb(hex) {
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
 
-// ---- matchers (each returns [{index, text, gold}])
+const toHex = (rgb) => '#' + rgb.map((x) => x.toString(16).padStart(2, '0')).join('');
+
+// ---- matchers (each returns [{index, text, gold, hex?}]; hex is the exact colour where the notation gives one)
 const HEX = /(?<![\w&#/-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])/g;
 const ARGB = /\b0x([0-9a-fA-F]{2})([0-9a-fA-F]{6})\b/g; // Compose Color(0xFFRRGGBB)
 const RGB = /\brgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)/g;
@@ -124,22 +133,22 @@ function scan(src, file) {
     if (isCode && m[1].length <= 4) { const pre = src.slice(Math.max(0, m.index - 2), m.index); if (!/['"`:(\s,]$/.test(pre)) continue; }
     const [r, g, b] = hexRgb(m[1]);
     const [h, s, l] = rgbToHsl(r, g, b);
-    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l), hex: toHex([r, g, b]) });
   }
   for (const m of src.matchAll(ARGB)) {
     if (!/Color\(\s*$/.test(src.slice(Math.max(0, m.index - 10), m.index))) continue;
     const [r, g, b] = hexRgb(m[2]); const [h, s, l] = rgbToHsl(r, g, b);
-    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l), hex: toHex([r, g, b]) });
   }
   for (const m of src.matchAll(RGB)) {
     const v = [m[1], m[2], m[3]].map((x) => x.endsWith('%') ? parseFloat(x) * 2.55 : parseFloat(x));
     const [h, s, l] = rgbToHsl(...v);
-    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l) });
+    hits.push({ index: m.index, text: m[0], gold: isGoldHsl(h, s, l), hex: toHex(v) });
   }
   for (const m of src.matchAll(RGB_TRIPLE)) {
     const v = [+m[1], +m[2], +m[3]]; if (v.some((x) => x > 255)) continue;
     const [h, s, l] = rgbToHsl(...v);
-    if (isGoldBand(h, s, l)) hits.push({ index: m.index, text: m[0], gold: true, named: true }); // rule G only, agreed band (UTO-19958)
+    if (isGoldBand(h, s, l)) hits.push({ index: m.index, text: m[0], gold: true, named: true, hex: toHex(v) }); // rule G only, agreed band (UTO-19958)
   }
   for (const m of src.matchAll(HSL)) {
     hits.push({ index: m.index, text: m[0], gold: isGoldHsl(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])) });
@@ -175,7 +184,9 @@ for (const f of files) {
   const allowed = allow.some((re) => re.test(f));
   if (allowed && (!goldAllow || goldAllow.some((re) => re.test(f)))) continue;
   if (/\.json$/i.test(f) && !allowed && !/(^|\/)tokens[\w.-]*\.json$|\.tokens\.json$/i.test(f)) continue; // JSON: design-token files only
-  const hits = scan(src, f);
+  let hits = scan(src, f);
+  // a family gold in a listed file is not gold; it is still a literal for rule L
+  if (familyGoldAllow.some((re) => re.test(f))) hits = hits.map((h) => (FAMILY_GOLD.includes(h.hex) ? { ...h, gold: false } : h));
   if (allowed) { for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text }); continue; }
   for (const h of hits) if (h.gold) goldHits.push({ file: f, line: h.line, text: h.text });
   // an SVG served as <img> cannot read CSS variables: rule G (gold) applies, rule L (literals) does not

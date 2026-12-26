@@ -1,7 +1,7 @@
 // node --test packages/eagle-ui/test/: the theme matches the brand tokens, the CSS uses only defined tokens, the lint catches hand-styling.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { themeSource } from "../scripts/build-theme.mjs";
@@ -42,4 +42,11 @@ test("HTML pages must load eagle-ui.css and keep colour out of inline styles", (
   assert.deepEqual(lintText("p.html", `<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/eagle-ui.css"><main class="eui-root"></main>`), []);
   const r = lintText("q.html", `<style>.x{color:#d4a94e}</style><p style="color: red">x</p>`).map((f) => f.rule);
   assert.deepEqual(r, ["EUI005", "EUI005", "EUI005"]);
+});
+
+test("current_is_family: the rolled-out mark is family r1, with no agent product (fleet#18945)", () => {
+  const cur = join(pkg, "logo/current");
+  assert.equal(JSON.parse(readFileSync(join(cur, "current.json"), "utf8")).current.eagle, "family-r1/n1");
+  assert.ok(existsSync(join(cur, "icon-512.png")));
+  assert.ok(!existsSync(join(cur, "products/agent")));
 });

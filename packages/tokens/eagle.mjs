@@ -1,8 +1,9 @@
-// eagle.mjs: Clear sky (src/eagle.json, Radix Colors) -> the variables every Eagle surface reads, per mode:
-//   --eagle-<scale>-<1..12>   the raw Radix steps (slate, slateA, cyan, cyanA, jade, ruby, teal, violet, pink)
-//   --eagle-color-<role>      the roles (bg, surface, text, accent ...) as Radix documents each step's use
-//   --uto-color-<role>, --ds-*  the Utopia roles and the Geist names re-pointed at Clear sky, so a page or component already
-//                               built on tokens.css + eagle-ui.css turns Clear sky by loading eagle-tokens.css after tokens.css.
+// eagle.mjs: Pale gold, the Eagle family palette (src/eagle.json, fleet#18945) -> the variables every Eagle surface reads, per mode:
+//   --eagle-<scale>-<1..12>   the raw Radix steps (sand, sandA, jade, ruby, violet, pink); sand's steps 1 and 12 are the family's
+//                             page and ink, and slate/slateA stay as aliases of sand for pages written against those names
+//   --eagle-color-<role>      the roles (bg, surface, text, accent ...)
+//   --uto-color-<role>, --ds-*  the Utopia roles and the Geist names re-pointed, so a page or component already built on
+//                               tokens.css + eagle-ui.css turns Pale gold by loading eagle-tokens.css after tokens.css.
 // Geist (https://vercel.com/geist/colors) and Radix share one step model (component bg, hover, active, borders, solid, text), so
 // Geist 100..1000 = Radix 3..12, background-100/200 = Radix 1/2. Prior art: Radix Themes accent/gray scale mapping
 // (https://www.radix-ui.com/themes/docs/theme/color), Geist colour steps.
@@ -12,30 +13,31 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 export const eagle = JSON.parse(readFileSync(join(here, "src/eagle.json"), "utf8"));
 export const MODES = ["dark", "light"];
+const F = eagle.family;
+const page = (mode) => mode === "dark" ? { bg: F.night, ink: F["night-ink"] } : { bg: F.ivory, ink: F.ink };
+// the neutral scale: the family's page, Radix sand 2-11, the family's ink
+export const neutral = (mode) => [page(mode).bg, ...eagle.modes[mode].sand.slice(1, 11), page(mode).ink];
 
 export function roles(mode) {
-  const s = eagle.modes[mode], step = (k, n) => s[k][n - 1];
+  const s = eagle.modes[mode], step = (k, n) => s[k][n - 1], n = (i) => neutral(mode)[i - 1];
   const dark = mode === "dark";
+  // gold text, small marks and focus rings: bronze on ivory, pale gold on night (R2, R8)
+  const gold = dark ? F["pale-gold"] : F.bronze;
   return {
-    bg: step("slate", 1), "bg-deep": dark ? step("slate", 1) : step("slate", 2),
-    surface: step("slate", 2), "surface-2": step("slate", 3), "surface-hover": step("slate", 4), "surface-active": step("slate", 5),
-    border: step("slate", 6), "border-strong": step("slate", 9),
-    text: step("slate", 12), muted: step("slate", 11), subtle: step("slate", 11),
-    // ONE official Eagle blue, cyan 9 #00a2c7, in both modes and in the logo (Tyler 12-14 ~17:35Z: "make sure that this is the
-    // official blue"). Dark ink on it (6.3:1; white fails). A filled button is identified by its label, so the fill itself needs
-    // no 3:1 against the page (WCAG 2.2 Understanding 1.4.11, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast);
-    // focus rings and borders still pass 3:1. Radix uses step 9 as the solid in both modes.
-    accent: step("cyan", 9), "accent-hover": step("cyan", 10), "accent-ink": eagle.modes.dark.slate[0],
-    "accent-text": step("cyan", 11), "accent-subtle": step("cyan", 3), "badge-text": dark ? step("cyan", 11) : step("cyan", 12),
-    link: step("cyan", 11), focus: dark ? step("cyan", 8) : step("cyan", 10),
-    // status colours matched to the cyan: jade (OKLCH chroma 0.115 at step 9, cyan's is 0.122) and ruby (Radix's cool red), the
-    // pairing Radix gives for cool accents (https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette)
-    success: step("jade", 11), warning: dark ? step("warn", 11) : step("warn", 12), error: step("ruby", 11),
+    bg: n(1), "bg-deep": dark ? n(1) : n(2),
+    surface: n(2), "surface-2": n(3), "surface-hover": n(4), "surface-active": n(5),
+    border: n(6), "border-strong": n(9),
+    text: n(12), muted: n(11), subtle: n(11),
+    // pale gold is the only accent (R1), a fill under ink in both modes; hover is the component's ink border, not a second gold
+    accent: F["pale-gold"], "accent-hover": F["pale-gold"], "accent-ink": F.ink,
+    "accent-text": gold, "accent-subtle": n(3), "badge-text": gold,
+    link: gold, focus: gold,
+    // status keeps its own colours (R3); light success is step 12 where step 11 falls short of 4.5:1 on ivory
+    success: dark ? step("jade", 11) : step("jade", 12), warning: dark ? step("warn", 11) : step("warn", 12), error: step("ruby", 11),
     "success-solid": step("jade", 9), "error-solid": step("ruby", 9),
-    // the Eagle mark #46 (#39 Horizon two-tone, engraved; Tyler 12-14 "ship 4639 engraved as the eagle logo"): the eye's two
-    // blues, top to bottom, the same in both modes because the mark always sits on its own dark tile (mark-tile). Flat sizes
-    // (16/32 px, mono) use the official blue, accent.
-    "mark-light": eagle.modes.dark.cyan[11], "mark-deep": eagle.modes.dark.cyan[6], "mark-tile": eagle.modes.dark.slate[0],
+    // the Eagle mark (R8): small on a page is `mark`, large artwork `mark-large`, icons sit on `mark-tile`; mark-light and
+    // mark-deep are the two tones of the mark on its tile (the deep one a sand-craft tone of the mark), the same in both modes
+    mark: gold, "mark-large": F["pale-gold"], "mark-light": F["pale-gold"], "mark-deep": "#7D7352", "mark-tile": F.night,
   };
 }
 
@@ -50,21 +52,24 @@ export const checks = (mode) => { const t = roles(mode); return PAIRS.map(([fg, 
 
 // every variable for one mode
 export function vars(mode) {
-  const s = eagle.modes[mode], t = roles(mode), v = {};
+  const t = roles(mode), v = {};
+  const s = { ...eagle.modes[mode], sand: neutral(mode) };
   for (const [k, steps] of Object.entries(s)) if (k !== "warn") steps.forEach((x, i) => { v[`--eagle-${k}-${i + 1}`] = x; });
+  for (const [k, alias] of [["sand", "slate"], ["sandA", "slateA"]]) s[k].forEach((x, i) => { v[`--eagle-${alias}-${i + 1}`] = x; });
   for (const [k, x] of Object.entries(t)) v[`--eagle-color-${k}`] = x;
-  // Utopia roles (tokens.css names) on Clear sky
+  // Utopia roles (tokens.css names) on Pale gold
   Object.assign(v, {
     "--uto-color-bg": t.bg, "--uto-color-bg-deep": t["bg-deep"], "--uto-color-ink": t.text, "--uto-color-ink-2": t.muted, "--uto-color-ink-3": t.subtle,
-    "--uto-color-line": s.slateA[5], "--uto-color-line-hi": s.slateA[7], "--uto-color-glass": t.bg + "b8", "--uto-color-glass-hover": s.slate[2] + "c7",
-    "--uto-color-surface": s.slate[2], "--uto-color-surface-hover": s.slate[3],
+    "--uto-color-line": s.sandA[5], "--uto-color-line-hi": s.sandA[7], "--uto-color-glass": t.bg + "b8", "--uto-color-glass-hover": s.sand[2] + "c7",
+    "--uto-color-surface": s.sand[2], "--uto-color-surface-hover": s.sand[3],
     "--uto-color-accent": t.accent, "--uto-color-accent-ink": t["accent-ink"], "--uto-color-accent-text": t["accent-text"], "--uto-color-accent-hi": t["accent-hover"],
-    "--uto-color-glow": s.cyanA[5], "--uto-color-link": t.link, "--uto-color-focus": t.focus,
+    "--uto-color-glow": t.accent + "33", "--uto-color-link": t.link, "--uto-color-focus": t.focus,
     "--uto-color-error": t.error, "--uto-color-success": t.success, "--uto-color-warning": t.warning,
   });
-  // Geist names (--ds-*): 100..1000 = Radix 3..12; amber is re-pointed at slate (a warning reads as a neutral note, as eagle-ui does) so no Eagle surface can draw gold
-  v["--ds-background-100"] = s.slate[0]; v["--ds-background-200"] = s.slate[1];
-  const geist = { gray: "slate", "gray-alpha": "slateA", blue: "cyan", red: "ruby", green: "jade", teal: "teal", purple: "violet", pink: "pink", amber: "slate" };
+  // Geist names (--ds-*): 100..1000 = Radix 3..12. There is one accent and it is a role, not a scale, so blue, teal and amber
+  // point at the neutral: no Eagle surface draws a second accent through a Geist name
+  v["--ds-background-100"] = s.sand[0]; v["--ds-background-200"] = s.sand[1];
+  const geist = { gray: "sand", "gray-alpha": "sandA", blue: "sand", red: "ruby", green: "jade", teal: "sand", purple: "violet", pink: "pink", amber: "sand" };
   for (const [g, r] of Object.entries(geist)) for (let n = 1; n <= 10; n++) v[`--ds-${g}-${n * 100}`] = s[r][n + 1];
   // the same Geist steps under tokens.css's own names (--uto-color-geist-*), which page CSS also reads
   for (const k of Object.keys(v)) if (k.startsWith("--ds-")) v[k.replace("--ds-", "--uto-color-geist-")] = v[k];
@@ -74,20 +79,21 @@ export function vars(mode) {
 export function css() {
   const block = (mode) => Object.entries(vars(mode)).map(([k, x]) => `  ${k}: ${x};`).join("\n") + `\n  color-scheme: ${mode};`;
   return `/* GENERATED by packages/tokens/build.mjs from src/eagle.json. Do not edit.
-   Clear sky: the Eagle products palette (Radix Colors slate + cyan, https://www.radix-ui.com/colors), light and dark, 12 steps.
+   Pale gold: the Eagle family palette (fleet#18945). Pale gold accent, ivory and night pages, Radix sand neutrals
+   (https://www.radix-ui.com/colors), light and dark, 12 steps.
    Load after https://brand.utopiamodels.ai/v1/tokens.css on every Eagle surface (eagle-ui.css reads the same values as
-   --uto-color-eagle-*). Dark is the default; light follows the device (prefers-color-scheme) as eagle-ui.css does, and
-   <html data-theme="light|dark"> forces one. No gold: amber names point at slate. */
-:root, [data-theme="dark"] {
-${block("dark")}
+   --uto-color-eagle-*). Light is the default on public pages; the app follows the device (prefers-color-scheme), and
+   <html data-theme="light|dark"> forces one. */
+:root, [data-theme="light"] {
+${block("light")}
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-${block("light").replace(/^/gm, "  ")}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+${block("dark").replace(/^/gm, "  ")}
   }
 }
-[data-theme="light"] {
-${block("light")}
+[data-theme="dark"] {
+${block("dark")}
 }
 `;
 }

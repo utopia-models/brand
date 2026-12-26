@@ -1,0 +1,36 @@
+{
+ "id": "family-r1/n1",
+ "name": "Family r1",
+ "background": "#0E0E10",
+ "products": [
+  {
+   "id": "eye",
+   "name": "Eagle Eye"
+  },
+  {
+   "id": "live",
+   "name": "Eagle Live"
+  },
+  {
+   "id": "kit",
+   "name": "Resource Kit"
+  }
+ ],
+ "meaning": {
+  "eye": "The curved eagle, ʿuqāb, in gold sand: sight as baṣīra, insight, not only the eye.",
+  "live": "Seven eagle feathers standing at the heights of a voice, carved in gold: the call, heard.",
+  "kit": "The woven eight-point star of tilework, two squares over and under, engraved; not the Rub el Hizb."
+ },
+ "source": {
+  "eye": "Ported from the private design studio (fleet#18945): the eagle relief in craft sand; the plain eagle cut; the top-bar wing, feathers drawn from the word ʿuqāb in the Amiri typeface (SIL Open Font License 1.1, https://github.com/aliftype/amiri), kept as paths.",
+  "live": "Ported from the private design studio (fleet#18945): the voice-feathers relief in craft carved; the plain voice-feathers cut.",
+  "kit": "Ported from the private design studio (fleet#18945): the woven-star relief in craft engraved; the plain woven-star cut."
+ },
+ "topbar": {
+  "eye": [
+   "wing-bronze.svg",
+   "wing-gold.svg"
+  ]
+ },
+ "generated_by": "eagle-ui-work/logo-design/family/gen-family.mjs"
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle family, round 1 (frozen)</title>
+<link rel="icon" href="eye/favicon-32.png">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/tokens.css">
+<link rel="stylesheet" href="https://brand.utopiamodels.ai/v1/eagle-tokens.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:var(--eagle-color-bg);color:var(--eagle-color-text);font-family:Geist,"Geist Fallback",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 64px}h1{font-size:21px;font-weight:600;margin:0 0 4px}h2{font-size:17px;font-weight:600;margin:24px 0 8px}
+.sub{line-height:1.45;font-size:13px;margin:0 0 10px;max-width:860px}a{color:var(--eagle-color-link)}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--uto-color-line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.45}
+.icons{display:flex;gap:10px;align-items:end;margin-bottom:8px}.icons img{display:block;border-radius:22%}
+.px{image-rendering:pixelated}.lk img{display:block;height:40px;margin:8px 0}
+.night{background:var(--eagle-color-bg);color:var(--eagle-color-text);border-radius:12px;padding:12px}
+</style></head><body><main>
+<h1>Eagle family, round 1 (family-r1/n1)</h1>
+<p class="sub">A frozen copy of the kit <code>packages/eagle-ui/logo/marks/family-r1-n1/</code> (fleet#18945, 12-26). Each product has its own mark:
+Eagle Eye is the eagle in gold sand, Eagle Live is the voice feathers in carved gold, and Resource Kit is the woven star, engraved. Each mark has a plain
+one-colour cut for 48 px and below. The written wing is the Eagle Eye top bar logo. The kit is built by <a href="gen-family.mjs">gen-family.mjs</a>
+(<a href="plain.mjs">plain.mjs</a>, <a href="marks.html">marks.html</a>, <a href="crafts.json">crafts.json</a>); the meanings and sources are in <a href="kit.json">kit.json</a>.</p>
+<div class="row" id="p"></div>
+<h2>Lockups: bronze on ivory, pale gold on night, no tile</h2>
+<div class="row"><div class="card lk" id="light"></div><div class="night lk" data-theme="dark" id="dark"></div></div>
+<h2>The written wing</h2>
+<div class="row"><div class="card lk"><img src="wing-bronze.svg" alt="Written wing, bronze" style="height:80px"></div><div class="night lk" data-theme="dark"><img src="wing-gold.svg" alt="Written wing, pale gold" style="height:80px"></div></div>
+</main>
+<script>
+const P = [['eye', 'Eagle Eye', 'The eagle in gold sand'], ['live', 'Eagle Live', 'Voice feathers, carved gold'], ['kit', 'Resource Kit', 'Woven star, engraved']];
+document.getElementById('p').innerHTML = P.map(([id, n, d]) => `<div class="card"><div class="icons"><img src="${id}/icon-1024.png" width="160" height="160" alt="${n} app icon">
+  <img src="${id}/flat.svg" width="48" height="48" alt="${n} plain cut"><img src="${id}/favicon-32.png" width="32" height="32" alt="">
+  <img class="px" src="${id}/favicon-16.png" width="16" height="16" alt=""></div><b>${n}</b><br>${d}</div>`).join('');
+for (const m of ['light', 'dark']) document.getElementById(m).innerHTML = P.map(([id, n]) => `<img src="${id}/lockup-${m}.svg" alt="${n} lockup">`).join('');
+</script>
+</body></html>
