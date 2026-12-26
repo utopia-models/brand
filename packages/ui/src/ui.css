@@ -61,6 +61,7 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:80px var(--uto-space-gutter,20px) 96px}
 /* the hero copy sits on its own bg scrim (sand-layering-v2), so the sand reads around the headline, never through it */
 .uto-hero{position:relative;isolation:isolate}
+.uto-page{overflow-x:clip}   /* the hero glow (inset -72px) must not widen the page at 390 (fleet#19109) */
 .uto-hero:before{content:"";position:absolute;z-index:-1;inset:-56px -72px;background:radial-gradient(farthest-side,var(--uto-color-bg,#0a0a0a) 72%,transparent);pointer-events:none}
 .uto-hero h1{margin:0 0 20px;font-size:clamp(40px,7vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.06em;color:var(--uto-color-ink,#ededed)}
 .uto-hero h1 em{font-style:normal;color:var(--uto-color-ink-2,#a1a1a1)}
