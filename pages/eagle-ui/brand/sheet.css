@@ -51,6 +51,8 @@
 .bs table.aa code { font: 400 11px/15px var(--eui-mono); word-break: break-word; }
 .bs table.aa code[data-hex] { white-space: nowrap; word-break: normal; }
 .bs .smp { display: inline-block; padding: 3px 8px; border-radius: 6px; font: 600 13px/18px var(--eui-sans); }
+.bs .smp--swatch i { display: block; width: 17px; height: 10px; margin: 4px 0; border-radius: 2px; }
+.bs table.aa td.eui[data-theme] { background: var(--eui-bg); color: var(--eui-ink); }
 .bs .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--bs-gap); }
 .bs .shot h4 { margin: 0; font: 600 14px/20px var(--eui-sans); }
 .bs .shot .pair { display: grid; grid-template-columns: 34% 1fr; gap: 8px; align-items: start; margin-top: 6px; }

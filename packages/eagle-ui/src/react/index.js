@@ -35,7 +35,7 @@ export const Checkbox = ({ label, radio, ...rest }) => h("label", { className: "
 export function FilterButton({ summary, count = 0, onClick, ...rest }) {
   return h("button", { type: "button", className: "eui-filter-btn", "data-on": count ? "" : undefined, onClick,
     "aria-label": "Filter" + (summary ? `: ${summary}` : "") + (count ? `, ${count} on` : ""), ...rest },
-    "Filter", summary ? h("span", { className: "eui-filter-btn__summary" }, summary) : null, count ? h("span", { className: "eui-filter-btn__count" }, String(count)) : null);
+    "Filter", summary ? h("span", { className: "eui-filter-btn__summary", title: typeof summary === "string" ? summary : undefined }, summary) : null, count ? h("span", { className: "eui-filter-btn__count" }, String(count)) : null);
 }
 
 export function Sheet({ open, onClose, title = "Filters", done = "Done", footer, children }) {

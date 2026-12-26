@@ -1,4 +1,4 @@
-/* Eagle UI 1.6.0 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Eagle Pale gold tokens (--uto-color-eagle-*: pale gold on ivory and night, Radix sand neutrals; fleet#18945).
+/* Eagle UI 1.7.1 (@utopia-models/eagle-ui): the components every Eagle surface uses, on the Eagle Pale gold tokens (--uto-color-eagle-*: pale gold on ivory and night, Radix sand neutrals; fleet#18945).
    Load https://brand.utopiamodels.ai/v1/tokens.css, then https://brand.utopiamodels.ai/v1/eagle-tokens.css (Pale gold on the Geist
    --ds-* and --uto-color-* names too, so page CSS built on tokens.css matches), then this sheet (https://brand.utopiamodels.ai/v1/eagle-ui.css).
    Copied from Vercel Geist (https://vercel.com/geist): Button, Badge, Input, Select, Table, Tabs, Sheet/Drawer, Empty State,
@@ -89,7 +89,8 @@
   font: 500 12px/16px var(--eui-sans); white-space: nowrap; background: var(--eui-surface-hover); color: var(--eui-ink); }
 .eui-badge--blue { background: var(--eui-accent-subtle); color: var(--eui-accent-text); }
 .eui-badge--green { background: color-mix(in srgb, var(--eui-success) 16%, transparent); color: var(--eui-success); }
-.eui-badge--red { background: color-mix(in srgb, var(--eui-error) 16%, transparent); color: var(--eui-error); }
+/* error text on its own tint falls short of 4.5:1 on ivory, so tinted error text leans on the ink (fleet#19180) */
+.eui-badge--red { background: color-mix(in srgb, var(--eui-error) 16%, transparent); color: color-mix(in srgb, var(--eui-error) 85%, var(--eui-ink)); }
 .eui-badge--teal { background: color-mix(in srgb, var(--eui-success) 16%, transparent); color: var(--eui-success); }
 .eui-badge--purple { background: var(--eui-accent-subtle); color: var(--eui-accent-text); }
 .eui-badge--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--eui-line); color: var(--eui-ink-2); }
@@ -303,7 +304,7 @@ a.eui-card:hover { box-shadow: inset 0 0 0 1px var(--eui-line-hi); }
 /* ── Note (Geist Note: one-line message, success / warning / error) ── */
 .eui-note { display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--eui-r-control); font: 400 14px/20px var(--eui-sans);
   background: var(--eui-surface); color: var(--eui-ink); box-shadow: inset 0 0 0 1px var(--eui-line); }
-.eui-note--error { background: color-mix(in srgb, var(--eui-error) 10%, transparent); color: var(--eui-error); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-error) 40%, transparent); }
+.eui-note--error { background: color-mix(in srgb, var(--eui-error) 10%, transparent); color: color-mix(in srgb, var(--eui-error) 85%, var(--eui-ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-error) 40%, transparent); }
 .eui-note--warning { background: color-mix(in srgb, var(--eui-warning) 10%, transparent); color: var(--eui-warning); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-warning) 40%, transparent); }
 .eui-note--success { background: color-mix(in srgb, var(--eui-success) 10%, transparent); color: var(--eui-success); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-success) 40%, transparent); }
 
