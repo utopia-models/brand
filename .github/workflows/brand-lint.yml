@@ -30,7 +30,7 @@ jobs:
         run: node "$RUNNER_TEMP/brand-lint.mjs" --root .
       - name: brand-lint fixtures (gold band, UTO-19958)
         if: github.repository == 'utopia-models/brand'
-        run: node --test scripts/brand-lint.test.mjs scripts/design-md.test.mjs eagle-ui-work/logo-design/family/gen-family.test.mjs
+        run: node --test scripts/brand-lint.test.mjs scripts/design-md.test.mjs eagle-ui-work/logo-design/family/gen-family.test.mjs packages/eagle-ui/test/native.test.mjs
       - name: Eagle mark archive is append-only
         if: github.repository == 'utopia-models/brand' && github.event_name == 'pull_request'
         run: git fetch --no-tags origin "${{ github.base_ref }}" --depth=200 && git fetch --deepen=200 && node scripts/archive-guard.mjs "origin/${{ github.base_ref }}"
