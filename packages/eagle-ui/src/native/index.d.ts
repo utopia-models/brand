@@ -3,6 +3,17 @@ export { theme } from "../theme";
 type El = ReactElement | null;
 type ToneName = "gray" | "blue" | "green" | "red" | "teal" | "purple" | "pink";
 export declare const MONO: string;
+export type Scheme = "light" | "dark";
+export type EagleTheme = { scheme: Scheme; C: Record<string, string>; T: Record<ToneName, { fill: string; line: string; ink: string }>; st: Record<string, any>; danger: string; track: string; navTheme: any; screenOptions: any; tabBarOptions: any };
+/** The device's set (useColorScheme(); light when it reports none): role colours C, tone pairs T, StyleSheet st, nav chrome. */
+export declare function useEagleTheme(): EagleTheme;
+export declare const EAGLE_THEMES: { light: EagleTheme; dark: EagleTheme };
+export declare function schemeOf(scheme: string | null | undefined): Scheme;
+export declare function eagleThemeFor(scheme: string | null | undefined): EagleTheme;
+export declare function navThemeFor(scheme: string | null | undefined): any;
+export declare function screenOptionsFor(scheme: string | null | undefined): any;
+export declare function tabBarOptionsFor(scheme: string | null | undefined): any;
+/** The dark chrome (1.6 names); use navThemeFor(useColorScheme()) etc. to follow the device. */
 export declare const navTheme: any;
 export declare const screenOptions: any;
 export declare const tabBarOptions: any;
