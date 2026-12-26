@@ -29,7 +29,7 @@ export function shell(root, page, sections = []) {
   const backdrop = sandBackdrop({ host: root, intensity: page.intensity ?? 0.28 });
   const links = h('nav', { class: 'uto-links', 'aria-label': 'Utopia Models' }, headerLinks(page));
   // page.logo { src, alt } (fleet#19105): a product lockup image that already holds the name, so it replaces the Akhet mark and the text
-  const mark = page.logo ? [h('img', { class: 'uto-logo', src: page.logo.src, alt: page.logo.alt || page.brand || '', height: 32 })] : [sandMark(), page.brand || 'Utopia Models'];
+  const mark = page.logo ? [h('img', { class: 'uto-logo', src: page.logo.src, alt: page.logo.alt || page.brand || 'Utopia Models', height: 32 })] : [sandMark(), page.brand || 'Utopia Models'];
   const header = h('header', { class: 'uto-header' }, h('a', { class: 'uto-brand', href: page.home || 'https://utopiamodels.ai' }, ...mark), links);
   const hero = page.hero && h('section', { class: 'uto-hero' },
     h('h1', {}, ...(page.hero.title || '').split(/\*(.+?)\*/).map((t, i) => (i % 2 ? h('em', {}, t) : t))),
