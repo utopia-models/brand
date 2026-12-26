@@ -49,8 +49,15 @@ for (const p of kit.products) {
   files['adaptive-foreground-1024.png'] = await sharp(glyphOnly, { density: 72 * 1024 / 108 }).resize(1024, 1024).png().toBuffer();
   files['maskable-512.png'] = await sharp({ create: { width: 512, height: 512, channels: 4, background: kit.background } }).composite([{ input: await sharp(glyphOnly, { density: 72 * 512 / 108 }).resize(512, 512).png().toBuffer() }]).png().toBuffer();
   files['maskable-192.png'] = await sharp(files['maskable-512.png']).resize(192, 192).png().toBuffer();
+  // the product's own monochrome (Android 13 themed icon) and notification icon: its plain cut with the tile stripped, in
+  // white; the cuts painted in the tile colour become holes (a mask, as in mono.svg), since Android reads only the alpha
+  const cut = flat.toString().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<rect width="64" height="64" rx="14" fill="[^"]+"\/>/, '')
+    .replace(/(fill|stroke)="(#[0-9a-fA-F]{3,8})"/g, (_, k, c) => `${k}="${c.toUpperCase() === kit.background.toUpperCase() ? 'black' : 'white'}"`);
+  const plainMono = `<mask id="cut-${p.id}" maskUnits="userSpaceOnUse" x="-16" y="-16" width="96" height="96">${cut}</mask><rect x="-16" y="-16" width="96" height="96" fill="white" mask="url(#cut-${p.id})"/>`;
+  files['adaptive-mono-1024.png'] = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g transform="translate(25.2 25.2) scale(0.9)">${plainMono}</g></svg>`), { density: 72 * 1024 / 108 }).resize(1024, 1024).png().toBuffer();
+  files['notification-96.png'] = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${plainMono}</svg>`), { density: 72 * 96 / 64 }).resize(96, 96).png().toBuffer();
   files['icon-big.ico'] = ico([[16, files['favicon-16.png']], [24, await png(flat, 24)], [32, files['favicon-32.png']], [48, files['favicon-48.png']], [64, files['favicon-64.png']], [256, await png(hero, 256)]]);
-  for (const [n, b] of Object.entries(files)) { put(d2 + n, b); if (d === '') put(n, b); }
+  for (const [n, b] of Object.entries(files)) { put(d2 + n, b); if (d === '' && !/^(adaptive-mono|notification)-/.test(n)) put(n, b); } // root mono files: mono.svg, below
   for (const [n, src] of [['icon.svg', `hero-${p.id}.svg`], ['icon-flat.svg', `flat-${p.id}.svg`], ['favicon.svg', `flat-${p.id}.svg`], ['lockup-dark.svg', `lockup-${p.id}-dark.svg`], ['lockup-light.svg', `lockup-${p.id}-light.svg`], ['og.svg', `og-${p.id}.svg`]]) {
     put(d2 + n, svg(src)); if (d === '') put(n, svg(src)); }
 }
