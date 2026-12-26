@@ -86,6 +86,23 @@ test('wing_not_clipped', { skip: !sharp && 'sharp not installed' }, async () => 
   }
 });
 
+// every product's monochrome and notification icon is its own plain cut (rollout.mjs writes them); Eagle Live's phone
+// icon must not show the eye's eagle (fleet#19106)
+const cur = path.join(root, 'packages/eagle-ui/logo/current');
+const pngSize = (buf) => (assert.equal(buf.toString('latin1', 1, 4), 'PNG'), [buf.readUInt32BE(16), buf.readUInt32BE(20)]);
+test('live has its own adaptive mono', () => {
+  for (const { id } of kit().products) for (const [n, s] of [['adaptive-mono-1024.png', 1024], ['notification-96.png', 96]]) {
+    const f = path.join(cur, 'products', id, n);
+    assert.ok(fs.existsSync(f), `missing products/${id}/${n}`);
+    assert.deepEqual(pngSize(fs.readFileSync(f)), [s, s], `products/${id}/${n} size`);
+  }
+  for (const n of ['adaptive-mono-1024.png', 'notification-96.png'])
+    assert.ok(!fs.readFileSync(path.join(cur, 'products/live', n)).equals(fs.readFileSync(path.join(cur, 'products/eye', n))), `live ${n} is the eye's`);
+  const targets = JSON.parse(fs.readFileSync(path.join(here, '../rollout-targets.json'), 'utf8'));
+  const t = targets.repos['eagle-live'].find((x) => x.path === 'mobile/assets/icon-mono.png');
+  assert.equal(t && t.from, 'products/live/adaptive-mono-1024.png');
+});
+
 test('lint_clean', () => {
   const r = spawnSync(process.execPath, ['scripts/brand-lint.mjs', '--root', '.'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
