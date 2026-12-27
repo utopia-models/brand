@@ -35,7 +35,7 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 .uto-card li:before{content:"";display:inline-block;width:4px;height:4px;margin-right:10px;border-radius:50%;background:var(--uto-color-ink-3,#8f8f8f);vertical-align:middle}
 .uto-card .grow{flex:1}
 /* page shell */
-.uto-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.uto-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 .uto-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 var(--uto-space-gutter,20px);border-bottom:1px solid var(--uto-color-line,#ffffff24);backdrop-filter:saturate(180%) blur(5px);-webkit-backdrop-filter:saturate(180%) blur(5px);background:var(--uto-color-glass,#0a0a0ab8)}
 .uto-brand{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:44px;white-space:nowrap;color:var(--uto-color-ink,#ededed);text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .uto-brand svg{width:36px;height:22px}

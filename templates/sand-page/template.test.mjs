@@ -67,3 +67,10 @@ test('sand-page without page.logo keeps the Akhet svg and "Utopia Models"', () =
   assert.equal(brand.attrs.href, 'https://utopiamodels.ai');
   assert.equal(brand.byClass('uto-logo'), null);
 });
+
+// fleet#19180: .uto-hero:before bleeds 72px past the hero; without a clip on the page box every content page scrolled sideways at 390.
+test('the page box clips the hero scrim sideways', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../../packages/ui/src/ui.css', import.meta.url), 'utf8');
+  assert.match(css, /\.uto-page\{[^}]*overflow-x:clip[^}]*\}/);
+});
