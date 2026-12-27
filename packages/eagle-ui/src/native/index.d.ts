@@ -26,9 +26,9 @@ export declare function TextField(p: { label?: string; help?: string; error?: st
 export declare function FilterButton(p: { summary?: string; count?: number; onPress?: () => void; testID?: string; summaryTestID?: string; countTestID?: string }): El;
 export declare function Sheet(p: { open: boolean; onClose: () => void; title?: string; done?: string; footer?: ReactNode; children?: ReactNode; testID?: string }): El;
 export declare function SheetSection(p: { title: string; children?: ReactNode }): El;
-export declare function SheetOption(p: { label: string; checked?: boolean; multi?: boolean; onPress?: () => void; testID?: string }): El;
+export declare function SheetOption(p: { label: string; checked?: boolean; multi?: boolean; /** how many rows this choice lists, at the right */ count?: number | null; onPress?: () => void; testID?: string }): El;
 export declare function SheetFooter(p: { count: string; onClear: () => void; countTestID?: string; clearTestID?: string }): El;
-export declare function ListRow(p: { title: string; meta?: string | null; id?: string | null; label?: string | null; badge?: string | null; status?: string | null; statusTone?: "pill" | "text"; dim?: boolean; onPress?: () => void; children?: ReactNode; testID?: string }): El;
+export declare function ListRow(p: { title: string; meta?: string | null; id?: string | null; label?: string | null; /** one small action after the id, such as a star */ trailing?: ReactNode; badge?: string | null; status?: string | null; statusTone?: "pill" | "text"; dim?: boolean; onPress?: () => void; children?: ReactNode; testID?: string }): El;
 export declare function Card(p: { title?: string; children?: ReactNode; testID?: string; style?: any }): El;
 export declare function StatCard(p: { label: string; value: string | number; delta?: string; trend?: "up" | "down"; source?: string }): El;
 export declare function CampaignCard(p: { name: string; channel?: string; state?: { label: string; tone?: ToneName }; metrics?: [string, string | number][]; progress?: number; onPress?: () => void }): El;
