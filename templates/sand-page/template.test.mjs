@@ -74,3 +74,19 @@ test('the page box clips the hero scrim sideways', async () => {
   const css = readFileSync(new URL('../../packages/ui/src/ui.css', import.meta.url), 'utf8');
   assert.match(css, /\.uto-page\{[^}]*overflow-x:clip[^}]*\}/);
 });
+
+// fleet#19180: on ivory the sand drew a grey cloud and the pyramids; a page with its own art runs no sand at all.
+test('page.art draws the mark once, decorative, and no canvas, scrim or sand line', async () => {
+  const root = new Node('body');
+  render(root, { title: 'Eagle Live', logo: { src: '/lockup.svg', alt: 'Eagle Live' }, art: { src: '/art.svg' }, hero: { title: 'T' } });
+  const all = root.all(), art = all.filter((n) => n.className === 'uto-art');
+  assert.equal(art.length, 1);
+  assert.equal(art[0].attrs.src, '/art.svg');
+  assert.equal(art[0].attrs.alt, '');
+  assert.equal(all.some((n) => n.tagName === 'CANVAS' || /uto-world/.test(n.className || '')), false, 'no sand');
+  assert.doesNotMatch(root.textContent, /Sand, magic particles/);
+  const plain = new Node('body');
+  render(plain, { title: 'Page', hero: { title: 'T' } });
+  assert.equal(plain.all().some((n) => n.className === 'uto-art'), false);
+  assert.match(plain.textContent, /Sand, magic particles/);
+});
