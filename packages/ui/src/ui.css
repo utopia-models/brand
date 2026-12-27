@@ -62,6 +62,10 @@ a.uto-card:hover,.uto-card.hot{border-color:var(--uto-color-line-hi,#ffffff3d);b
 /* the hero copy sits on its own bg scrim (sand-layering-v2), so the sand reads around the headline, never through it */
 .uto-hero{position:relative;isolation:isolate}
 .uto-hero:before{content:"";position:absolute;z-index:-1;inset:-56px -72px;background:radial-gradient(farthest-side,var(--uto-color-bg,#0a0a0a) 72%,transparent);pointer-events:none}
+/* page.art (fleet#19180): the product's mark, large and still behind the hero, in place of the sand; the sand's scrim goes with it */
+.has-art .uto-hero:before{content:none}
+/* bottom right of the hero, where the copy leaves room, so no paragraph sits on it */
+.uto-art{position:absolute;z-index:-1;right:-56px;bottom:-88px;width:372px;height:372px;pointer-events:none}@media (max-width:640px){.uto-art{right:-64px;bottom:-84px;width:216px;height:216px}}
 .uto-hero h1{margin:0 0 20px;font-size:clamp(40px,7vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.06em;color:var(--uto-color-ink,#ededed)}
 .uto-hero h1 em{font-style:normal;color:var(--uto-color-ink-2,#a1a1a1)}
 .uto-hero p{margin:0 0 32px;max-width:640px;font-size:20px;line-height:1.5;color:var(--uto-color-ink-2,#a1a1a1)}

@@ -26,18 +26,21 @@ export function shell(root, page, sections = []) {
   injectStyles();
   root.classList.add('uto-root');
   document.title = page.title || 'Utopia Models';
-  const backdrop = sandBackdrop({ host: root, intensity: page.intensity ?? 0.28 });
+  // page.art { src } (fleet#19180): a product page on ivory. The sand is light on black: over ivory it drew a grey cloud and the Akhet pyramids,
+  // so such a page runs no sand and shows the product's own mark instead, large, still and decorative.
+  const backdrop = page.art ? { destroy() {} } : sandBackdrop({ host: root, intensity: page.intensity ?? 0.28 });
+  const art = page.art && h('img', { class: 'uto-art', src: page.art.src, alt: '', 'aria-hidden': 'true' });
   const links = h('nav', { class: 'uto-links', 'aria-label': 'Utopia Models' }, headerLinks(page));
   // page.logo { src, alt } (fleet#19105): a product lockup image that already holds the name, so it replaces the Akhet mark and the text
   const mark = page.logo ? [h('img', { class: 'uto-logo', src: page.logo.src, alt: page.logo.alt || page.brand || 'Utopia Models', height: 32 })] : [sandMark(), page.brand || 'Utopia Models'];
   const header = h('header', { class: 'uto-header' }, h('a', { class: 'uto-brand', href: page.home || 'https://utopiamodels.ai' }, ...mark), links);
-  const hero = page.hero && h('section', { class: 'uto-hero' },
+  const hero = page.hero && h('section', { class: 'uto-hero' }, art,
     h('h1', {}, ...(page.hero.title || '').split(/\*(.+?)\*/).map((t, i) => (i % 2 ? h('em', {}, t) : t))),
     page.hero.lead && h('p', {}, page.hero.lead),
     page.hero.actions && h('div', { class: 'uto-actions' }, page.hero.actions.map(sandButton)));
   const main = h('main', { class: 'uto-main' }, hero, ...sections);
-  const footer = h('footer', { class: 'uto-footer' }, h('span', {}, page.footer || 'Utopia Models, Inc.'), h('span', {}, 'Sand, magic particles.'));
-  root.append(h('div', { class: 'uto-page' }, header, main, footer));
+  const footer = h('footer', { class: 'uto-footer' }, h('span', {}, page.footer || 'Utopia Models, Inc.'), !page.art && h('span', {}, 'Sand, magic particles.'));
+  root.append(h('div', { class: page.art ? 'uto-page has-art' : 'uto-page' }, header, main, footer));
   return { destroy() { backdrop.destroy(); root.replaceChildren(); } };
 }
 export const section = (title, lead, ...kids) => h('section', { class: 'uto-section' }, title && h('h2', {}, title), lead && h('p', {}, lead), h('div', { class: 'uto-grid' }, kids));
