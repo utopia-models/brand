@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -101,6 +102,65 @@ test('live has its own adaptive mono', () => {
   const targets = JSON.parse(fs.readFileSync(path.join(here, '../rollout-targets.json'), 'utf8'));
   const t = targets.repos['eagle-live'].find((x) => x.path === 'mobile/assets/icon-mono.png');
   assert.equal(t && t.from, 'products/live/adaptive-mono-1024.png');
+});
+
+// phone launcher and ivory splash art (fleet#19180). Read with zlib only: the CI job that runs this file installs nothing.
+function rgba(file) {
+  const b = fs.readFileSync(file), idat = [];
+  let w, h;
+  for (let o = 8; o < b.length; o += b.readUInt32BE(o) + 12) {
+    const type = b.toString('latin1', o + 4, o + 8), d = b.subarray(o + 8, o + 8 + b.readUInt32BE(o));
+    if (type === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); assert.deepEqual([d[8], d[9], d[12]], [8, 6, 0], `${file}: 8-bit RGBA, not interlaced`); }
+    if (type === 'IDAT') idat.push(d);
+  }
+  const raw = zlib.inflateSync(Buffer.concat(idat)), px = Buffer.alloc(w * h * 4), n = w * 4;
+  for (let y = 0; y < h; y++) for (let x = 0; x < n; x++) {
+    const f = raw[y * (n + 1)], a = x >= 4 ? px[y * n + x - 4] : 0, up_ = y ? px[(y - 1) * n + x] : 0, c = x >= 4 && y ? px[(y - 1) * n + x - 4] : 0;
+    const pa = Math.abs(up_ - c), pb = Math.abs(a - c), pc = Math.abs(a + up_ - 2 * c);
+    const pred = [0, a, up_, (a + up_) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? up_ : c][f];
+    px[y * n + x] = (raw[y * (n + 1) + 1 + x] + pred) & 255;
+  }
+  return { w, h, px };
+}
+// every pixel with visible alpha, with its distance from the canvas centre
+function ink({ w, h, px }) {
+  const out = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (px[i + 3] > 8) out.push({ r: Math.hypot(x + 0.5 - w / 2, y + 0.5 - h / 2), a: px[i + 3], rgb: [px[i], px[i + 1], px[i + 2]] });
+  }
+  return out;
+}
+const lum = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+
+test('launcher foregrounds are the detailed cut inside the adaptive safe zone', () => {
+  const files = [['adaptive-foreground-1024.png', 1024], ['adaptive-foreground.png', 432]];
+  for (const dir of ['', 'products/eye', 'products/live']) for (const [n, size] of files) {
+    const img = rgba(path.join(cur, dir, n)), at = ink(img), name = `${dir || 'current'}/${n}`;
+    assert.deepEqual([img.w, img.h], [size, size], `${name} size`);
+    const far = at.reduce((m, p) => Math.max(m, p.r), 0), limit = size * 33 / 108;
+    assert.ok(far <= limit, `${name}: ink ${far.toFixed(1)} px from the centre, safe zone radius ${limit.toFixed(1)}`);
+    assert.ok(far >= limit * 0.95, `${name}: mark is smaller than the safe zone`);
+    assert.equal(img.px[3], 0, `${name}: ground is not transparent`);
+    assert.ok(new Set(at.map((p) => p.rgb.join())).size > 3, `${name}: one colour, so the plain cut`);
+  }
+  for (const n of ['adaptive-mono-1024.png']) for (const id of ['eye', 'live'])
+    assert.equal(new Set(ink(rgba(path.join(cur, 'products', id, n))).map((p) => p.rgb.join())).size, 1, `${id}/${n} stays one colour`);
+});
+
+test('ivory splash is the plain cut in bronze, at least 3:1 on ivory', () => {
+  for (const id of ['eye', 'live']) {
+    const at = ink(rgba(path.join(cur, 'products', id, 'splash-ivory-1024.png')));
+    const solid_ = at.filter((p) => p.a === 255);
+    assert.ok(solid_.length > 1000, `${id}: no solid ink`);
+    for (const p of solid_) {
+      assert.ok(p.rgb.every((v, k) => Math.abs(v - hex(fam.bronze)[k]) <= 2), `${id}: paints ${p.rgb}`);
+      assert.ok(contrast(p.rgb, hex(fam.ivory)) >= 3, `${id}: ${contrast(p.rgb, hex(fam.ivory)).toFixed(2)}:1 on ivory`);
+    }
+    assert.ok(at.every((p) => p.r <= 1024 * 33 / 108), `${id}: outside the safe zone`);
+  }
 });
 
 test('lint_clean', () => {
