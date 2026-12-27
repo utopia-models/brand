@@ -65,3 +65,12 @@ test("every component renders in both schemes (no colour left at module level)",
   }
   globalThis.__scheme = undefined;
 });
+
+test("SheetOption shows its count and ListRow its trailing action; without them nothing is added (fleet#19228)", () => {
+  const flat = (n) => (n == null || typeof n !== "object" ? [n] : Array.isArray(n) ? n.flatMap(flat) : [n, ...flat(n.children)]);
+  assert.ok(flat(N.SheetOption({ label: "Fleet Email", multi: true, count: 0 })).includes("0"));
+  assert.ok(!flat(N.SheetOption({ label: "Fleet Email", multi: true })).some((x) => x?.props?.style?.marginLeft === "auto"));
+  const star = { props: { star: true } };
+  assert.ok(flat(N.ListRow({ title: "t", trailing: star })).includes(star));
+  assert.ok(!flat(N.ListRow({ title: "t" })).some((x) => x?.props?.testID === "row-top-right"));
+});

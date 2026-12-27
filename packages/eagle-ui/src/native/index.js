@@ -115,26 +115,27 @@ export function Sheet({ open, onClose, title = "Filters", done = "Done", footer,
       footer ? h(View, { style: [st.sheetBar, { paddingBottom: 0, borderTopWidth: 1, borderTopColor: C.line }] }, footer) : null));
 }
 export const SheetSection = ({ title, children }) => { const E = useEagleTheme(), { C, T, st } = E; return h(View, { style: { marginTop: S.md } }, h(Text, { style: [st.cap, { marginHorizontal: 10, marginBottom: 4 }] }, title), children); };
-export function SheetOption({ label, checked, multi, onPress, testID }) {
+export function SheetOption({ label, checked, multi, count, onPress, testID }) {
   const E = useEagleTheme(), { C, T, st } = E;
   return h(Pressable, { testID, accessibilityRole: multi ? "checkbox" : "radio", accessibilityState: { checked: !!checked }, onPress, style: [st.option, { backgroundColor: checked && !multi ? C.surface : "transparent" }] },
     multi ? h(View, { style: [st.mark, { borderWidth: 1, borderColor: checked ? C.accent : C.lineHi, backgroundColor: checked ? C.accent : "transparent" }] }, checked ? h(Text, { style: { color: C.accentInk, fontSize: 12, fontWeight: "800" } }, "✓") : null)
       : h(Text, { style: { width: 18, color: C.ink, fontSize: F.size.md } }, checked ? "✓" : ""),
-    h(Text, { style: { color: checked ? C.ink : C.ink2, fontSize: 15, fontWeight: checked ? F.weight.strong : F.weight.body } }, label));
+    h(Text, { style: { color: checked ? C.ink : C.ink2, fontSize: 15, fontWeight: checked ? F.weight.strong : F.weight.body, flexShrink: 1 } }, label),
+    count != null ? h(Text, { style: { marginLeft: "auto", color: C.ink2, fontSize: 15, fontVariant: ["tabular-nums"] } }, String(count)) : null);
 }
 export const SheetFooter = ({ count, onClear, countTestID, clearTestID }) => { const E = useEagleTheme(), { C, T, st } = E; return h(Fragment, null,
   h(Text, { testID: countTestID, style: { color: C.ink2 } }, count),
   h(Pressable, { testID: clearTestID, onPress: onClear, hitSlop: 10 }, h(Text, { style: { color: C.ink, textDecorationLine: "underline" } }, "Clear"))); };
 
 // ONE row for every list (Linear's row anatomy): title, top right the type label and #id, meta line, quiet badge line, status pill, then the caller's slot
-export function ListRow({ title, meta, id, label, badge, status, statusTone = "pill", dim, onPress, children, testID }) {
+export function ListRow({ title, meta, id, label, trailing, badge, status, statusTone = "pill", dim, onPress, children, testID }) {
   const E = useEagleTheme(), { C, T, st } = E;
   return h(Pressable, { testID, onPress, style: ({ pressed }) => [st.row, { opacity: dim ? 0.55 : 1, backgroundColor: pressed ? C.surface : C.bg }] },
     h(View, { style: { flexDirection: "row", alignItems: "flex-start" } },
       h(Text, { numberOfLines: 2, style: [st.title, { flex: 1, flexShrink: 1, color: dim ? C.ink2 : C.ink }] }, title),
-      label || id ? h(View, { testID: "row-top-right", style: { flexDirection: "row", alignItems: "center", flexShrink: 0, marginLeft: S.sm, marginTop: 2, gap: S.sm } },
+      label || id || trailing ? h(View, { testID: "row-top-right", style: { flexDirection: "row", alignItems: "center", flexShrink: 0, marginLeft: S.sm, marginTop: 2, gap: S.sm } },
         label ? h(Badge, { testID: "row-label", label, outline: true }) : null,
-        id ? h(Text, { testID: "row-id4", numberOfLines: 1, style: { color: C.ink3, fontFamily: MONO, fontSize: F.size.xs } }, "#" + id) : null) : null),
+        id ? h(Text, { testID: "row-id4", numberOfLines: 1, style: { color: C.ink3, fontFamily: MONO, fontSize: F.size.xs } }, "#" + id) : null, trailing || null) : null),
     meta ? h(Text, { numberOfLines: 2, style: st.meta }, meta) : null,
     badge ? h(Text, { testID: "row-versions", numberOfLines: 1, style: { color: C.ink3, fontFamily: MONO, fontSize: 11, marginTop: 3 } }, badge) : null,
     status && statusTone === "pill" ? h(View, { style: { flexDirection: "row", marginTop: 6 } }, h(Badge, { testID: "row-stage", label: status }))
