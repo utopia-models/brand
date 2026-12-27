@@ -140,14 +140,20 @@ export function palette(el) {
   const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => p - q); return (y + 0.05) / (x + 0.05); };
   const grade = (r) => r >= 4.5 ? ["green", "AA"] : r >= 3 ? ["blue", "AA large / UI"] : ["red", "fails"];
-  const cell = (r, style, theme) => { const [k, t] = grade(r); return `<td class="eui" data-theme="${theme}"><span class="smp" style="${style}">Aa</span> ${r.toFixed(2)}:1 <span class="eui-badge eui-badge--${k}">${t}</span></td>`; };
+  const cell = (r, fg, bg, theme) => { const [k, t] = grade(r); return `<td class="eui" data-theme="${theme}">${aaSample(r, fg, bg)} ${r.toFixed(2)}:1 <span class="eui-badge eui-badge--${k}">${t}</span></td>`; };
   const GOLDS = [["Pale gold (accent)", dk, "--eagle-color-accent"], ["Bronze (mark on ivory)", lt, "--eagle-color-mark"]];
   el.querySelector("[data-aa] tbody").innerHTML = GOLDS.map(([label, from, v]) => {
     const hex = getComputedStyle(from).getPropertyValue(v).trim(), gold = rgbOf(from, v);
     const r = [ratio(gold, rgbOf(dk, "--eagle-color-bg")), ratio(gold, rgbOf(lt, "--eagle-color-bg")), ratio(rgbOf(dk, "--eagle-color-accent-ink"), gold)];
-    return `<tr><td>${label}<br><code>${hex}</code></td>${cell(r[0], `color:${hex};background:var(--eagle-color-bg)`, "dark")}${cell(r[1], `color:${hex};background:var(--eagle-color-bg)`, "light")}${cell(r[2], `background:${hex};color:var(--eagle-color-accent-ink)`, "dark")}</tr>`;
+    return `<tr><td>${label}<br><code>${hex}</code></td>${cell(r[0], hex, "var(--eagle-color-bg)", "dark")}${cell(r[1], hex, "var(--eagle-color-bg)", "light")}${cell(r[2], "var(--eagle-color-accent-ink)", hex, "dark")}</tr>`;
   }).join("");
   el.querySelector("[data-verdict]").innerHTML = "<b>Pale gold is for night pages and fills under ink; bronze is for gold text and small marks on ivory.</b> Each fails as text on the other page, so neither replaces the other.";
+}
+
+// the palette table's sample: "Aa" where the pair reads (4.5:1); a failing pair is a swatch, so the page never sets unreadable text
+export function aaSample(r, fg, bg) {
+  return r >= 4.5 ? `<span class="smp" style="color:${fg};background:${bg}">Aa</span>`
+    : `<span class="smp smp--swatch" aria-hidden="true" style="background:${bg}"><i style="background:${fg}"></i></span>`;
 }
 
 export function designs() {
