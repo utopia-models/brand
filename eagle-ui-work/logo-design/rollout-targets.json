@@ -15,6 +15,10 @@
     "from": "adaptive-mono-1024.png"
    },
    {
+    "path": "eagle/mobile/assets/splash-ivory.png",
+    "from": "splash-ivory-1024.png"
+   },
+   {
     "path": "eagle/server/web/icon.svg",
     "from": "favicon.svg"
    },
