@@ -39,7 +39,7 @@ export function shell(root, page, sections = []) {
     page.hero.lead && h('p', {}, page.hero.lead),
     page.hero.actions && h('div', { class: 'uto-actions' }, page.hero.actions.map(sandButton)));
   const main = h('main', { class: 'uto-main' }, hero, ...sections);
-  const footer = h('footer', { class: 'uto-footer' }, h('span', {}, page.footer || 'Utopia Models, Inc.'), !page.art && h('span', {}, 'Sand, magic particles.'));
+  const footer = h('footer', { class: 'uto-footer' }, h('span', {}, page.footer || 'Utopia Models, Inc.'), page.art ? null : h('span', {}, 'Sand, magic particles.'));
   root.append(h('div', { class: page.art ? 'uto-page has-art' : 'uto-page' }, header, main, footer));
   return { destroy() { backdrop.destroy(); root.replaceChildren(); } };
 }

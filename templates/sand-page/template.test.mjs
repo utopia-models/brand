@@ -85,6 +85,7 @@ test('page.art draws the mark once, decorative, and no canvas, scrim or sand lin
   assert.equal(art[0].attrs.alt, '');
   assert.equal(all.some((n) => n.tagName === 'CANVAS' || /uto-world/.test(n.className || '')), false, 'no sand');
   assert.doesNotMatch(root.textContent, /Sand, magic particles/);
+  assert.doesNotMatch(root.textContent, /false|undefined/, 'no stray value printed as text');
   const plain = new Node('body');
   render(plain, { title: 'Page', hero: { title: 'T' } });
   assert.equal(plain.all().some((n) => n.className === 'uto-art'), false);
