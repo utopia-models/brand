@@ -93,16 +93,15 @@
    "note": "Not registered yet; the build output exists (out/eagle-live-eaglelive) and deploys once the domain is registered."
   },
   {
-   "surface": "eagle-eye.utopiamodels.ai",
+   "surface": "eagleeye.sh (products page, retired)",
    "product": "Eagle Eye",
    "status": "done",
    "before": null,
    "after": "shots/after-eagle-eye-products.png",
    "live": [
-    "https://eagle-eye.utopiamodels.ai/icon.svg",
-    "https://eagle-eye.utopiamodels.ai/og/eagle-eye.png"
+    "https://eagleeye.sh/favicon.svg?v=5"
    ],
-   "note": "Per-product favicons (public-eagle-eye) and the #46 OG card. sites#106, deployed after visual-check."
+   "note": "Per-product favicons (public-eagle-eye) and the #46 OG card. sites#106, deployed after visual-check. That page is retired (fleet#19270); Eagle Eye is at https://eagleeye.sh."
   },
   {
    "surface": "kit.utopiamodels.ai",

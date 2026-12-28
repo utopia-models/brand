@@ -267,18 +267,6 @@
     "from": "products/live/icon-512.png"
    },
    {
-    "path": "products-site/public-eagle-eye/favicon.ico",
-    "from": "favicon.ico"
-   },
-   {
-    "path": "products-site/public-eagle-eye/icon.svg",
-    "from": "favicon.svg"
-   },
-   {
-    "path": "products-site/public-eagle-eye/apple-icon.png",
-    "from": "apple-touch-icon.png"
-   },
-   {
     "path": "products-site/public-eagle-live/favicon.ico",
     "from": "products/live/favicon.ico"
    },
@@ -301,10 +289,6 @@
    {
     "path": "products-site/public-kit/apple-icon.png",
     "from": "products/kit/apple-touch-icon.png"
-   },
-   {
-    "path": "products-site/public-eagle-eye/lockup.svg",
-    "from": "lockup-light.svg"
    },
    {
     "path": "products-site/public-eagle-live/lockup.svg",

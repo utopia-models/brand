@@ -4,7 +4,7 @@ import { h, sandBackdrop, sandButton, sandCard, sandTable, sandMark, injectStyle
 /* Header (UTO-15235): every page of every subsite gets the same Products menu, Pricing link and Book a call button after its own nav links.
    Opt out with page.header === false. An own nav item may carry children[] (a dropdown, native <details>, no script). */
 export const PRODUCTS_MENU = [
-  { label: 'Eagle Eye', href: 'https://eagle-eye.utopiamodels.ai', note: 'Leads and Accounts' },
+  { label: 'Eagle Eye', href: 'https://eagleeye.sh', note: 'Leads and Accounts' },
   { label: 'Eagle Live', href: 'https://eagle-live.utopiamodels.ai', note: 'Call copilot' },
   { label: 'Resource Kit', href: 'https://kit.utopiamodels.ai', note: 'Who we copy' },
 ];
@@ -18,7 +18,7 @@ function headerLinks(page) {
   if (page.header === false) return own;
   const has = (t) => (page.nav || []).some((l) => l.label === t);
   return [...own, ...(has('Products') ? [] : [menu('Products', PRODUCTS_MENU)]),
-    ...(has('Pricing') ? [] : [h('a', { href: 'https://eagle-eye.utopiamodels.ai/pricing/' }, 'Pricing')]),
+    ...(has('Pricing') ? [] : [h('a', { href: 'https://eagleeye.sh/pricing' }, 'Pricing')]),
     h('a', { class: 'uto-button solid uto-book', href: BOOK_A_CALL }, 'Book a call')];
 }
 
