@@ -62,3 +62,4 @@
 .bs .inv td:first-child { font-weight: 500; min-width: 140px; }
 @media (max-width: 560px) { .bs .hero { grid-template-columns: 1fr; } .bs .hero img { max-width: 200px; margin: 0 auto; } .bs .inv .hide-sm { display: none; } }
 .bs table.aa td .eui-badge { white-space: normal; height: auto; line-height: 16px; padding-top: 2px; padding-bottom: 2px; }
+.bs table.aa td.eui { background: var(--eui-bg); color: var(--eui-ink); }
